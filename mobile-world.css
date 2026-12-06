@@ -1,0 +1,261 @@
+@media (max-width: 700px), (pointer: coarse) and (max-height: 500px) {
+  #world {
+    --edge-left: max(12px, env(safe-area-inset-left));
+    --edge-right: max(12px, env(safe-area-inset-right));
+    --edge-top: max(10px, env(safe-area-inset-top));
+    --edge-bottom: max(10px, env(safe-area-inset-bottom));
+    --dock-gap: 58px;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  #world #viewport { position: absolute; }
+  #world .topbar {
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    min-height: calc(var(--edge-top) + 57px);
+    padding: var(--edge-top) var(--edge-right) 8px var(--edge-left);
+    z-index: 13;
+  }
+  #world .identity { min-width: 0; max-width: calc(100% - 82px); }
+  #world .identity span { display: block; font-size: .7rem; letter-spacing: .12em; }
+  #world .identity h1 { font-size: 1.42rem; margin: 3px 0; }
+  .mobile-menu { pointer-events: auto; flex: 0 0 auto; }
+  .mobile-menu summary,
+  .mobile-dock .switch button,
+  .mobile-dock .panel-toggle {
+    display: grid;
+    place-items: center;
+    min-height: 46px;
+    margin: 0;
+    padding: 6px 10px;
+    border: 1px solid #dbc49972;
+    border-radius: 11px;
+    background: #211a14ed;
+    color: #f8e6c4;
+    font: 600 .875rem/1.15 system-ui,sans-serif;
+    text-align: center;
+  }
+  .mobile-menu summary { min-width: 60px; cursor: pointer; }
+  .mobile-menu summary::-webkit-details-marker { display: none; }
+  .mobile-menu[open] summary,
+  .mobile-dock .panel-toggle[aria-expanded="true"],
+  .mobile-dock .switch button[aria-pressed="true"] {
+    background: #e8cda1;
+    color: #352414;
+    border-color: #e8cda1;
+  }
+  #world .mobile-menu > .top-actions {
+    position: absolute;
+    top: calc(var(--edge-top) + 50px);
+    right: var(--edge-right);
+    width: min(16rem,calc(100vw - var(--edge-left) - var(--edge-right)));
+    max-width: none;
+    max-height: calc(100dvh - var(--edge-top) - var(--edge-bottom) - 62px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    display: grid;
+    gap: 6px;
+    padding: 8px;
+    background: #241e16f7;
+    border: 1px solid #d5b88475;
+    border-radius: 13px;
+    box-shadow: 0 12px 24px #100b0870;
+  }
+  #world .mobile-menu:not([open]) > .top-actions { display: none; }
+  #world .mobile-menu .gallery,
+  #world .mobile-menu .locale-control button {
+    min-height: 44px;
+    font-size: .875rem !important;
+  }
+  #world .mobile-menu .gallery { display: grid; place-items: center; border-radius: 8px; }
+  .mobile-menu .locale-control { display: flex; justify-content: center; }
+  .mobile-menu .locale-control button { flex: 1; }
+
+  .mobile-dock {
+    position: absolute;
+    z-index: 12;
+    inset: auto var(--edge-right) var(--edge-bottom) var(--edge-left);
+    display: flex;
+    gap: 6px;
+    max-width: 32rem;
+    margin-inline: auto;
+    padding: 4px;
+    border-radius: 15px;
+    background: #211a14cb;
+    box-shadow: 0 4px 20px #100b0866;
+  }
+  .mobile-dock .switch { flex: 2 1 0; min-width: 0; gap: 6px; }
+  .mobile-dock .panel-toggle { flex: 1 1 0; min-width: 64px; width: auto; }
+  #world:has(.explorer[data-guided="true"]) .mobile-dock .switch,
+  #world:has(.explorer[data-actor="true"]) .mobile-dock .switch { display: none; }
+  #world:has(.explorer[hidden]) .mobile-dock,
+  .pilot-modal #world .mobile-dock,
+  .npc-talking #world .mobile-dock { display: none; }
+
+  #world .explorer {
+    top: auto;
+    bottom: calc(var(--edge-bottom) + var(--dock-gap));
+    left: var(--edge-left);
+    right: var(--edge-right);
+    width: auto;
+    max-width: 32rem;
+    margin-inline: auto;
+    max-height: min(53dvh, 30rem);
+    padding: 12px;
+    z-index: 11;
+    overflow: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  #world .explorer.is-collapsed { display: none; }
+  #world .explorer-content :is(button, .holy-link, .interior-route a, .passage, summary) {
+    min-height: 44px;
+    font-size: .875rem;
+  }
+  #world .explorer-content :is(.holy-link,.passage,summary) { align-content: center; }
+  #world .places, #world .layer-options {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 6px;
+  }
+  #world :is(.places,.layer-options) button { white-space: normal; overflow-wrap: anywhere; }
+  #world .place-copy :is(p,.passage) { font-size: 1rem; line-height: 1.6; }
+  #world .place-copy h2 { font-size: 1.2rem; line-height: 1.3; }
+  #world .guide-track { flex-wrap: wrap; }
+  #world .guide-track li { min-width: 14%; }
+  #world .interior-route a { flex: 1 1 auto; }
+
+  #world :is(.zoom,.walk-pad) {
+    top: auto;
+    left: var(--edge-left);
+    bottom: calc(var(--edge-bottom) + var(--dock-gap));
+    z-index: 7;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #world .walk-pad { grid-template-columns: repeat(3,46px); }
+  #world :is(.zoom,.walk-pad) button {
+    width: 46px;
+    height: 46px;
+    font-size: 1.18rem;
+    border-color: #fff0cf65;
+    background: #241c14e8;
+    color: #fff2da;
+    border-radius: 11px;
+  }
+  #world :is(.zoom,.walk-pad) button:active { background: #e8cda1; color: #302012; }
+  #world #hint {
+    top: calc(var(--edge-top) + 58px);
+    left: var(--edge-left);
+    bottom: auto;
+    max-width: calc(100vw - var(--edge-left) - var(--edge-right));
+    pointer-events: none;
+    font-size: .875rem;
+    padding: 5px 8px;
+  }
+  #world .daylight-panel {
+    left: auto;
+    right: var(--edge-right);
+    top: calc(var(--edge-top) + 92px);
+    width: min(11rem,calc(100vw - var(--edge-left) - var(--edge-right)));
+  }
+  #world .daylight-panel summary { min-height: 44px; padding: 10px; align-content: center; font-size: .875rem; }
+  #world .daylight-panel[open] { z-index: 10; width: min(16rem,calc(100vw - 24px)); }
+  #world .daylight-panel button { min-height: 44px; }
+  #world .daylight-content p { font-size: .875rem; }
+  #world .npc-tip {
+    top: calc(var(--edge-top) + 92px);
+    bottom: auto;
+    left: var(--edge-left);
+    width: min(15rem,calc(100vw - var(--edge-left) - var(--edge-right) - 110px));
+    padding: 3px 7px;
+    font-size: .875rem;
+    line-height: 1.4;
+  }
+  #world .npc-tip:empty { display: none; }
+  #world .daylight-panel:not([open]) { width: min(7.8rem,calc(100vw - 25px)); }
+  #world :is(.npc-roster,.npc-journal,.pilot-collection-launch) {
+    top: auto;
+    left: auto;
+    right: var(--edge-right);
+    bottom: calc(var(--edge-bottom) + var(--dock-gap));
+    min-height: 44px;
+    padding: 7px 10px;
+    font-size: .875rem;
+    max-width: calc(100vw - var(--edge-right) - var(--edge-left) - 153px);
+    text-wrap: balance;
+  }
+  #world .npc-roster { bottom: calc(var(--edge-bottom) + var(--dock-gap) + 49px); }
+  #world .pilot-collection-launch {
+    z-index: 9;
+    top: calc(var(--edge-top) + 144px);
+    bottom: auto;
+  }
+  #world :is(.npc-interact,.npc-objective,.pilot-nearby,.pilot-trigger) {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: calc(var(--edge-bottom) + var(--dock-gap) + 104px);
+    width: max-content;
+    max-width: calc(100vw - var(--edge-left) - var(--edge-right));
+    min-height: 44px;
+    font-size: .875rem;
+    line-height: 1.35;
+  }
+  #world .npc-interact { color: #2a1c12; background: #eccfa3; font-weight: 650; }
+  #world .npc-objective { bottom: calc(var(--edge-bottom) + var(--dock-gap) + 156px); max-width: min(26rem,calc(100vw - 24px)); overflow-wrap: anywhere; }
+  #world .npc-nameplate { max-width: min(13rem,75vw); font-size: .875rem; white-space: normal; }
+  #world .npc-nameplate:focus-visible { z-index: 10; }
+
+  #world .levite-dialog,
+  #world .pilot-panel {
+    inset: auto var(--edge-right) var(--edge-bottom) var(--edge-left);
+    width: auto;
+    max-width: 36rem;
+    margin-inline: auto;
+    max-height: min(56dvh, 34rem);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  #world :is(.levite-dialog.journey-dialog,.pilot-panel.pilot-reader) {
+    max-height: min(77dvh,calc(100dvh - var(--edge-top) - var(--edge-bottom) - 56px));
+  }
+  #world .levite-dialog button { min-height: 44px; font-size: .875rem; }
+  #world .pilot-hud {
+    top: calc(var(--edge-top) + 150px);
+    left: var(--edge-left);
+    width: min(14rem,calc(100vw - var(--edge-left) - var(--edge-right)));
+  }
+  #world .aaron-film { bottom: calc(var(--edge-bottom) + var(--dock-gap)); }
+  #world #loading { width: max-content; max-width: calc(100vw - 24px); z-index: 20; }
+  #world #guide-welcome { max-height: calc(100dvh - var(--edge-top) - var(--edge-bottom)); overflow: auto; }
+  #guide-welcome .welcome-actions { flex-wrap: wrap; }
+  #guide-welcome .welcome-actions button { min-height: 44px; flex: 1 1 auto; }
+  #guide-welcome p { font-size: 1rem; }
+
+  #world:has(.explorer:not(.is-collapsed):not([hidden])) :is(.npc-roster,.npc-journal,.npc-interact,.npc-objective,.walk-pad,.zoom),
+  #world:has(.levite-dialog:not([hidden])) :is(.walk-pad,.zoom,.npc-objective,.npc-interact,.npc-journal,.npc-roster,.npc-tip,#hint,.daylight-panel,.pilot-collection-launch),
+  .pilot-modal #world :is(.walk-pad,.zoom,.npc-tip,#hint,.daylight-panel,.npc-journal,.npc-roster),
+  #world:has(.mobile-menu[open]) :is(.daylight-panel,.pilot-collection-launch) { display: none; }
+}
+@media (max-width: 700px) and (max-height: 610px) {
+  #world .npc-objective { bottom: calc(var(--edge-bottom) + var(--dock-gap) + 103px); }
+  #world:has(.npc-interact:not([hidden])) .npc-objective { bottom: calc(var(--edge-bottom) + var(--dock-gap) + 152px); }
+}
+@media (max-width: 700px) and (orientation: landscape) and (max-height: 500px),
+       (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  #world .mobile-dock { max-width: 24rem; }
+  #world .explorer { max-height: min(62dvh, 25rem); }
+  #world :is(.npc-interact,.npc-objective,.pilot-nearby,.pilot-trigger) {
+    max-width: max(9rem,calc(100vw - var(--edge-left) - var(--edge-right) - 330px));
+    bottom: calc(var(--edge-bottom) + var(--dock-gap) + 4px);
+  }
+  #world .npc-objective { bottom: calc(var(--edge-bottom) + var(--dock-gap) + 56px); }
+  #world .levite-dialog, #world .pilot-panel { max-height: min(69dvh, 24rem); }
+  #world .npc-tip { width: max-content; max-width: 15rem; }
+}
+
+@media (min-width: 701px) and (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  #world :is(.levite-dialog,.pilot-panel) { left: auto; width: min(46vw, 24rem); margin-inline: 0; }
+}

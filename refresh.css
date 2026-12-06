@@ -1,0 +1,138 @@
+/* 2026-12 refresh: calmer HUD, journal-style opening, people cards. Loaded last on explore.html. */
+:root{--rf-ink:#f6ead3;--rf-quiet:#d8c6a6;--rf-panel:#231c15e8;--rf-line:#d9bb8566;--rf-brass:#e6c690;--rf-paper:#f2e6cf;--rf-paper-ink:#3a2c1d;--rf-red:#9c3b2a;--rf-serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif}
+
+/* Hide the daylight dial: the scene opens in morning light instead. */
+.daylight-panel{display:none!important}
+
+/* Top bar: title, language, one menu. */
+.identity h1{font-family:var(--rf-serif);font-weight:600;text-shadow:0 2px 14px #0007}
+.identity span{text-shadow:0 1px 8px #0008}
+.topbar{gap:10px}
+.topbar>.locale-control{order:1}
+.mobile-menu{order:2;position:relative;pointer-events:auto}
+.mobile-menu summary{list-style:none;display:grid;place-items:center;min-height:40px;min-width:72px;padding:6px 16px;border:1px solid var(--rf-line);border-radius:22px;background:var(--rf-panel);color:var(--rf-ink);font:600 13px/1.2 system-ui,"PingFang SC",sans-serif;cursor:pointer;backdrop-filter:blur(12px)}
+.mobile-menu summary::-webkit-details-marker{display:none}
+.mobile-menu summary::after{content:" ☰";opacity:.7}
+.mobile-menu[open] summary{background:var(--rf-brass);color:#2b1f12;border-color:var(--rf-brass)}
+@media (min-width:701px){
+  .mobile-menu>.top-actions{position:absolute;top:48px;right:0;display:grid!important;gap:6px;min-width:12rem;padding:8px;background:#241e16f7;border:1px solid var(--rf-line);border-radius:14px;box-shadow:0 14px 30px #0006}
+  .mobile-menu:not([open])>.top-actions{display:none!important}
+  .mobile-menu>.top-actions .gallery{display:grid;place-items:center;min-height:40px;border-radius:9px;font-size:13px}
+}
+
+/* Explorer panel starts folded on desktop; the folded button stays small. */
+.explorer.is-collapsed{width:auto!important;padding:6px!important;background:var(--rf-panel)}
+.explorer.is-collapsed .panel-toggle{margin:0}
+
+/* Left-side shortcuts: compact pills. */
+.npc-roster,.npc-journal{border-radius:22px!important;padding:9px 16px!important;font-size:13px!important;background:var(--rf-panel)!important;border-color:var(--rf-line)!important;color:var(--rf-ink)!important}
+.npc-roster::before{content:"◎ ";color:var(--rf-brass)}
+.npc-journal::before{content:"✦ ";color:var(--rf-brass)}
+.pilot-collection-launch{border-radius:22px!important;background:var(--rf-panel)!important;border-color:var(--rf-line)!important}
+.pilot-collection-launch::before{content:"❖ ";color:var(--rf-brass)}
+
+/* Current goal: a clear pill under the title. */
+@media (min-width:701px){
+  .npc-objective{top:104px!important;bottom:auto!important;left:50%!important;transform:translateX(-50%);max-width:min(560px,70vw)!important;text-align:center!important;font-size:14px!important;padding:10px 20px!important;border-radius:24px!important;background:#2a2117ee!important;border:1px solid var(--rf-brass)!important;color:var(--rf-ink)!important;box-shadow:0 8px 24px #0005!important}
+}
+.npc-objective{letter-spacing:.02em}
+.npc-waypoint{font-weight:600;text-shadow:0 1px 6px #000a}
+
+/* Opening card: a page from a traveller's journal, set low-left so the camp stays visible. */
+#guide-welcome{position:fixed;inset:auto auto clamp(18px,5vh,56px) clamp(18px,4vw,56px);margin:0;width:min(440px,calc(100vw - 36px));max-height:calc(100dvh - 120px);overflow:auto;padding:28px 30px 24px;border:0;border-radius:6px;color:var(--rf-paper-ink);background:
+  radial-gradient(120% 90% at 10% 0%,#fbf3e2 0%,transparent 60%),
+  radial-gradient(140% 100% at 100% 100%,#e2cfa9 0%,transparent 55%),
+  var(--rf-paper);box-shadow:0 24px 60px #0008,inset 0 0 0 1px #b8996a55,inset 0 0 40px #b0915f33}
+#guide-welcome::before{content:"旷野手记 · 第一页";display:block;margin-bottom:12px;font:600 11px/1 system-ui,sans-serif;letter-spacing:.24em;color:var(--rf-red)}
+#guide-welcome::backdrop{background:linear-gradient(90deg,#140d0880 0%,#140d0820 55%,transparent 100%)}
+#guide-welcome .welcome-kicker{color:#7a6346;font-size:12px;letter-spacing:.08em}
+#guide-welcome h2{font:600 34px/1.15 var(--rf-serif)!important;color:#2a1f13;margin:8px 0 12px!important}
+#guide-welcome p{color:#4d3d2a!important;font-size:15px!important;line-height:1.8!important}
+#guide-welcome .welcome-route{margin-top:16px;gap:6px}
+#guide-welcome .welcome-route span{border:1px solid #9d7f5466;color:#5a472f;background:#fffaf0aa;font-size:12px}
+#guide-welcome .welcome-route span:not(:last-child)::after{content:" →";opacity:.5}
+#guide-welcome .welcome-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+#guide-welcome .welcome-actions button{min-height:44px;border-radius:8px;border:1px solid #9d7f5488;background:transparent;color:#4a3824;font-size:14px;cursor:pointer}
+#guide-welcome .welcome-actions button:hover{background:#fff6e4}
+#guide-welcome .welcome-actions #guide-start{grid-column:1 / -1;order:-1;min-height:50px;background:#3a2a19;color:#f8ead0;border-color:#3a2a19;font-size:16px;font-weight:650;box-shadow:0 6px 16px #3a2a1944}
+#guide-welcome .welcome-actions #guide-start:hover{background:#4c3720}
+#guide-welcome .welcome-actions #guide-start::after{content:" →"}
+#guide-welcome .welcome-verse{margin-top:16px;padding-top:12px;border-top:1px dashed #9d7f5466;font:15px/1.7 var(--rf-serif);color:#5b4630}
+#guide-welcome .welcome-verse cite{display:block;font:12px system-ui,sans-serif;color:#8a7253;margin-top:2px;font-style:normal}
+
+/* People list as cards. */
+.roster-list{display:grid;gap:8px;margin-top:12px}
+.roster-card{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid #c6a7764d;border-radius:14px;background:#ffffff08}
+.roster-avatar{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0d7a8,#b0844b);color:#2b1d0f;font:600 20px/1 var(--rf-serif);box-shadow:inset 0 0 0 2px #fff3,0 3px 8px #0004}
+.roster-card[data-npc="widow"] .roster-avatar{background:radial-gradient(circle at 35% 30%,#e9c9b0,#8e5f4a)}
+.roster-card[data-npc="youth"] .roster-avatar{background:radial-gradient(circle at 35% 30%,#d9e4ef,#5f7d9a)}
+.roster-card[data-npc="artisan"] .roster-avatar{background:radial-gradient(circle at 35% 30%,#e3d4f0,#76598f)}
+.roster-card[data-npc="shepherd"] .roster-avatar{background:radial-gradient(circle at 35% 30%,#dfe8c9,#6f7d4a)}
+.roster-card[data-npc="family"] .roster-avatar,.roster-card[data-npc="child"] .roster-avatar{background:radial-gradient(circle at 35% 30%,#f3d0c5,#a2584a)}
+.roster-card strong{display:block;font:600 17px/1.2 var(--rf-serif);color:var(--rf-ink)}
+.roster-card strong em{font:500 11px system-ui,sans-serif;color:#9fd29a;font-style:normal;margin-left:4px}
+.roster-card small{display:block;font-size:12px;color:var(--rf-quiet);margin-top:2px}
+.roster-card .roster-status{margin:4px 0 0!important;font-size:12.5px!important;line-height:1.5!important;color:#efe0c4}
+.roster-card button{min-height:38px;padding:6px 12px;border-radius:10px;border:1px solid #c6a77680;background:transparent;color:var(--rf-ink);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.roster-card button.levite-primary{background:#dbc098;color:#2e2418;border-color:#dbc098}
+@media (max-width:700px){.roster-card{grid-template-columns:38px 1fr;}.roster-avatar{width:38px;height:38px;font-size:17px}.roster-card button{grid-column:1 / -1}}
+
+/* Dialogue and chapter panels: serif headings for warmth. */
+.levite-heading h2,.pilot-panel h2,.pilot-reader h2{font-family:var(--rf-serif)!important}
+.topbar>.locale-control{margin-left:auto}
+.mobile-menu summary{white-space:nowrap}
+.mobile-menu summary{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+@media (min-width:701px){.pilot-collection-launch{top:auto!important;right:auto!important;left:20px!important;bottom:355px!important;min-height:40px!important;padding:9px 16px!important;font-size:13px!important}}
+:root[data-language="en"] #guide-welcome::before{content:"Wilderness journal · Page 1"}
+
+/* Journey strip and map */
+.journey-strip{position:fixed;z-index:6;left:clamp(16px,2.2vw,28px);top:122px;display:flex;align-items:center;gap:5px;padding:6px 10px 6px 12px;border:1px solid var(--rf-line);border-radius:22px;background:#2a1f14e0;color:#f4e8d2;font:600 12px/1 system-ui,"PingFang SC",sans-serif;cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 18px #0004}
+.journey-strip:hover,.journey-strip:focus-visible{border-color:var(--rf-brass);outline:none}
+.journey-strip-label{margin-right:4px;letter-spacing:.04em}
+.journey-dot{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px dashed #c6a77699;color:#bda98a;font:600 11px/1 var(--rf-serif);font-style:normal}
+.journey-dot.is-done{border:0;background:radial-gradient(circle at 35% 30%,#d9784f,#8d3a24);color:#fbe9d0;box-shadow:inset 0 0 0 2px #f6ead055}
+.journey-dot.is-next{border:1.5px solid var(--rf-brass);color:var(--rf-ink);animation:journey-pulse 2.2s ease-in-out infinite}
+@keyframes journey-pulse{50%{box-shadow:0 0 0 5px #e6c69033}}
+.journey-map{position:fixed;z-index:30;left:clamp(16px,2.2vw,28px);top:166px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 200px);overflow:auto;padding:18px 18px 14px;border-radius:16px;background:#f2e6cf;color:#3a2c1d;box-shadow:0 24px 50px #0008}
+.journey-map header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.journey-map h2{margin:0;font:600 24px/1.2 var(--rf-serif);color:#2a1f13}
+.journey-map>p{margin:8px 0 12px;font-size:14px;line-height:1.7;color:#5a472f}
+.journey-close{min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid #9d7f5488;background:transparent;color:#4a3824;cursor:pointer}
+.journey-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;position:relative}
+.journey-list li{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;background:#fffaf0aa;border:1px solid #c9ad8040}
+.journey-list li.is-next{border-color:#8d3a24;background:#fff6e4}
+.journey-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px dashed #9d7f54;color:#7a6346;font:600 17px/1 var(--rf-serif)}
+.journey-list li.is-done .journey-mark{border:0;background:radial-gradient(circle at 35% 30%,#d9784f,#8d3a24);color:#fff}
+.journey-list strong{display:block;font:600 15px/1.35 var(--rf-serif);color:#2a1f13}
+.journey-list small{display:block;margin-top:2px;font-size:12px;color:#7a6346}
+.journey-list button{min-height:38px;padding:6px 12px;border-radius:9px;border:1px solid #9d7f5488;background:transparent;color:#4a3824;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.journey-list button.pilot-primary{background:#3a2a19;color:#f8ead0;border-color:#3a2a19}
+@media(max-width:700px){.journey-strip{top:auto;bottom:calc(env(safe-area-inset-bottom) + 280px);left:10px;padding:5px 8px}.journey-dot{width:20px;height:20px;font-size:10px}.journey-map{top:96px;left:8px;max-height:calc(100dvh - 420px)}}
+@media(prefers-reduced-motion:reduce){.journey-dot.is-next{animation:none}}
+
+/* Loading curtain */
+#loading.loading-curtain{position:fixed;inset:0;left:0;top:0;transform:none;z-index:40;display:grid;place-items:center;padding:24px;border:0;border-radius:0;background:linear-gradient(#120d08cc,#120d08ee),url(assets/courtyard-evening.jpg) center/cover no-repeat;color:#f3e6cc}
+#loading.loading-curtain[hidden]{display:none}
+.loading-inner{width:min(420px,88vw);text-align:center}
+.loading-title{margin:0 0 16px;font:600 clamp(22px,4vw,30px)/1.3 var(--rf-serif,serif);letter-spacing:.06em}
+.loading-bar{height:4px;border-radius:4px;background:#f3e6cc26;overflow:hidden}
+.loading-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a24e,#f1d58a);transition:width .25s ease}
+.loading-note{margin:10px 0 0;font-size:13px;color:#d8c7a6}
+.loading-verse{margin:26px 0 0;font:15px/1.8 var(--rf-serif,serif);color:#e9dabd;opacity:.85}
+#loading.loading-curtain a{color:#f1d58a}
+
+/* Phone: light-weight cinematic grade (desktop grades in the post shader) */
+@media (max-width:700px),(pointer:coarse) and (max-height:500px){
+  body:has(canvas) canvas{filter:contrast(1.07) saturate(1.07) brightness(.98)}
+  body:has(canvas)::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 95% at 50% 45%,transparent 55%,#1a100866 100%)}
+}
+
+/* Tidy interface: one visual language for pills, quieter hints once learned */
+body.hints-learned #hint, body.hints-learned .npc-tip{opacity:0;pointer-events:none;transition:opacity .8s ease}
+#hint, .npc-tip{transition:opacity .8s ease}
+.journey-strip, .npc-tip, #hint{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.npc-tip:empty{display:none}
+
+/* Gentle page-to-page transition */
+body.page-leaving::before{content:"";position:fixed;inset:0;z-index:100;background:#120d08;animation:page-fade .45s ease forwards}
+@keyframes page-fade{from{opacity:0}to{opacity:1}}

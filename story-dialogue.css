@@ -1,0 +1,92 @@
+.story-dialogue {
+  color:#f8ebd5;
+  --story-line:#c7a579;
+  --story-surface:#2b2319;
+  font-family:inherit;
+}
+.story-dialogue .story-line {
+  border-inline-start:2px solid var(--story-line);
+  padding:.12rem 0 .15rem .95rem;
+  margin:.8rem 0 1rem;
+}
+.story-dialogue .story-speaker {
+  color:#e9c48c;
+  font-size:.875rem;
+  font-weight:680;
+  margin:0 0 .3rem;
+}
+.story-dialogue .story-words {
+  color:#f8ebd5;
+  font-size:1.0625rem;
+  line-height:1.65;
+  margin:0;
+}
+.story-dialogue .story-echo {
+  font-size:.875rem;
+  color:#d7c5a9;
+  line-height:1.5;
+  margin:.65rem 0;
+}
+.story-dialogue .story-actions {
+  display:grid;
+  gap:7px;
+}
+.story-dialogue button {
+  min-height:44px;
+  color:#f8ebd5;
+  border:1px solid #937858;
+  border-radius:7px;
+  background:#322819;
+  padding:.55rem .78rem;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+}
+.story-dialogue button:hover {background:#443321}
+.story-dialogue button:focus-visible,.story-modal>header button:focus-visible {outline:2px solid #ffdb9e;outline-offset:3px}
+.story-dialogue button.story-primary,.story-dialogue button.story-primary:hover {
+  background:#eac995;
+  color:#281e12;
+  border-color:#eac995;
+  font-weight:650;
+}
+.story-dialogue .story-voice {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.story-dialogue .story-voice button {font-size:.85rem;background:#262017}
+.story-dialogue .story-voice button[aria-pressed=true] {color:#f2d6a7;border-color:#c9aa7b}
+.story-dialogue .story-voice button:disabled {opacity:.5;cursor:default}
+.story-dialogue .story-voice-status {font-size:.875rem;color:#ead0a8;margin:.35rem 0 0}
+.story-modal {
+  box-sizing:border-box;
+  width:min(610px,calc(100% - 20px));
+  padding:16px 20px;
+  border:1px solid #94764f;
+  border-radius:13px;
+  background:#211b14;
+  color:#f8ebd5;
+  margin:auto auto min(5dvh,36px);
+  max-height:calc(100dvh - 20px);
+}
+.story-modal::backdrop {background:linear-gradient(0deg,#0d0b08d9,#17120e59 58%)}
+.story-modal>header {display:flex;align-items:center;justify-content:space-between;gap:10px;color:#ecce9f}
+.story-modal>header h2 {font-size:1.05rem;margin:0}
+.story-modal>header button {min-height:44px}
+.levite-dialog.npc-conversation.story-active {width:min(360px,calc(100vw - 32px))}
+.story-active .levite-heading h2 {margin:0;font-size:1.15rem}
+.story-active .levite-heading small {font-size:.875rem;letter-spacing:0}
+@media(max-width:640px){
+  .levite-dialog.npc-conversation.story-active{width:auto;max-height:48dvh;padding:14px}
+  .story-active .levite-heading{top:-14px;margin:-14px -14px 6px;padding:9px 14px}
+  .story-modal{padding:13px 14px;margin-block:auto 8px}
+  .story-dialogue .story-words{font-size:1rem}
+  .story-dialogue .story-line{margin:.55rem 0 .75rem}
+  .story-dialogue .story-voice{margin-top:7px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .story-line{animation:story-line-in .18s ease-out}
+  @keyframes story-line-in {from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:none}}
+}

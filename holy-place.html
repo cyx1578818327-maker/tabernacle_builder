@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#25190f">
+  <meta name="description" content="从主帐入口观察圣所，在三维视图中近看金灯台、陈设饼桌、金香坛和内幔。">
+  <title>会幕圣所 · 室内观察</title>
+  <link rel="stylesheet" href="explore.css?v=6">
+  <link rel="stylesheet" href="holy-place.css?v=21">
+  <link rel="stylesheet" href="daylight.css?v=1">
+  <link rel="stylesheet" href="panel-toggle.css?v=1">
+  <link rel="preload" as="image" href="assets/holy-place-preview-current.jpg?v=17" fetchpriority="high">
+  <link rel="stylesheet" href="levite-guide.css?v=7">
+  <link rel="stylesheet" href="story-dialogue.css?v=1">
+  <link rel="stylesheet" href="atmosphere.css?v=3">
+  <link rel="stylesheet" href="locale.css?v=3">
+  <link rel="stylesheet" href="naya-chapter.css?v=5">
+  <link rel="stylesheet" href="mobile-world.css?v=1">
+  <link rel="stylesheet" href="refresh.css?v=7">
+  <link rel="stylesheet" href="handson.css?v=10">
+  <script type="module" src="locale.js?v=19"></script>
+</head>
+<body class="holy">
+  <main id="world" aria-label="圣所三维观察">
+    <div id="viewport"></div>
+    <div id="aaron-service-status" role="status" hidden></div>
+    <div id="loading" role="status">正在载入圣所…</div>
+    <header class="topbar">
+      <div class="identity"><span id="room-label">THE TABERNACLE · HOLY PLACE</span><h1 id="room-title">观察圣所</h1></div>
+      <nav class="top-actions" aria-label="参观入口">
+        <a class="gallery annual-link" href="veil-journey.html?v=72#veil">幔子前的等候</a>
+        <button class="gallery" type="button" id="aaron-service-launch" disabled>亚伦的灯火与馨香</button>
+        <button class="gallery" type="button" data-tabernacle-music aria-pressed="false" title="配乐 · 帷幕前">播放配乐</button>
+        <a class="gallery" href="main-tent.html?v=41">会幕全图</a>
+        <a class="gallery" href="explore.html?v=39#tent">主帐入口</a>
+      </nav>
+    </header>
+    <section class="explorer" id="explorer" aria-label="圣所观察控制">
+      <div class="switch" role="group" aria-label="参观模式"><button id="player-walk" aria-pressed="true">玩家步行</button><button id="object-study" aria-pressed="false">观察器具</button></div>
+      <div class="guide-meta"><span id="route-count">主帐内</span><span id="orientation">左南 · 右北</span></div>
+      <div class="places" id="holy-views" role="group" aria-label="圣所观察位置">
+        <button data-view="entry" aria-pressed="true" disabled>入口全景</button>
+        <button data-view="lamp" aria-pressed="false" disabled>金灯台</button>
+        <button data-view="table" aria-pressed="false" disabled>陈设饼桌</button>
+        <button data-view="altar" aria-pressed="false" disabled>金香坛</button>
+        <button data-view="veil" aria-pressed="false" disabled>内幔</button>
+      </div>
+      <div class="places" id="inner-views" role="group" aria-label="至圣所观察位置" hidden>
+        <button data-view="inner" aria-pressed="false" disabled>幔后全景</button>
+        <button data-view="ark" aria-pressed="false" disabled>柜身与杠</button>
+        <button data-view="mercy" aria-pressed="false" disabled>施恩座</button>
+      </div>
+      <div class="place-copy" aria-live="polite">
+        <h2 id="place-title">从入口望向内幔</h2>
+        <p id="place-note">面向内幔时，左边是南侧金灯台，右边是北侧陈设饼桌。金香坛在内幔前。</p>
+        <a class="passage" id="passage" href="https://www.biblegateway.com/passage/?search=Exodus+26%3A31-35&version=NIV" target="_blank" rel="noopener">出埃及记 26:31–35 ↗</a>
+      </div>
+      <div class="study-actions" id="study-actions" hidden>
+
+        <details id="scale-panel">
+          <summary>比较器具尺寸</summary>
+          <div class="scale-copy">
+            <dl>
+              <div><dt>金灯台</dt><dd>本体高约 1.60 米、七盏展开约 1.65 米。含火焰高约 1.70 米。</dd></div>
+              <div><dt>陈设饼桌</dt><dd>桌面长 1.00 米、宽 0.50 米，离地 0.75 米。</dd></div>
+              <div><dt>金香坛</dt><dd>坛身长、宽各 0.50 米，坛面约高 1.00 米，至坛角尖约 1.11 米。</dd></div>
+            </dl>
+            <p>本场景按 1 肘约 0.50 米建模。灯台的高宽为复原设定，经文给出的是金料重量和构造。</p>
+          </div>
+        </details>
+      </div>
+      <nav class="interior-route" aria-label="室内参观路线" hidden>
+        <a id="interior-prev" href="explore.html?v=39#tent">← 主帐入口</a>
+        <a id="interior-next" href="#lamp">下一站 · 金灯台 →</a>
+      </nav>
+    </section>
+    <div class="walk-pad" id="interior-pad" aria-label="玩家步行方向"><button class="up" data-direction="forward" aria-label="向前走">↑</button><button data-direction="left" aria-label="向左转">←</button><button data-direction="back" aria-label="向后走">↓</button><button data-direction="right" aria-label="向右转">→</button></div>
+    <div class="zoom" aria-label="缩放">
+      <button id="closer" aria-label="放大" disabled>＋</button>
+      <button id="farther" aria-label="缩小" disabled>−</button>
+    </div>
+    <div id="hint">拖动调整视角 · 滚轮或按钮缩放</div>
+  </main>
+  <script type="module" src="holy-place.js?v=74"></script>
+  <script type="module" src="panel-toggle.js?v=4"></script>
+  <script type="module" src="music.js?v=1"></script>
+</body>
+</html>

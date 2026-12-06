@@ -1,0 +1,19 @@
+Three.js 0.170.0 and RGBELoader: MIT. Copyright three.js authors. See ../vendor/THREE-LICENSE.txt. Source: https://github.com/mrdoob/three.js
+Poly Haven assets (CC0):
+Wood Floor Deck: https://polyhaven.com/a/wood_floor_deck (diffuse 1k, local wood.jpg)
+Aerial Sand: https://polyhaven.com/a/aerial_sand (diffuse 1k, local sand.jpg)
+Kloofendal 48d Partly Cloudy Pure Sky: https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky (HDR 1k, local sky.hdr)
+Asset license: https://polyhaven.com/license
+Powered by Poly Haven. API used at build time only. Textures do not establish ancient species/material appearance; background camp, terrain and tent are educational reconstructions.
+
+Explore scene: geometry adapted from the Tabernacle v6 Blender project.
+Poly Haven CC0 surfaces: https://polyhaven.com/a/brown_leather
+https://polyhaven.com/a/rough_linen
+https://polyhaven.com/a/gravelly_sand
+Three.js GLTFLoader and BufferGeometryUtils r170, MIT, see vendor/THREE-LICENSE.txt.
+
+Levite youth guide (Elian): original fictional educational character and clothing. Head geometry adapted from the same MakeHuman HM08 CC0 base already credited for Aaron. No historical identity or exact garment reconstruction is claimed.
+
+Living courtyard cast: Naya (widow), Adi (weaver), Ethan (shepherd), Tirzah and Joann (family). Fictional educational characters, original clothing, poses, and props. Anatomical base adapted from the same credited MakeHuman CC0 assets. Scripture references distinguish the specific low-income sin offering of Leviticus 5 from Leviticus 2 grain offerings.
+
+2026-12 art pass: altar, goat-hair tents, acacia/broom/grass models and all assets/art textures were modelled and baked in Blender 5.3 (Cycles) for this project.

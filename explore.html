@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#252018">
+  <meta name="description" content="在三维旷野外院中步行，观察会幕的空间与覆盖。">
+  <title>走进会幕 · 外院探索</title>
+  <link rel="stylesheet" href="explore.css?v=21">
+  <link rel="stylesheet" href="daylight.css?v=1">
+  <link rel="stylesheet" href="panel-toggle.css?v=1">
+  <link rel="stylesheet" href="levite-guide.css?v=7">
+  <link rel="stylesheet" href="story-dialogue.css?v=1">
+  <link rel="stylesheet" href="atmosphere.css?v=3">
+  <link rel="stylesheet" href="locale.css?v=3">
+  <link rel="stylesheet" href="naya-chapter.css?v=5">
+  <link rel="stylesheet" href="mobile-world.css?v=1">
+  <link rel="stylesheet" href="refresh.css?v=7">
+  <link rel="stylesheet" href="handson.css?v=10">
+  <script type="module" src="locale.js?v=20"></script>
+</head>
+<body>
+  <main id="world" aria-label="会幕外院三维探索">
+    <div id="viewport"></div>
+    <div class="offering-overlay" aria-label="素祭场景操作">
+      <button type="button" id="offering-hotspot" hidden></button>
+      <span class="offering-world-label" id="offering-left-label" hidden>留给祭司的细面</span>
+      <span class="offering-world-label" id="offering-altar-label" hidden>坛上的纪念份</span>
+    </div>
+    <div id="loading" role="status">正在载入会幕…</div>
+    <header class="topbar">
+      <div class="identity"><span>THE TABERNACLE</span><h1>走进会幕</h1></div>
+      <nav class="top-actions" aria-label="参观入口">
+        <button class="gallery" type="button" data-tabernacle-music aria-pressed="false" title="配乐 · 帷幕前">播放配乐</button>
+        <button class="gallery" id="open-guide" disabled>参观导览</button>
+        <a class="gallery" href="main-tent.html?v=41">会幕全图</a>
+      </nav>
+    </header>
+    <section class="explorer" id="explorer" aria-label="探索控制">
+      <div id="guide-route" hidden>
+        <div class="guide-meta"><span>拿娅的一包细面</span><span id="guide-counter"></span></div>
+        <ol class="guide-track" aria-label="参观路线">
+          <li>院门</li><li>铜坛</li><li>铜盆</li><li>主帐入口</li><li>圣所 →</li>
+        </ol>
+      </div>
+      <div class="switch" role="group" aria-label="探索模式">
+        <button id="orbit" aria-pressed="true" disabled>观察场景</button>
+        <button id="walk" aria-pressed="false" disabled>玩家步行</button>
+      </div>
+      <div class="places" role="group" aria-label="快捷视角">
+        <button data-place="overview" aria-pressed="true" disabled>全景</button>
+        <button data-place="gate" aria-pressed="false" disabled>院门</button>
+        <button data-place="altar" aria-pressed="false" disabled>铜坛</button>
+        <button data-place="basin" aria-pressed="false" disabled>铜盆</button>
+        <button data-place="fence" aria-pressed="false" disabled>院柱</button>
+        <button data-place="posts" aria-pressed="false" disabled>柱脚</button>
+        <button data-place="tent" aria-pressed="false" disabled>主帐</button>
+      </div>
+      <div class="place-copy" aria-live="polite">
+        <h2 id="place-title" tabindex="-1">外院全景</h2>
+        <p id="place-note">从院门沿中轴看向铜坛、铜盆和主帐。</p>
+      </div>
+      <button class="holy-link" type="button" id="camp-walk" disabled>前往院门外营地 →</button>
+      <div class="layers" id="layers" hidden>
+        <p>逐层查看覆盖</p>
+        <div class="layer-options" role="group" aria-label="逐层查看覆盖">
+          <button data-layer="0" aria-pressed="true">完整</button>
+          <button data-layer="1" aria-pressed="false">染红皮层</button>
+          <button data-layer="2" aria-pressed="false">毛织层</button>
+          <button data-layer="3" aria-pressed="false">细麻</button>
+        </div>
+        <button type="button" id="cover-detail" aria-pressed="false">近看帐口厚边</button>
+      </div>
+      <button type="button" id="fence-detail" aria-pressed="false" hidden>近看织纹与挂钩</button>
+      <a class="holy-link" id="holy-link" href="holy-place.html?v=39#entry" hidden>进入圣所 →</a>
+      <div class="courtyard-walk" id="courtyard-walk" hidden>
+        <section id="offering-stop" aria-label="献祭练习" hidden>
+          <div id="offering-choices" class="offering-choices" aria-label="选择献祭方式">
+            <button type="button" data-offering="burnt">燔祭 <small>公牛</small></button>
+            <button type="button" data-offering="grain">素祭 <small>细面、油与乳香</small></button>
+            <button type="button" data-offering="peace">平安祭 <small>牛群中的祭牲</small></button>
+          </div>
+          <div id="offering-steps" hidden>
+            <div class="offering-meta">
+              <strong id="offering-progress"></strong>
+              <a id="offering-reference" target="_blank" rel="noopener">查看经文 ↗</a>
+              <button type="button" id="offering-sound" aria-pressed="true">音效开</button>
+            </div>
+            <p id="offering-intro"></p>
+            <p id="offering-prompt"></p>
+            <div class="offering-options">
+              <button type="button" id="offering-next"></button>
+              <button type="button" id="offering-alternate" hidden></button>
+            </div>
+            <p id="offering-feedback" role="status"></p>
+            <button type="button" id="offering-other">换一种祭</button>
+          </div>
+          <button type="button" id="offering-continue" class="holy-link">跳过这站，继续参观</button>
+        </section>
+      </div>
+      <div id="guide-actions" hidden>
+        <div class="guide-nav">
+          <button id="guide-prev">上一站</button>
+          <button class="guide-primary" id="guide-next">下一站</button>
+        </div>
+        <button class="guide-exit" id="guide-exit">退出导览，继续自由探索</button>
+      </div>
+    </section>
+    <div class="walk-pad" id="walk-pad" hidden aria-label="步行方向">
+      <button data-direction="forward" class="up" aria-label="向前走">↑</button>
+      <button data-direction="left" aria-label="向左转">←</button>
+      <button data-direction="back" aria-label="向后走">↓</button>
+      <button data-direction="right" aria-label="向右转">→</button>
+    </div>
+    <div class="zoom" id="zoom" aria-label="缩放">
+      <button id="closer" aria-label="放大" disabled>＋</button>
+      <button id="farther" aria-label="缩小" disabled>−</button>
+    </div>
+    <div id="hint">拖动旋转 · 滚轮或双指缩放</div>
+    <div id="aaron-transition" hidden aria-live="polite">进入圣所…</div>
+    <dialog id="guide-welcome" aria-labelledby="guide-welcome-title">
+      <div class="welcome-kicker">傍晚 · 以色列营地 · 会幕院门外</div>
+      <h2 id="guide-welcome-title">拿娅的一包细面</h2>
+      <p>夕阳西斜，寡妇拿娅抱着一小包细面等在院门外。她连两只鸟也负担不起，又怕记错了规定。你愿意陪她查经、弄清楚吗？</p>
+      <div class="welcome-route" aria-label="院门、铜坛、铜盆、主帐入口">
+        <span>观察包裹</span><span>比较线索</span><span>预备方案</span><span>解释理由</span>
+      </div>
+      <div class="welcome-actions">
+        <button id="guide-free">自由走走</button>
+        <button class="guide-primary" id="guide-start" autofocus>翻开手记，去见拿娅</button>
+        <button id="guide-space">跟着导览看会幕</button>
+      </div>
+      <p class="welcome-verse">又当为我造圣所，使我可以住在他们中间。<cite>出埃及记 25:8 · 和合本</cite></p>
+    </dialog>
+  </main>
+  <script type="module" src="explore.js?v=80"></script>
+  <script type="module" src="panel-toggle.js?v=4"></script>
+  <script type="module" src="music.js?v=1"></script>
+</body>
+</html>

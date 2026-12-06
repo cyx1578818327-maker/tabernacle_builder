@@ -1,0 +1,115 @@
+:root {
+  color-scheme: dark;
+  --canvas: #1c1a17;
+  --ink: #f3ede1;
+  --quiet: #c2b8a6;
+  --line: #53493c;
+  --brass: #ddbd84;
+  --serif: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+  --sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body.museum { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--sans); }
+.museum a { color: inherit; text-decoration: none; }
+.museum a:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
+.museum p { margin: 0; }
+.museum img { display: block; width: 100%; height: auto; }
+.museum-header, .museum-hero, .museum-section, .museum-footer { width: min(1380px, 100% - 96px); margin-inline: auto; }
+.museum-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 88px; border-bottom: 1px solid var(--line); }
+.museum-mark { display: inline-flex; align-items: center; gap: 11px; font-family: var(--serif); font-size: 22px; letter-spacing: .08em; }
+.museum-mark small { display: block; font: 9px/1.6 var(--sans); letter-spacing: .25em; color: var(--brass); }
+.mark-icon { font-size: 27px; color: var(--brass); }
+.museum-header nav, .museum-footer nav { display: flex; flex-wrap: wrap; gap: 26px; color: var(--quiet); font-size: 14px; }
+.museum-header nav a[aria-current] { color: var(--ink); }
+.museum-header nav a:hover, .museum-footer nav a:hover { color: var(--brass); }
+.museum-button { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; gap: 13px; padding: 9px 15px; border: 1px solid #8d7959; border-radius: 5px; font-size: 14px; line-height: 1.35; }
+.museum-button:hover { border-color: var(--brass); background: #342b1e; }
+.museum-button.primary { background: var(--brass); border-color: var(--brass); color: #211a12; font-weight: 650; }
+.museum-button.primary:hover { background: #efd39d; }
+.museum-button.quiet { border-color: var(--line); }
+.museum-hero { display: grid; grid-template-columns: minmax(250px,.64fr) minmax(0,1.36fr); gap: clamp(30px,5vw,86px); align-items: center; padding-block: clamp(38px,6vw,95px) 64px; }
+.hero-copy { max-width: 440px; }
+.museum-kicker { color: var(--quiet); font-size: 12px; letter-spacing: .19em; font-weight: 600; }
+.museum-kicker span { color: var(--brass); }
+.museum h1, .museum h2, .museum h3 { font-family: var(--serif); font-weight: 650; margin: 0; }
+.museum h1 { font-size: clamp(53px,7vw,104px); letter-spacing: -.045em; line-height: 1.13; margin-block: 17px 20px; }
+.museum h1 span { color: var(--brass); }
+.hero-copy > p:not(.museum-kicker), .section-heading > p, .priest-intro { font-size: 15px; line-height: 1.9; color: var(--quiet); }
+.museum-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.museum figure { margin: 0; }
+.hero-image > a { display: block; position: relative; overflow: hidden; border: 1px solid #655340; border-radius: 8px; }
+.hero-image img { aspect-ratio: 1.66; object-fit: cover; }
+.image-action { position: absolute; right: 14px; bottom: 14px; background: #252018ed; padding: 10px 13px; border-radius: 4px; border: 1px solid #88745b; font-size: 13px; }
+.hero-image a:hover .image-action { color: var(--brass); }
+.museum figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px; margin-top: 10px; color: var(--quiet); font-size: 12px; }
+.museum-section { border-top: 1px solid var(--line); padding-block: 46px 64px; scroll-margin-top: 18px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+.museum h2 { font-size: clamp(32px,4vw,52px); margin-top: 9px; }
+.route-cards { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 13px; }
+.route-card { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: #24201a; }
+.route-card:hover { border-color: var(--brass); }
+.route-card img { aspect-ratio: 1.67; object-fit: cover; }
+.route-card div { position: relative; padding: 15px 16px 17px; }
+.route-card span, .route-card b { color: var(--brass); font-size: 12px; }
+.route-card h3 { margin-block: 6px 8px; padding-right: 12px; font-size: clamp(17px,1.7vw,23px); }
+.route-card p { color: var(--quiet); font-size: 13px; line-height: 1.6; }
+.route-card b { position: absolute; top: 15px; right: 14px; }
+.priest-section { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1fr); align-items: center; gap: clamp(32px,7vw,104px); }
+.priest-section figure { justify-self: center; width: min(100%,470px); }
+.priest-section img { border: 1px solid var(--line); border-radius: 7px; }
+.priest-intro { margin-block: 14px 20px !important; }
+.priest-section dl { margin-block: 0 20px; }
+.priest-section dl div { display: grid; grid-template-columns: 94px 1fr; gap: 14px; border-top: 1px solid var(--line); padding-block: 11px; font-size: 14px; line-height: 1.6; }
+.priest-section dt { color: var(--brass); }
+.priest-section dd { margin: 0; color: var(--quiet); }
+.curator-note { padding: 12px 14px; background: #2a241b; border-left: 2px solid #a98a59; color: var(--quiet); font-size: 13px; line-height: 1.7; }
+.museum-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-block: 24px 34px; border-top: 1px solid var(--line); color: var(--quiet); font-size: 13px; }
+@media(max-width: 950px) {
+  .museum-header, .museum-hero, .museum-section, .museum-footer { width: calc(100% - 52px); }
+  .route-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width: 670px) {
+  .museum-header, .museum-hero, .museum-section, .museum-footer { width: calc(100% - 34px); }
+  .museum-header { min-height: 68px; gap: 12px; }
+  .museum-header nav { gap: 12px; font-size: 12px; }
+  .museum-mark { font-size: 17px; gap: 5px; }
+  .mark-icon { font-size: 18px; }
+  .museum-mark small { font-size: 7px; }
+  .header-action { display: none; }
+  .museum-hero, .priest-section { grid-template-columns: 1fr; gap: 24px; padding-block: 33px; }
+  .museum h1 br { display: none; }
+  .museum h1 { font-size: clamp(40px,9vw,60px); }
+  .section-heading { flex-direction: column; align-items: start; gap: 9px; }
+  .route-card div { padding-inline: 10px; }
+  .route-card h3 { padding-right: 0; }
+  .priest-section figure { width: min(100%,350px); }
+}
+.museum-audio {
+  cursor: pointer; background: transparent; border: 0; color: var(--brass);
+  font: inherit; padding: 0; white-space: nowrap;
+}
+.museum-audio:hover { color: var(--ink); }
+.museum-audio:focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
+
+/* 2026-12 refresh */
+.museum h1{font-size:clamp(40px,4.1vw,64px);letter-spacing:-.02em;line-height:1.12}
+.museum h1 .nw{display:block;white-space:nowrap}
+.museum h1 .accent{color:var(--brass)}
+.hero-copy{max-width:520px}
+.museum-hero{grid-template-columns:minmax(300px,.8fr) minmax(0,1.2fr)}
+.hero-image img{filter:saturate(1.05)}
+.chapter-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.chapter-card{position:relative;display:block;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#24201a;transition:border-color .2s,transform .2s}
+.chapter-card:hover{border-color:var(--brass);transform:translateY(-3px)}
+.chapter-card img{aspect-ratio:1.5;object-fit:cover;transition:transform .5s}
+.chapter-card:hover img{transform:scale(1.04)}
+.chapter-card div{padding:16px 18px 20px;border-top:1px solid var(--line)}
+.chapter-card span{color:var(--brass);font-size:12px;letter-spacing:.12em}
+.chapter-card h3{font-size:clamp(20px,2vw,27px);margin-block:6px 8px}
+.chapter-card p{color:var(--quiet);font-size:14px;line-height:1.7}
+.chapter-card::after{content:"开始 →";position:absolute;right:14px;top:14px;padding:6px 11px;border-radius:20px;background:#1c1a17d9;border:1px solid #d9bb8577;color:var(--ink);font-size:12px;opacity:0;transition:opacity .2s}
+.chapter-card:hover::after{opacity:1}
+:root[data-language="en"] .chapter-card::after{content:"Start →"}
+@media(max-width:950px){.chapter-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.museum-hero{grid-template-columns:1fr}}
+@media(max-width:670px){.chapter-cards{grid-template-columns:1fr}.museum h1 .nw{white-space:normal}}
+@media (prefers-reduced-motion:reduce){.chapter-card,.chapter-card img{transition:none}}
