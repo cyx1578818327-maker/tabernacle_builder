@@ -1,11 +1,11 @@
 import * as T from './vendor/three.module.js';
-import {verseCard} from './verse-card.js?v=2';
+import {verseCard,bsbReader} from './verse-card.js?v=3';
 import {createDialogueFraming} from './dialogue-framing.js?v=1';
 import {navigationWaypoint} from './camp-layout.js?v=1';
-import {WEAVER_KEY,restoreWeaver,reduceWeaver,weaverStage,sampleIds,destinationIds,fieldStops} from './weaver-state.js?v=1';
+import {WEAVER_KEY,restoreWeaver,reduceWeaver,weaverStage,sampleIds,destinationIds,fieldStops} from './weaver-state.js?v=2';
 import {weaverPassages,weaverEsvUrl} from './weaver-scripture.js?v=1';
 import {awardWeaverStamp,WEAVER_STAMP_SVG} from './journey-collection.js?v=5';
-import {mountLoom,mountSorter,reaction,stampCeremony,reflection} from './handson.js?v=7';
+import {mountLoom,mountSorter,reaction,stampCeremony,reflection} from './handson.js?v=8';
 const adiLines={firstPass:['第一纬要从第一根经线的上面过去。看看哪根综杆会把第一根留在下面？','The first row should pass over the first warp. Which rod leaves warp 1 down?'],alternate:['和上一纬一样了！这样纬线会滑出来。换另一根综杆试试。','That matches the last row — the weft would slip out. Try the other rod.'],incomplete:['还有织物没放好呢，三块都要找到位置。','Some cloth still has no place. All three need one.'],linen:['外院的白幔是用捻的细麻做的，你再看看出27:9？','The white court hangings are fine twined linen — look again at Exodus 27:9?'],coloured:['蓝、紫、朱红的那块是院门的门帘，不是盖在帐幕上的。','The blue, purple and scarlet piece is the gate screen, not a tent covering.'],goat:['山羊毛织的那块粗一些，是盖在帐幕上的罩棚。','The coarser goat-hair cloth is the covering over the tent.'],people:['只有金银值得记下吗？经上可特别记了那些亲手纺线的妇女呢。','Only gold and silver worth remembering? Scripture names the women who spun with their own hands.']};
 const swatches={linen:'repeating-linear-gradient(0deg,#f4efe2 0 3px,#e4dccb 3px 4px),repeating-linear-gradient(90deg,#f4efe2 0 3px,#ddd3bf 3px 4px)',coloured:'repeating-linear-gradient(90deg,#2f4f8f 0 6px,#5b2f6e 6px 12px,#a3262a 12px 18px,#efe9dc 18px 22px)',goat:'repeating-linear-gradient(45deg,#4a3a2e 0 3px,#5b4636 3px 6px),#4a3a2e'};
 const placeArt={court:'linear-gradient(180deg,#d9c9a4 0 15%,#f4efe2 15% 85%,#b39a6c 85%)',screen:'linear-gradient(180deg,#d9c9a4 0 15%,transparent 15%),repeating-linear-gradient(90deg,#2f4f8f 0 10px,#5b2f6e 10px 20px,#a3262a 20px 30px,#efe9dc 30px 36px)',cover:'linear-gradient(170deg,#7a3f22 0 30%,#4a3a2e 30% 100%)'};
@@ -37,7 +37,7 @@ export function createWeaverChapter({scene,canvas,camera,workshop,player,getNpc,
   save();sync();return !result.error;}
  function shut(){revealCover(false);view=null;panel.hidden=true;document.body.classList.remove('pilot-modal');framing.reset();focusBefore?.focus?.();updateHud();}
  function exit(){shut();active=false;hud.hidden=trigger.hidden=true;marker.visible=false;document.body.classList.remove('pilot-active');save();}
- function open(next){closeNpc?.();focusBefore=document.activeElement;view=next;panel.hidden=false;trigger.hidden=true;document.body.classList.add('pilot-modal');render();panel.scrollTop=0;panel.querySelector('button')?.focus();}
+ function open(next){closeNpc?.();focusBefore=document.activeElement;view=next;panel.hidden=false;trigger.hidden=true;document.body.classList.add('pilot-modal');render();panel.scrollTop=0;{const h=panel.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}else panel.querySelector('button')?.focus();}}
  function start(){active=true;enterWalk?.();document.body.classList.add('pilot-active');feedback=null;open(getNpc()?weaverStage(state):'loading');updateHud();}
  function showReading(id='court'){backView=panel.hidden?null:view;passage=id;open('scripture');}
  function returnReading(mark=false){if(mark&&state.started&&!state.done)emit({type:'READ',id:passage});const previous=backView;backView=null;if(previous)open(previous);else shut();}
@@ -47,10 +47,10 @@ export function createWeaverChapter({scene,canvas,camera,workshop,player,getNpc,
  function renderReading(){
   text('留意经文怎样区分材料、位置和参与的人。这里列的是所标节数，空缺的节数没有拼接成连续引文。','Observe the materials, locations, and people in the text. Only the numbered verses are shown; omitted verses are not presented as continuous text.');
   const tabs=node('div',null,'pilot-scripture-tabs');for(const id of ['court','cover','people']){const b=button(weaverPassages[id].zh,weaverPassages[id].en,()=>{passage=id;render();});b.setAttribute('aria-pressed',String(id===passage));tabs.append(b);}panel.append(tabs);
-  const p=weaverPassages[passage];panel.append(node('h3',en()?p.en+' · ESV':p.zh+' · 和合本'));
-  if(en()){const f=node('iframe');f.className='pilot-esv-reader';f.title=p.en+' — ESV';f.src=weaverEsvUrl(passage);f.referrerPolicy='strict-origin-when-cross-origin';panel.append(f);text('ESV text is provided by Crossway’s reader. If unavailable, open the source below.','ESV text is provided by Crossway’s reader. If unavailable, open the source below.');}
+  const p=weaverPassages[passage];panel.append(node('h3',en()?p.en+' · BSB':p.zh+' · 和合本'));
+  if(en()){panel.append(bsbReader(p.ref,p.en));}
   else {const verses=node('div',null,'pilot-verses');for(const [n,v]of p.verses){const row=node('p');row.append(node('sup',n),node('span',v));verses.append(row);}panel.append(verses);}
-  const a=node('a',t('打开经文来源','Open passage source'),'pilot-source');a.href=en()?'https://www.esv.org/'+encodeURIComponent(p.ref)+'/':'https://zh.wikisource.org/wiki/聖經_(和合本)/出埃及記';a.target='_blank';a.rel='noopener';panel.append(a);
+  const a=node('a',t('打开经文来源','Open passage source'),'pilot-source');a.href=en()?'https://www.biblegateway.com/passage/?version=BSB&search='+encodeURIComponent(p.ref):'https://zh.wikisource.org/wiki/聖經_(和合本)/出埃及記';a.target='_blank';a.rel='noopener';panel.append(a);
   actions(button('已读这一段','I have read this passage',()=>returnReading(true),true),button('返回，不标记已读','Back without marking as read',()=>returnReading(false)));
  }
  function render(){
@@ -63,7 +63,7 @@ export function createWeaverChapter({scene,canvas,camera,workshop,player,getNpc,
   if(!['intro','done'].includes(view)){const ol=node('ol',null,'pilot-progress');for(const [stage,zh,eng]of [['samples','样本','Inspect'],['weave','经纬','Interlace'],['sort','用途','Match'],['return','分享','Share']]){const li=node('li',t(zh,eng));if(stage===weaverStage(state))li.setAttribute('aria-current','step');if(stage===weaverStage(state))li.className='is-current';ol.append(li);}panel.append(ol);}
   if(view==='intro'){
    text('亚笛：“我把几份样本留在架上了。远看都是布，近看却各不一样。愿意陪我核对它们要用在哪里吗？”','Adi: “I have left three samples on the rack. They all look like cloth from a distance, but look closer. Will you help me check where each belongs?”');
-   text('你会亲自查看样本、试一段经纬交织，再带着经文去看会幕。亚笛在工作区等你回来。','Inspect the samples, try interlacing threads, then compare them with the Tabernacle using Scripture. Adi will wait in his work area.');
+   text('你会亲自查看样本、试一段经纬交织，再把每块织物放到会幕上它的位置。','Inspect the samples, try interlacing threads, then place each cloth where it belongs on the Tabernacle.');
    actions(button('一起整理样本','Let’s examine the samples',()=>{emit({type:'START'});stepNext();},true),button('先看看营地','Explore camp first',exit));
   }else if(view==='samples'){
    text('点一块织物，或用下面的按钮。三块都看一看，留意纤维、交织和收边。','Select a cloth or use the buttons below. Examine each one: its fibres, interlacing, and bound edge.');
@@ -71,21 +71,21 @@ export function createWeaverChapter({scene,canvas,camera,workshop,player,getNpc,
    if(sampleIds.every(id=>state.inspected[id]))actions(button('样本看清了，查阅经文','Read Scripture next',stepNext,true));
   }else if(view==='sample'){
    const observations={linen:['细麻的经纬紧密交错，纱线粗细略有变化；边缘折回并收住，不是一块光滑白板。','The linen has close interlacing, slight variations in yarn thickness, and a bound edge.'],coloured:['蓝、紫、朱红色线在交叉处交替浮沉；靠近看是纱线，退远后颜色融在一起。','Blue, purple, and scarlet yarns alternate at crossings. Close up, you can see threads; at a distance their colours blend.'],goat:['山羊毛织物的纤维更粗，表面有短小毛羽，仍然看得出经纬结构。','The goat-hair cloth has coarser fibres and short fuzz, while retaining a woven structure.']};text(...observations[selectedSample]);
-   text('先记住看见的特征，再用经文核对用途。具体花纹和纱线粗细由这一场景作视觉呈现。','Remember what you can see, then check its use in Scripture. The exact pattern and yarn thickness are visual choices in this scene.');actions(Object.values(state.inspected).every(Boolean)?button('下一步：试试经纬交织','Next: try interlacing',()=>{emit({type:'READ',id:'people'});stepNext();},true):button('查看其他样本','Examine the other samples',()=>open('samples'),true));
+   actions(Object.values(state.inspected).every(Boolean)?button('下一步：试试经纬交织','Next: try interlacing',()=>{emit({type:'READ',id:'people'});stepNext();},true):button('查看其他样本','Examine the other samples',()=>open('samples'),true));
   }else if(view==='read'){
    text('三份经文分别说到外院、主帐的材料，以及纺线的人。你可以随时回来重读。','Three readings describe the court, the Tabernacle’s layers, and the people who spun the yarn. Return to them at any time.');
    for(const id of ['court','cover','people'])actions(button((state.read[id]?'已读 · ':'阅读 · ')+weaverPassages[id].zh,(state.read[id]?'Read · ':'Open · ')+weaverPassages[id].en,()=>showReading(id)));
    if(Object.values(state.read).every(Boolean))actions(button('试试经纬交织','Try interlacing',stepNext,true));
   }else if(view==='weave'){
-   verseCard(panel,weaverPassages.people,t,null,'https://www.esv.org/'+encodeURIComponent(weaverPassages.people.ref)+'/');
+   verseCard(panel,weaverPassages.people,t,null,'https://www.biblegateway.com/passage/?version=BSB&search='+encodeURIComponent(weaverPassages.people.ref));
    text('竖着绷紧的是经线。点一根综杆，把一半经线提起来，再把梭子从中间穿过去。每一纬要和上一纬交替，布才织得牢。','The taut vertical threads are the warp. Choose a heddle rod to lift half of them, then pass the shuttle through. Each row must alternate with the last for the cloth to hold.');
    const slot=node('div',null,'pilot-react-slot');
-   mountLoom(panel,{tr:t,woven:()=>state.woven,onPass:pattern=>{const ok=emit({type:'PASS',pattern});slot.replaceChildren();if(!ok&&adiLines[feedback])reaction(slot,{name:t('亚笛','Adi'),initial:t('笛','A'),mood:'worried',line:t(...adiLines[feedback]),hue:'#76598f'});else if(ok&&state.woven===4){reaction(slot,{name:t('亚笛','Adi'),initial:t('笛','A'),mood:'happy',line:t('一上一下，一下一上，布就这样立住了。你的手很稳！','Over, under, under, over — that is how cloth holds. Steady hands!'),hue:'#76598f'});const go=button('经纬交织好了，整理用途','Interlacing complete; match the uses',stepNext,true);slot.append(go);}feedback=null;return ok;}});
+   mountLoom(panel,{tr:t,woven:()=>state.woven,flip:()=>state.flip,onPass:pattern=>{const ok=emit({type:'PASS',pattern});slot.replaceChildren();if(!ok&&adiLines[feedback])reaction(slot,{name:t('亚笛','Adi'),initial:t('笛','A'),mood:'worried',line:t(...adiLines[feedback]),hue:'#76598f'});else if(ok&&state.woven===4){reaction(slot,{name:t('亚笛','Adi'),initial:t('笛','A'),mood:'happy',line:t('一上一下，一下一上，布就这样立住了。你的手很稳！','Over, under, under, over — that is how cloth holds. Steady hands!'),hue:'#76598f'});const go=button('经纬交织好了，整理用途','Interlacing complete; match the uses',stepNext,true);slot.append(go);}feedback=null;return ok;}});
    panel.append(slot);if(state.woven>=4)actions(button('经纬交织好了，整理用途','Interlacing complete; match the uses',stepNext,true));
    return;
   }else if(view==='sort'){
    text('三块样本各有去处。把织物放到它在会幕上的位置；放错了可以拖回来重放。','Each sample has a place. Put each cloth where it belongs on the Tabernacle; you can drag it back and try again.');
-   verseCard(panel,weaverPassages.court,t,['9','16'],'https://www.esv.org/'+encodeURIComponent(weaverPassages.court.ref)+'/');verseCard(panel,weaverPassages.cover,t,['7'],'https://www.esv.org/'+encodeURIComponent(weaverPassages.cover.ref)+'/');
+   verseCard(panel,weaverPassages.court,t,['9','16'],'https://www.biblegateway.com/passage/?version=BSB&search='+encodeURIComponent(weaverPassages.court.ref));verseCard(panel,weaverPassages.cover,t,['7'],'https://www.biblegateway.com/passage/?version=BSB&search='+encodeURIComponent(weaverPassages.cover.ref));
    const slot=node('div',null,'pilot-react-slot');
    mountSorter(panel,{tr:t,items:sampleIds.map(id=>({id,label:t(...samples[id]),swatch:swatches[id]})),targets:destinationIds.map(id=>({id,label:t(...places[id]),art:placeArt[id]})),get:()=>state.assignments,assign:(id,dest)=>{emit({type:'ASSIGN',id,destination:dest});feedback=null;slot.replaceChildren();},confirmLabel:t('请亚笛核对','Ask Adi to check'),onConfirm:()=>{slot.replaceChildren();if(emit({type:'CONFIRM'})){reaction(slot,{name:t('亚笛','Adi'),initial:t('笛','A'),mood:'happy',line:t('全对了！细麻做院子的帷子，彩线做院门的帘子，山羊毛做罩棚。','All correct! Linen for the court hangings, coloured yarn for the gate screen, goat hair for the covering.'),hue:'#76598f'});slot.append(button('继续','Continue',stepNext,true));}else{reaction(slot,{name:t('亚笛','Adi'),initial:t('笛','A'),mood:'worried',line:t(...(adiLines[feedback]||errors[feedback])),hue:'#76598f'});}feedback=null;}});
    panel.append(slot);
@@ -101,7 +101,7 @@ export function createWeaverChapter({scene,canvas,camera,workshop,player,getNpc,
    else if(!state.explained){text('亚笛：“你看见了织物，也读到了纺线的人。会幕的工作里，这些人的技艺怎样参与其中？”','Adi: “You have seen the cloth and read about those who spun it. How did their skills contribute to the work?”');actions(button('妇女亲手纺线，甘心把技艺和材料带来','Women spun with skill and willingly brought their work',()=>{emit({type:'EXPLAIN',answer:'offered-skill',near:nearAdi()});render();},true),button('只有昂贵的金属才值得记下','Only expensive metals deserve to be remembered',()=>{emit({type:'EXPLAIN',answer:'wealth',near:nearAdi()});render();}));}
    else {text('亚笛：“一梭一线都有人耐心做好。谢谢你不只看颜色，也认真看见做工的人。”','Adi: “Each shuttle and thread carries patient work. Thank you for noticing the people behind the colours.”');actions(button('收好织工的纪念印章','Receive the weaver’s keepsake',()=>{if(emit({type:'FINISH',near:nearAdi()})){justDone=true;stepNext();}else render();},true));}
   }else if(view==='done'){
-   const v25=weaverPassages.people.verses.find(v=>String(v[0])==='25');stampCeremony(panel,{svg:WEAVER_STAMP_SVG,title:t('获得旅程印章：经纬与巧手','Journey stamp earned: Warp, weft & skilled hands'),verse:en()?'“And every skillful woman spun with her hands…”':v25?.[1],cite:t('出埃及记 35:25 · 和合本','Exodus 35:25 · ESV'),fresh:justDone});justDone=false;
+   const v25=weaverPassages.people.verses.find(v=>String(v[0])==='25');stampCeremony(panel,{svg:WEAVER_STAMP_SVG,title:t('获得旅程印章：经纬与巧手','Journey stamp earned: Warp, weft & skilled hands'),verse:en()?'“Every skilled woman spun with her hands and brought what she had spun: blue, purple, or scarlet yarn, or fine linen.”':v25?.[1],cite:t('出埃及记 35:25 · 和合本','Exodus 35:25 · BSB'),fresh:justDone});justDone=false;
    reflection(panel,{tr:t,key:'tabernacle-reflect-weaver',prompt:t('经上记下了那些亲手纺线、甘心献上手艺的妇女。你手里有什么日常的技艺或劳动，可以甘心献给神？','Scripture remembers the women who spun with their own hands and willingly gave their skill. What everyday skill or work of yours could you offer to God willingly?')});
    text('亚笛：“下次看见一幅幔子，你会记得它的线、它的位置，还有那些愿意献上手艺的人。”','Adi: “The next time you see a hanging, remember its threads, its place, and those who willingly offered their skill.”');
    if(onNextChapter)actions(button('下一章：以坦的牵绳','Next: Ethan’s lead rope',()=>{exit();onNextChapter();},true));

@@ -1221,7 +1221,7 @@ export const dictionary = {
   "已撤回最近一步；相应目标待重新完成。": "The latest step was undone and its objective can be completed again.",
   "板、座和织物已重新备好。": "Frames, sockets, and textiles are ready again.",
   "又当为我造圣所，使我可以住在他们中间。": "And let them make me a sanctuary, that I may dwell in their midst.",
-  "和合本": "ESV",
+  "和合本": "BSB",
   "以连 · 三维样模": "Elian · 3D Model Study",
   "以连首版带贴图三维样模，支持旋转与细节检查。": "Explore Elian’s first textured 3D model: rotate and inspect its details.",
   "← 会幕空间": "← Tabernacle spaces",

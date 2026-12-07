@@ -1,7 +1,7 @@
-import { pilotTranslations } from './pilot-locale.js?v=8';
+import { pilotTranslations } from './pilot-locale.js?v=9';
 import { lifeTranslations } from './camp-conversations.js?v=1';
-import { journeyTranslations } from './journey-locale.js?v=3';
-import { dictionary } from './locale-data.js?v=12';
+import { journeyTranslations } from './journey-locale.js?v=4';
+import { dictionary } from './locale-data.js?v=13';
 Object.assign(dictionary,journeyTranslations,lifeTranslations,pilotTranslations);
 const storageKey='tabernacle-language-v1';
 const normalize=s=>s.replace(/\s+/g,' ').replace(/\s+'s\b/g,"'s").trim();
@@ -40,7 +40,7 @@ function attribute(element,name){
  if(!record||record.rendered!==current)record={source:current,rendered:current};
  let next=record.source;
  if(name==='href'){
-  try{const url=new URL(next,location.href);if(url.hostname.endsWith('biblegateway.com')){url.searchParams.set('version',language==='en'?'ESV':'CUVS');next=url.href;}}catch{}
+  try{const url=new URL(next,location.href);if(url.hostname.endsWith('biblegateway.com')){url.searchParams.set('version',language==='en'?'BSB':'CUVS');next=url.href;}}catch{}
  }else if(language==='en')next=translate(next);
  if(next!==current)element.setAttribute(name,next);record.rendered=next;records.set(name,record);
 }

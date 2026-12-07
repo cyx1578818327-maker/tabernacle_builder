@@ -1,5 +1,7 @@
 const elian={id:'youth', name:['以连','Elian']};
 const joann={id:'child', name:['约安','Joann']};
+// The New Testament reflection belongs to the reader today, not to people in the camp.
+const today={id:'journal', name:['今天的你','You, today']};
 const line=(speaker,zh,en)=>({...speaker,text:[zh,en]});
 const option=(to,zh,en)=>({to,label:[zh,en]});
 
@@ -51,7 +53,7 @@ export const veilConversations={
       lines:[line(joann,'我们看过日常的灯火，也看过赎罪日。','We have seen the daily lamplight and the Day of Atonement.'),
         line(joann,'为什么有些事每日做，有些却一年才做一次？','Why do some things happen every day and others only once a year?')],
       choices:[option('compare','我们把这两种时间放在一起看。','Let’s compare the two schedules.'),
-        option('read','我想听听希伯来书怎么说。','I want to see what Hebrews says.')],
+        option('read','我们去读读经文怎么说。','Let’s see what Scripture says.')],
     },
     compare:{
       lines:[line(joann,'好，那就从我们见过的灯火开始。','All right. Let’s start with the lamplight we remember.')],
@@ -63,21 +65,22 @@ export const veilConversations={
     },
   },
   reflection:{
-    title:['把你的发现告诉约安','Share your findings with Joann'],
-    speaker:joann.name,
+    title:['合上手记，回到今天','Close the journal, back to today'],
+    speaker:today.name,
+    action:['合上手记，回到今天','Close the journal, back to today'],
     greeting:{
-      lines:[line(joann,'你能告诉我，为什么赎罪日年年举行，而基督一次献上自己吗？','Can you tell me why the Day of Atonement came every year and why Christ offered himself once?')],
-      choices:[option('annual','我先说年年举行的礼仪。','I will start with the yearly service.'),
-        option('christ','我先说基督所献的祭。','I will start with Christ’s offering.')],
+      lines:[line(today,'约安和营中的人还不知道后来的事。可是今天的我们读到希伯来书：赎罪日年年举行，而基督一次献上了自己。','Joann and the people in the camp did not yet know what came later. But today we read in Hebrews: the Day of Atonement came every year, while Christ offered himself once.')],
+      choices:[option('annual','先想年年举行的礼仪','First, the yearly service'),
+        option('christ','先想基督所献的祭','First, Christ’s offering')],
     },
     annual:{
-      lines:[line(joann,'我们可以从希伯来书说的「每年想起罪」谈起。','We can start with what Hebrews says about remembering sins each year.'),
-        line(joann,'接着你想怎样说出基督的献上？','How would you describe Christ’s offering next?')],
+      lines:[line(today,'希伯来书 10:3 说，这些祭物是叫人每年想起罪来。','Hebrews 10:3 says these sacrifices were a reminder of sins every year.'),
+        line(today,'那么基督的献上有什么不同？','So how is Christ’s offering different?')],
       choices:[option(null,'把两点写进见闻','Write both points in the journal')],
     },
     christ:{
-      lines:[line(joann,'希伯来书说，基督献上的是自己。','Hebrews says that Christ offered himself.'),
-        line(joann,'你可以再想想，这和大祭司年年带祭牲的血有什么分别。','Think about how that differs from the high priest bringing the blood of animals year after year.')],
+      lines:[line(today,'希伯来书 9:12 说，基督不是用山羊和牛犊的血，乃是用自己的血，只一次进入圣所，成了永远赎罪的事。','Hebrews 9:12 says Christ entered once for all, not by the blood of goats and calves but by his own blood, securing an eternal redemption.'),
+        line(today,'再想想：这和大祭司年年带祭牲的血有什么分别？','Think again: how does that differ from the high priest bringing animal blood year after year?')],
       choices:[option(null,'把两点写进见闻','Write both points in the journal')],
     },
   },

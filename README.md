@@ -15,9 +15,9 @@ A walkable 3D Tabernacle in the browser. Start in the Israelite camp, follow fiv
 
 ## 经文 · Scripture
 
-中文经文采用和合本（1919，公有领域）。英文经文链接到 Crossway 官方 ESV 阅读器，本站不复制 ESV 文本。
+中文经文采用和合本（1919，公有领域）。英文经文采用 Berean Standard Bible（BSB，公有领域）。
 
-Chinese text: Chinese Union Version (1919, public domain). English passages open in Crossway's official ESV reader; ESV text is not reproduced here.
+Chinese text: Chinese Union Version (1919, public domain). English text: Berean Standard Bible (BSB, public domain).
 
 ## 本地运行 · Run locally
 

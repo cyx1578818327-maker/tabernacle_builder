@@ -136,3 +136,8 @@ body.hints-learned #hint, body.hints-learned .npc-tip{opacity:0;pointer-events:n
 /* Gentle page-to-page transition */
 body.page-leaving::before{content:"";position:fixed;inset:0;z-index:100;background:#120d08;animation:page-fade .45s ease forwards}
 @keyframes page-fade{from{opacity:0}to{opacity:1}}
+/* Programmatic focus on headings should not draw a ring for mouse users */
+h2:focus:not(:focus-visible),h3:focus:not(:focus-visible),[tabindex="-1"]:focus:not(:focus-visible){outline:none}
+/* Phones: while the journal card is open, keep the bottom controls out of its way */
+@media(max-width:640px){body:has(.levite-dialog.journey-dialog:not([hidden])) .switch,body:has(.levite-dialog.journey-dialog:not([hidden])) .places,body:has(.levite-dialog.journey-dialog:not([hidden])) #guide-route{visibility:hidden}}
+@media(max-width:640px){.pilot-panel .pilot-actions:has(.pilot-primary){position:sticky;bottom:-1px;z-index:2;padding:10px 0 6px;background:linear-gradient(to bottom,transparent,rgba(24,18,13,.96) 30%)}}

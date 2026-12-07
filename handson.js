@@ -96,8 +96,8 @@ export function mountWorkbench(parent, { tr, state: getState, setAmount, toggle,
   // measures
   const measures = [
     { id: 'whole', x: 190, w: 92, h: 76, zh: '一伊法', en: 'An ephah', shape: 'basket' },
-    { id: 'tenth', x: 300, w: 46, h: 44, zh: '十分之一伊法', en: 'Tenth of an ephah', shape: 'jar' },
-    { id: 'unmeasured', x: 368, w: 40, h: 18, zh: '随手一撮', en: 'A pinch', shape: 'dish' },
+    { id: 'tenth', x: 292, w: 46, h: 44, zh: '十分之一伊法', en: 'Tenth of an ephah', shape: 'jar' },
+    { id: 'unmeasured', x: 376, w: 52, h: 22, zh: '随手一撮', en: 'A pinch', shape: 'dish' },
   ];
   let chosen = S().selection.flour ? S().amount : null, fill = chosen ? 1 : 0;
   const mEls = {};
@@ -147,8 +147,12 @@ export function mountWorkbench(parent, { tr, state: getState, setAmount, toggle,
   const pourBtn = html('button', '', tr('倒一勺细面', 'Pour a scoop')); pourBtn.type = 'button';
   const resetBtn = html('button', '', tr('清空重来', 'Start over')); resetBtn.type = 'button';
   const done = html('button', 'pilot-primary', tr('把这份预备拿给拿娅看', 'Show Naya this preparation')); done.type = 'button';
+  // Plain buttons mirror the table, so it works with large fingers, keyboards and screen readers.
+  const picks = html('div', 'hs-picks');
+  const mBtns = measures.map(m => { const b = html('button', 'hs-pick', tr(m.zh, m.en)); b.type = 'button'; b.onclick = () => choose(m.id); picks.append(b); return [m.id, b]; });
+  const gBtns = gifts.map(gf => { const b = html('button', 'hs-pick'); b.type = 'button'; b.onclick = () => { toggle(gf.id); tone('soft'); sync(); }; picks.append(b); return [gf, b]; });
   controls.append(pourBtn, resetBtn, done);
-  wrap.append(status, controls); parent.append(wrap);
+  wrap.append(status, picks, controls); parent.append(wrap);
 
   function sync() {
     for (const { g, level, m } of Object.values(mEls)) {
@@ -166,6 +170,8 @@ export function mountWorkbench(parent, { tr, state: getState, setAmount, toggle,
       g.setAttribute('transform', `translate(${x} ${y})`); g.classList.toggle('is-in', inBowl);
       g.setAttribute('aria-label', tr(inBowl ? `${gift.zh}：已放进陶盆，点一下拿出来` : `${gift.zh}：点一下放进陶盆`, inBowl ? `${gift.en}: in the bowl, tap to take out` : `${gift.en}: tap to put in the bowl`));
     }
+    for (const [id, b] of mBtns) { b.classList.toggle('is-on', chosen === id); b.setAttribute('aria-pressed', String(chosen === id)); }
+    for (const [gf, b] of gBtns) { const inB = S().selection[gf.id]; b.textContent = tr((inB ? '拿出：' : '放进陶盆：') + gf.zh, (inB ? 'Take out: ' : 'Put in bowl: ') + gf.en); b.classList.toggle('is-on', !!inB); }
     sack.setAttribute('aria-label', tr('细面口袋：按住把细面倒进选好的量器', 'Flour sack: hold to pour into the chosen measure'));
     for (const { g, m } of Object.values(mEls)) g.setAttribute('aria-label', tr(`量器：${m.zh}${chosen === m.id ? '（已选）' : ''}`, `Measure: ${m.en}${chosen === m.id ? ' (chosen)' : ''}`));
     status.textContent = !chosen ? tr('① 先点一个量器。② 按住细面口袋倒面，把量器装满。③ 决定油和乳香要不要放进陶盆。', '① Pick a measure. ② Hold the flour sack to fill it. ③ Decide whether the oil and frankincense go into the bowl.')
@@ -234,7 +240,7 @@ export function reflection(parent, { tr, key, prompt }) {
 }
 
 // A small loom: pick a heddle rod to lift alternate warps, then throw the shuttle through the shed.
-export function mountLoom(parent, { tr, woven, onPass, rows = 4 }) {
+export function mountLoom(parent, { tr, woven, onPass, rows = 4, flip = () => false }) {
   const wrap = html('div', 'hs-stage hs-loom');
   const svg = el('svg', { viewBox: '0 0 640 320', role: 'group', 'aria-label': tr('织布机', 'A small loom') }, wrap);
   const W = [170, 230, 290, 350, 410, 470], rowY = i => 262 - i * 24, colours = ['#2f4f8f', '#5b2f6e', '#a3262a', '#efe9dc'];
@@ -268,7 +274,7 @@ export function mountLoom(parent, { tr, woven, onPass, rows = 4 }) {
   function drawCloth() {
     cloth.replaceChildren();
     for (let i = 0; i < woven(); i++) {
-      const y = rowY(i), c = colours[i % colours.length], over = i % 2 === 0;
+      const y = rowY(i), c = colours[i % colours.length], over = (i % 2 === 0) !== flip();
       el('line', { x1: 140, y1: y, x2: 500, y2: y, stroke: c, 'stroke-width': 12, 'stroke-linecap': 'round' }, cloth);
       W.forEach((x, k) => { if ((k % 2 === 0) !== over) el('rect', { x: x - 3.5, y: y - 8, width: 7, height: 16, rx: 2, fill: '#efe7d4' }, cloth); });
     }
@@ -305,7 +311,7 @@ export function mountLoom(parent, { tr, woven, onPass, rows = 4 }) {
 export function mountSorter(parent, { tr, items, targets, get, assign, onConfirm, confirmLabel }) {
   const wrap = html('div', 'hs-stage hs-sorter');
   const tray = html('div', 'hs-tray'), board = html('div', 'hs-targets');
-  const hint = html('p', 'hs-hint', tr('把上方的卡片拖到它该去的位置；也可以先点卡片，再点位置。', 'Drag each card to where it belongs, or tap a card and then a place.'));
+  const hint = html('p', 'hs-hint', tr('把上方的卡片拖到它该去的位置；也可以先点卡片，再点位置。', 'Drag each card to where it belongs, or tap a card and then a place.')); hint.setAttribute('aria-live', 'polite');
   let picked = null;
   const chip = it => { const c = html('button', 'hs-swatch'); c.type = 'button'; c.dataset.id = it.id; c.style.background = it.swatch; c.append(html('span', '', it.label)); return c; };
   function sync() {
@@ -314,15 +320,18 @@ export function mountSorter(parent, { tr, items, targets, get, assign, onConfirm
     for (const it of items) if (!a[it.id]) tray.append(chip(it));
     if (!tray.children.length) tray.append(html('small', 'hs-empty', tr('都已放好', 'All placed')));
     for (const tg of targets) {
-      const box = html('div', 'hs-target'); box.dataset.id = tg.id;
+      const box = html('div', 'hs-target'); box.dataset.id = tg.id; box.tabIndex = 0; box.setAttribute('role', 'button'); box.setAttribute('aria-label', tr('放到：', 'Place in: ') + tg.label);
       const art = html('div', 'hs-target-art'); art.style.background = tg.art; box.append(art, html('strong', '', tg.label));
       const slot = html('div', 'hs-slot');
       for (const it of items) if (a[it.id] === tg.id) slot.append(chip(it));
       if (!slot.children.length) slot.append(html('small', 'hs-empty', tr('放到这里', 'Drop here')));
       box.append(slot); board.append(box);
     }
-    wrap.querySelectorAll('.hs-swatch').forEach(c => c.classList.toggle('is-picked', c.dataset.id === picked));
+    wrap.querySelectorAll('.hs-swatch').forEach(c => { c.classList.toggle('is-picked', c.dataset.id === picked); c.setAttribute('aria-pressed', String(c.dataset.id === picked)); });
+    if (refocus) { const el = wrap.querySelector(refocus); el?.focus({ preventScroll: true }); refocus = null; }
   }
+  let refocus = null;
+  const say = msg => { hint.textContent = msg; };
   function place(id, dest) { assign(id, dest); picked = null; tone('pour'); sync(); }
   let drag = null;
   wrap.addEventListener('pointerdown', e => {
@@ -343,6 +352,9 @@ export function mountSorter(parent, { tr, items, targets, get, assign, onConfirm
       if (tg) place(d.id, tg.dataset.id); else if (back) place(d.id, ''); else sync();
     } else { picked = picked === d.id ? null : d.id; tone('soft'); sync(); }
   });
+  // Keyboard: Enter/Space on a card picks it; Enter/Space on a place puts the picked card there.
+  wrap.addEventListener('click', e => { if (e.detail !== 0) return; const c = e.target.closest('.hs-swatch'); if (!c) return; picked = picked === c.dataset.id ? null : c.dataset.id; tone('soft'); refocus = '.hs-swatch[data-id="' + c.dataset.id + '"]'; sync(); if (picked) say(tr('已选：', 'Selected: ') + c.textContent + tr('。再选一个位置。', '. Now choose a place.')); });
+  board.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const tg = e.target.closest('.hs-target'); if (!tg || e.target !== tg) return; e.preventDefault(); if (!picked) { say(tr('先选一张卡片。', 'Pick a card first.')); return; } const label = tg.querySelector('strong')?.textContent || ''; refocus = '.hs-target[data-id="' + tg.dataset.id + '"]'; place(picked, tg.dataset.id); say(tr('已放到：', 'Placed in: ') + label); });
   board.addEventListener('click', e => { const tg = e.target.closest('.hs-target'); if (tg && picked && !e.target.closest('.hs-swatch')) place(picked, tg.dataset.id); });
   const controls = html('div', 'hs-controls');
   const ok = html('button', 'pilot-primary', confirmLabel); ok.type = 'button'; ok.onclick = onConfirm; controls.append(ok);
@@ -369,16 +381,15 @@ export function mountLampstand(parent, { tr, onDone }) {
     const wick = el('line', { x1: x + 12, y1: 84, x2: x + 18, y2: 74, stroke: '#2a1b10', 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
     const flame = el('path', { d: `M${x + 18} 74 q-8 -14 0 -26 q8 12 0 26z`, fill: '#ffcf6b', class: 'hs-flame', opacity: 0 }, g);
     el('circle', { cx: x, cy: 82, r: 30, fill: 'transparent' }, g);
-    return { g, oil, wick, flame, x, trimmed: false, filled: false, lit: false, i };
+    return { g, oil, wick, flame, x, trimmed: true, filled: false, lit: false, i };
   });
   const glow = el('rect', { x: 0, y: 0, width: 640, height: 300, fill: 'url(#hsGlow)', opacity: 0 }, svg);
   const defs = el('defs', {}, svg); const rg = el('radialGradient', { id: 'hsGlow', cx: '50%', cy: '25%', r: '60%' }, defs);
   el('stop', { offset: 0, 'stop-color': '#ffd27a', 'stop-opacity': .45 }, rg); el('stop', { offset: 1, 'stop-color': '#ffd27a', 'stop-opacity': 0 }, rg);
   svg.insertBefore(glow, svg.firstChild);
   const phases = [
-    { key: 'trimmed', zh: '① 收拾灯盏：点每一根焦黑的灯芯，把它修剪干净', en: '① Tend the lamps: tap each charred wick to trim it' },
-    { key: 'filled', zh: '② 添油：点每一个灯盏，倒入捣成的清橄榄油', en: '② Add oil: tap each cup to pour in pure beaten olive oil' },
-    { key: 'lit', zh: '③ 黄昏点灯：把七盏灯一一点亮', en: '③ At twilight, light all seven lamps' },
+    { key: 'filled', zh: '① 亚伦添油：点一盏灯，看亚伦倒入捣成的清橄榄油（出27:20）', en: '① Aaron adds oil: tap a lamp to watch him pour in pure beaten olive oil (Ex 27:20)' },
+    { key: 'lit', zh: '② 黄昏点灯：点一盏灯，看亚伦把它点亮（出30:8）', en: '② At twilight: tap a lamp to watch Aaron light it (Ex 30:8)' },
   ];
   const hint = html('p', 'hs-hint'); hint.setAttribute('aria-live', 'polite');
   const meter = html('div', 'hs-steps'); phases.forEach(p => meter.append(html('span', '', tr(p.zh.slice(0, 1), p.en.slice(0, 1)))));
@@ -421,13 +432,13 @@ export function mountIncense(parent, { tr, onDone }) {
   const coals = el('ellipse', { cx: 320, cy: 146, rx: 30, ry: 6, fill: '#c2552e', class: 'hs-coals' }, svg);
   const smoke = el('g', { class: 'hs-smoke', opacity: 0 }, svg);
   for (let i = 0; i < 3; i++) el('path', { d: `M${310 + i * 10} 140 q-20 -40 0 -70 q20 -30 -6 -66`, fill: 'none', stroke: '#e9e2f2', 'stroke-width': 9 - i * 2, 'stroke-linecap': 'round', opacity: .55 - i * .12 }, smoke);
-  const spoon = el('g', { class: 'hs-item hs-spoon', tabindex: 0, role: 'button', 'aria-label': tr('一匙香料：拖到坛上的炭火，或点一下', 'A spoon of incense: drag onto the coals, or tap') }, svg);
+  const spoon = el('g', { class: 'hs-item hs-spoon', tabindex: 0, role: 'button', 'aria-label': tr('一匙香料：点一下，看亚伦把它放在炭火上', 'A spoon of incense: tap to watch Aaron place it on the coals') }, svg);
   el('path', { d: 'M0 0 h70', stroke: '#c9a24e', 'stroke-width': 6, 'stroke-linecap': 'round' }, spoon);
   el('ellipse', { cx: 82, cy: 0, rx: 18, ry: 9, fill: '#d9b45a', stroke: '#8a6a24', 'stroke-width': 2 }, spoon);
   for (let i = 0; i < 5; i++) el('circle', { cx: 74 + i * 4, cy: -3 + (i % 2) * 3, r: 3, fill: '#efe1b8' }, spoon);
   el('text', { x: 50, y: 34, 'text-anchor': 'middle', class: 'hs-label hs-small' }, spoon).textContent = tr('馨香料', 'Fragrant incense');
   const home = [70, 220]; spoon.setAttribute('transform', `translate(${home[0]} ${home[1]})`);
-  const hint = html('p', 'hs-hint', tr('把一匙香料拖到金香坛的炭火上（也可以点一下）。', 'Drag the spoon of incense onto the coals of the golden altar (or tap it).'));
+  const hint = html('p', 'hs-hint', tr('点一下香匙（或把它拖到炭火上），看亚伦在金香坛上烧香（出30:7–8）。', 'Tap the incense spoon (or drag it to the coals) to watch Aaron burn incense on the golden altar (Ex 30:7–8).'));
   hint.setAttribute('aria-live', 'polite');
   wrap.append(hint); parent.append(wrap);
   let done = false;

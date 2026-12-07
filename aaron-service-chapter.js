@@ -1,9 +1,11 @@
+import {bsbReader} from './verse-card.js?v=3';
+import {bsbVerses} from './bsb.js?v=2';
 import * as T from './vendor/three.module.js';
 import {createDialogueFraming} from './dialogue-framing.js?v=1';
 import {AARON_SERVICE_KEY, createServiceScene, loadService, schedule, serviceStage, times} from './aaron-service.js?v=1';
 import {passages} from './aaron-scripture.js?v=1';
 import {awardAaronStamp} from './journey-collection.js?v=5';
-import {mountSorter,mountLampstand,mountIncense,reaction,stampCeremony,reflection,AARON_STAMP_SVG} from './handson.js?v=7';
+import {mountSorter,mountLampstand,mountIncense,reaction,stampCeremony,reflection,AARON_STAMP_SVG} from './handson.js?v=8';
 const TENDED_KEY='tabernacle-aaron-tended-v1';
 const timeArt={morning:'linear-gradient(180deg,#f7d9a8,#f2b880 60%,#c98a5a)',twilight:'linear-gradient(180deg,#5b4a8a,#d9774a 70%,#3a2416)',overnight:'radial-gradient(circle at 70% 30%,#f4ecd0 0 6%,transparent 7%),linear-gradient(180deg,#141a33,#2b2246)',sabbath:'repeating-linear-gradient(90deg,#d9b45a 0 10px,#c9a24e 10px 20px)'};
 
@@ -173,14 +175,10 @@ export function createAaronService({scene, camera, canvas, player, actor, routin
     }
     panel.append(tabs);
     const data = passages[passage], english = document.documentElement.dataset.language === 'en';
-    panel.append(node('h3',tr(data.title)+(english?' · ESV':' · 和合本')));
+    panel.append(node('h3',tr(data.title)+(english?' · BSB':' · 和合本')));
     const esv = 'https://www.esv.org/';
     if (english) {
-      const frame = node('iframe',null,'pilot-esv-reader');
-      frame.title = tr(data.title)+' — ESV';
-      frame.src = esv+'crossref/'+encodeURIComponent(data.ref)+'/?body_font_size=18&body_background_color=24211C&body_font_color=F2E6D1&header_background_color=302A21&header_font_color=F2E6D1&footer_background_color=302A21&footer_font_color=D4BB8F';
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      panel.append(frame);
+      panel.append(bsbReader(data.ref));
     } else {
       const verses = node('div',null,'pilot-verses');
       for (const [number, line] of data.verses) {
@@ -191,7 +189,7 @@ export function createAaronService({scene, camera, canvas, player, actor, routin
       panel.append(verses);
     }
     const link = node('a',tr(['打开经文来源','Open passage source']),'pilot-source');
-    link.href = english ? esv+encodeURIComponent(data.ref)+'/' : data.source;
+    link.href = english ? 'https://www.biblegateway.com/passage/?version=BSB&search='+encodeURIComponent(data.ref) : data.source;
     link.target = '_blank';
     link.rel = 'noopener';
     panel.append(link);
@@ -234,7 +232,7 @@ export function createAaronService({scene, camera, canvas, player, actor, routin
       case 'intro':
         text(['亚伦：「黄昏到了。你愿意看看灯芯、香坛和桌上的饼，说说它们各在什么时候预备吗？」','Aaron: “Twilight is here. Will you look at the lamps, the altar, and the bread, and tell me what you notice about their times?”']);
         for (const [summary,body] of [
-          [['为什么照管灯火？','Why tend the lights?'],['亚伦：「点灯用百姓带来的清橄榄油。你去看看灯火如何照到金器与幔子上。」','Aaron: “The people bring pure olive oil. Look at how its light falls on the gold furnishings and the veil.”']],
+          [['为什么照管灯火？','Why tend the lights?'],['亚伦：「经上说，要使灯常常点着，在耶和华面前，从晚上到早晨（利24:2–3）。油是百姓带来的清橄榄油。」','Aaron: “Scripture says the lamps are to burn continually before the LORD, from evening to morning (Lev 24:2–3). The pure olive oil is brought by the people.”']],
           [['两个坛有什么分别？','How do the two altars differ?'],['亚伦：「铜祭坛在外院。这里的金香坛就在幔前。等你近看，就会看见香烟从哪里升起来。」','Aaron: “The bronze altar is outside. The gold incense altar stands before the veil. Look closely and see where the smoke rises.”']],
         ]) {
           const item=node('details');item.append(node('summary',tr(summary)),node('p',tr(body)));panel.append(item);
@@ -252,7 +250,7 @@ export function createAaronService({scene, camera, canvas, player, actor, routin
         break;
       case 'detail':
         text(stations[detail].detail);
-        {const pid={lamp:'lamps',altar:'incense',table:'bread'}[detail],data=passages[pid];if(data){const english=document.documentElement.dataset.language==='en';const box=node('div',null,'pilot-verses');const keep={lamps:['2','3'],incense:['7','8'],bread:['5','8']}[pid];for(const [n,line] of data.verses.filter(v=>!keep||keep.includes(String(v[0])))){const row=node('p');row.append(node('sup',String(n)),node('span',line));box.append(row);}if(!english)panel.append(box);panel.append(node('p',tr(data.title)+(english?' · ESV':' · 和合本'),'pilot-ref'));}}
+        {const pid={lamp:'lamps',altar:'incense',table:'bread'}[detail],data=passages[pid];if(data){const english=document.documentElement.dataset.language==='en';const box=node('div',null,'pilot-verses');const keep={lamps:['2','3'],incense:['7','8'],bread:['5','8']}[pid];for(const [n,line] of (english?bsbVerses(data.ref,keep):data.verses.filter(v=>!keep||keep.includes(String(v[0]))))){const row=node('p');row.append(node('sup',String(n)),node('span',line));box.append(row);}panel.append(box);panel.append(node('p',tr(data.title)+(english?' · BSB':' · 和合本'),'pilot-ref'));}}
         actions(button(state.seen.length===3?['排一排供职的时间','Arrange the times of service']:['看下一处','Look at the next'],state.seen.length===3?next:()=>open('observe'),true));
         break;
       case 'read':
@@ -267,24 +265,24 @@ export function createAaronService({scene, camera, canvas, player, actor, routin
         let tended=0;try{tended=Number(localStorage.getItem(TENDED_KEY))||0;}catch{}
         const mark=n=>{try{localStorage.setItem(TENDED_KEY,String(n));}catch{}};
         panel.classList.add('pilot-wide');
-        if(tended<1){text(['黄昏了。亚伦把油瓶递给你：「先收拾灯盏，再添油，然后把七盏灯点上。」','Twilight has come. Aaron hands you the oil: “Tend the lamps first, add the oil, then light all seven.”']);mountLampstand(panel,{tr:(zh,en)=>tr([zh,en]),onDone:()=>{mark(1);render();}});break;}
-        if(tended<2){text(['灯点亮了。亚伦说：「点灯的时候也要烧香。」走到幔子前的金香坛，把香料放在炭火上。','The lamps are lit. Aaron says, “When the lamps are lit, incense is burned too.” Go to the golden altar before the veil and place the incense on the coals.']);mountIncense(panel,{tr:(zh,en)=>tr([zh,en]),onDone:()=>{mark(2);render();}});break;}
+        if(tended<1){text(['黄昏了。灯芯早上已经修剪好（出30:7）。你站在一旁看：亚伦先添油，再把七盏灯点上。','Twilight has come. The wicks were trimmed this morning (Ex 30:7). You watch from the side as Aaron adds oil and lights the seven lamps.']);mountLampstand(panel,{tr:(zh,en)=>tr([zh,en]),onDone:()=>{mark(1);render();}});break;}
+        if(tended<2){text(['灯点亮了。亚伦说：「点灯的时候也要烧香。」他走到幔子前的金香坛。','The lamps are lit. Aaron says, “When the lamps are lit, incense is burned too.” He steps to the golden altar before the veil.']);mountIncense(panel,{tr:(zh,en)=>tr([zh,en]),onDone:()=>{mark(2);render();}});break;}
         text(['灯火照亮了圣所，香烟在幔前上升。','Lamplight fills the Holy Place and incense rises before the veil.']);
-        const q=node('blockquote',tr(['愿我的祷告如香陈列在你面前！愿我举手祷告，如献晚祭！','May my prayer be counted as incense before you, and the lifting up of my hands as the evening sacrifice!']),'hs-verse hs-verse-dark');q.append(node('cite',tr(['诗篇 141:2 · 和合本','Psalm 141:2 · ESV'])));panel.append(q);
+        const q=node('blockquote',tr(['愿我的祷告如香陈列在你面前！愿我举手祷告，如献晚祭！','May my prayer be set before You like incense, my uplifted hands like the evening offering.']),'hs-verse hs-verse-dark');q.append(node('cite',tr(['诗篇 141:2 · 和合本','Psalm 141:2 · BSB'])));panel.append(q);
         text(['现在用观察镜头，陪亚伦把黄昏的供职完整走一遍。','Now watch Aaron’s full evening rounds from a visitor’s viewpoint.']);
-        actions(button(['观看黄昏供职','Watch the evening service'],play,true),button(['再照管一次灯火','Tend the lamps again'],()=>{mark(0);render();}));
+        actions(button(['观看黄昏供职','Watch the evening service'],play,true),button(['再看一次点灯','Watch the lighting again'],()=>{mark(0);render();}));
         break;
       }
       case 'reflect':
-        text(['亚伦：「今晚的灯火还要照管。明早照例烧香。你在出埃及记第三十章还看见了哪一件一年一次的事？」','Aaron: “The lamps need tending tonight, and incense will be burned in the morning. What happens once a year in Exodus 30?”']);
+        text(['亚伦：「灯火天天照管，香天天烧。可是出埃及记 30:10 还说，一年一次，要用赎罪祭牲的血在这坛的角上行赎罪礼——那就是赎罪日。」','Aaron: “The lamps are tended and incense burned every day. But Exodus 30:10 adds that once a year atonement is made on the horns of this altar with the blood of the sin offering — that is the Day of Atonement.”']);
         actions(button(['读出埃及记 30:10','Read Exodus 30:10'],()=>read('incense')),button(['收下灯火与馨香印章','Receive the lamplight and incense stamp'],finish,true));
         break;
       case 'done':
-        {const v8=passages.incense?.verses?.find(v=>String(v[0])==='8');stampCeremony(panel,{svg:AARON_STAMP_SVG,title:tr(['获得旅程印章：灯火与馨香','Journey stamp earned: Lamplight and incense']),verse:tr([v8?.[1]||'黄昏点灯的时候，他要在耶和华面前烧这香，作为世世代代常烧的香。','“…when Aaron sets up the lamps at twilight, he shall burn it, a regular incense offering before the LORD throughout your generations.”']),cite:tr(['出埃及记 30:8 · 和合本','Exodus 30:8 · ESV']),fresh:justDone});justDone=false;
+        {const v8=passages.incense?.verses?.find(v=>String(v[0])==='8');stampCeremony(panel,{svg:AARON_STAMP_SVG,title:tr(['获得旅程印章：灯火与馨香','Journey stamp earned: Lamplight and incense']),verse:tr([v8?.[1]||'黄昏点灯的时候，他要在耶和华面前烧这香，作为世世代代常烧的香。','“When Aaron sets up the lamps at twilight, he must burn the incense perpetually before the LORD for the generations to come.”']),cite:tr(['出埃及记 30:8 · 和合本','Exodus 30:8 · BSB']),fresh:justDone});justDone=false;
         reflection(panel,{tr:(zh,en)=>tr([zh,en]),key:'tabernacle-reflect-aaron',prompt:tr(['灯要从晚上到早晨常常点着，香要早晚烧。你的日常里，可以有哪一段固定的时间，常常回到神面前？','The lamps burned from evening to morning, and incense rose morning and evening. What regular time in your day could become a return to God?'])});}
         text(['日常供职一再进行。日后到了赎罪日，亚伦才会在那一天按规定进入内幔；这就是《幔子前的等候》的起点。','Daily service returns again and again. The Day of Atonement brings a different service behind the veil. That is where Waiting before the Veil begins.']);
         const annual=node('a',tr(['下一章：赎罪日 · 幔子前的等候','Next: Waiting before the veil (Day of Atonement)']),'pilot-primary');
-        annual.href='veil-journey.html?v=72#veil';
+        annual.href='veil-journey.html?v=73#veil';
         panel.append(annual);
         actions(button(['进入圣所夜观','View the Holy Place at night'],()=>{useNight=true;document.body.classList.add('aaron-night');open('night');},true),button(['重看黄昏供职','Replay the evening service'],play),button(['离开任务','Leave task'],exit));
         break;

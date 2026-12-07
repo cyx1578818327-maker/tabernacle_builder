@@ -1,9 +1,10 @@
+import {bsbReader} from './verse-card.js?v=3';
 import {createDialogueVoice, createStoryDialogue} from './story-dialogue.js?v=4';
-import {veilConversations} from './veil-conversations.js?v=1';
+import {veilConversations} from './veil-conversations.js?v=2';
 import {chapters, places, rhythms, veilSteps, fulfillmentSteps} from './veil-journey-data.js?v=1';
 import {scriptures} from './veil-journey-scripture.js?v=1';
-import {stampCeremony} from './handson.js?v=7';
-import {mountVestment,mountCenser,mountSprinkle,mountScapegoat,VEIL_STAMP_SVG,FINALE_STAMP_SVG} from './veil-handson.js?v=3';
+import {stampCeremony} from './handson.js?v=8';
+import {mountVestment,mountCenser,mountSprinkle,mountScapegoat,VEIL_STAMP_SVG,FINALE_STAMP_SVG} from './veil-handson.js?v=5';
 
 export const STORAGE_KEY = 'tabernacle-veil-journey-v1';
 const stepsByChapter = {veil:veilSteps, fulfillment:fulfillmentSteps};
@@ -154,7 +155,7 @@ export function mountJourney({root, header, reader, storage, location, history, 
   }
   function conversationAction(id) {
     const scene=veilConversations[id], name=scene.speaker;
-    return b(label('与'+name[0]+'交谈','Talk with '+name[1]),
+    return b(scene.action?label(scene.action[0],scene.action[1]):label('与'+name[0]+'交谈','Talk with '+name[1]),
       event=>openConversation(id,event.currentTarget));
   }
   dialogueDialog?.addEventListener('close',()=>{
@@ -202,10 +203,10 @@ export function mountJourney({root, header, reader, storage, location, history, 
     document.title=tr(chapters[chapter].title)+' · '+tr(label('走进会幕','The Tabernacle'));
     const skip=document.getElementById('skip-to-task');
     if(skip){skip.textContent=tr(label('跳到本幕任务','Skip to the task'));skip.onclick=e=>{e.preventDefault();focusStep();};}
-    const mark=link(label('走进会幕','THE TABERNACLE'),'main-tent.html?v=67','mark');
+    const mark=link(label('走进会幕','THE TABERNACLE'),'main-tent.html?v=69','mark');
     const nav=n('nav');
     nav.setAttribute('aria-label',tr(label('旅程与语言','Journey and language')));
-    nav.append(link(label('回圣所','Holy Place'),'holy-place.html?v=65#service','button'));
+    nav.append(link(label('回圣所','Holy Place'),'holy-place.html?v=66#service','button'));
     const languages=n('div',null,'languages');
     languages.setAttribute('role','group');languages.setAttribute('aria-label','Language / 语言');
     for(const [id,title] of [['zh','中文'],['en','English']]){
@@ -321,7 +322,7 @@ export function mountJourney({root, header, reader, storage, location, history, 
     for(const id of ['camp','court','holy','veil','mercy'])interior.append(renderPlace(id));
     for(const id of ['wilderness','outside'])beyond.append(renderPlace(id));
     const altarBand=n('div',null,'altar-band');
-    altarBand.append(renderPlace('altar'),p(label('坛的位置在此图中未定位。','The altar is listed without a fixed position.'),'map-meta'));
+    altarBand.append(renderPlace('altar'));
     const axis=n('div',null,'map-axis');
     axis.append(n('span',tr(label('东 · 入口方向','East · Entrance side'))),
       n('span',tr(label('西 · 幔内方向','West · Beyond the veil'))));
@@ -489,22 +490,22 @@ export function mountJourney({root, header, reader, storage, location, history, 
     const title=n('h2',tr(chapter==='veil'?label('赎罪日路径已收录','Day of Atonement route recorded'):label('全程见闻已收录','Journey journal complete')));
     title.id='task-title';title.tabIndex=-1;end.append(title);
     const tr2=(zh,en)=>tr([zh,en]);
-    if(chapter==='veil') stampCeremony(end,{svg:VEIL_STAMP_SVG,title:tr2('赎罪日 · 幔子前的等候','Day of Atonement · Before the veil'),verse:tr2('因在这日要为你们赎罪，使你们洁净。你们要在耶和华面前得以洁净，脱尽一切的罪愆。','For on this day shall atonement be made for you, to cleanse you, that ye may be clean from all your sins before the LORD.'),cite:tr2('利未记 16:30（和合本）','Leviticus 16:30 (KJV)'),fresh:justDone});
-    else stampCeremony(end,{svg:FINALE_STAMP_SVG,title:tr2('旅程完成 · 又新又活的路','Journey complete · A new and living way'),verse:tr2('弟兄们，我们既因耶稣的血得以坦然进入至圣所，是藉着他给我们开了一条又新又活的路，从幔子经过，这幔子就是他的身体。','Having therefore, brethren, boldness to enter into the holiest by the blood of Jesus, by a new and living way, which he hath consecrated for us, through the veil, that is to say, his flesh.'),cite:tr2('希伯来书 10:19–20（和合本）','Hebrews 10:19–20 (KJV)'),fresh:justDone});
+    if(chapter==='veil') stampCeremony(end,{svg:VEIL_STAMP_SVG,title:tr2('赎罪日 · 幔子前的等候','Day of Atonement · Before the veil'),verse:tr2('因在这日要为你们赎罪，使你们洁净。你们要在耶和华面前得以洁净，脱尽一切的罪愆。','because on this day atonement will be made for you to cleanse you, and you will be clean from all your sins before the LORD.'),cite:tr2('利未记 16:30（和合本）','Leviticus 16:30 (BSB)'),fresh:justDone});
+    else stampCeremony(end,{svg:FINALE_STAMP_SVG,title:tr2('旅程完成 · 又新又活的路','Journey complete · A new and living way'),verse:tr2('弟兄们，我们既因耶稣的血得以坦然进入至圣所，是藉着他给我们开了一条又新又活的路，从幔子经过，这幔子就是他的身体。','Therefore, brothers, since we have confidence to enter the Most Holy Place by the blood of Jesus, by the new and living way opened for us through the curtain of His body,'),cite:tr2('希伯来书 10:19–20（和合本）','Hebrews 10:19–20 (BSB)'),fresh:justDone});
     justDone=false;
     if(chapter==='veil') {
       end.append(p(label('你已经把施恩座、洁净范围和两条出营路线连了起来。希伯来书接着问：反复献的祭，能使礼拜的人在良心上完全吗？','You have traced the mercy seat, the areas cleansed and the two routes out of camp. Hebrews now asks whether repeated sacrifices could perfect the worshipper’s conscience.')));
       end.append(renderRouteRecap());
       end.append(row(b(label('进入终章 · 从重复到成全','Continue to the finale'),()=>navigate('fulfillment'),'primary'),b(label('回顾赎罪日','Review the Day of Atonement'),()=>go(0))));
     } else {
-      end.append(p(label('回想刚才的时间卡。可以和约安聊聊，再把你的发现写下来。','Think back to the time cards. Talk with Joann, then write down your findings.')));
+      end.append(p(label('回想刚才的时间卡。再从今天的角度想一想，把你的发现写下来。','Think back to the time cards. Then think from where we stand today, and write down your findings.')));
       if(talk)end.append(row(conversationAction('reflection')));
       const field=n('label',tr(label('我的见闻 · 选填，保存在此浏览器','My reflection · Optional, saved in this browser')));
       const note=n('textarea');note.maxLength=560;note.value=state.reflection;
       note.oninput=()=>{state.reflection=note.value;save();};
       field.append(note);end.append(field);
       const recap=n('details');recap.append(n('summary',tr(label('对照经文想一想','Compare with the passages'))),p(label('来10:1–4说反复献祭年年提醒人想起罪。来9:11–14与10:10–14说基督一次献上自己，得永远救赎，洁净良心。来10:19–22邀请人凭信心亲近神。','Hebrews 10:1–4 describes repeated offerings as a yearly reminder of sins. Hebrews 9:11–14 and 10:10–14 describe Christ offering himself once, securing eternal redemption and cleansing the conscience. Hebrews 10:19–22 invites us to draw near in faith.')));
-      end.append(recap,row(b(label('回顾终章','Review the finale'),()=>go(0)),link(label('回到会幕','Return to the Tabernacle'),'explore.html?v=65#continue','button primary')));
+      end.append(recap,row(b(label('回顾终章','Review the finale'),()=>go(0)),link(label('回到会幕','Return to the Tabernacle'),'explore.html?v=66#continue','button primary')));
     }
     return end;
   }
@@ -521,14 +522,10 @@ export function mountJourney({root, header, reader, storage, location, history, 
       control.setAttribute('aria-pressed',String(passage===id));tabs.append(control);
     }
     const data=scriptures[passage];
-    const subtitle=n('h3',tr(data.title)+(language==='en'?' · ESV':' · 和合本'));
+    const subtitle=n('h3',tr(data.title)+(language==='en'?' · BSB':' · 和合本'));
     reader.replaceChildren(top,tabs,subtitle);
     if(language==='en') {
-      const frame=n('iframe');
-      frame.title=tr(data.title)+' · ESV';
-      frame.src='https://www.esv.org/crossref/'+encodeURIComponent(data.ref)+'/?body_font_size=18&body_background_color=24211C&body_font_color=F2E6D1';
-      frame.referrerPolicy='strict-origin-when-cross-origin';
-      reader.append(frame);
+      reader.append(bsbReader(data.ref));
     } else {
       const verses=n('div',null,'verses');
       for(const [number,content] of data.verses) {
@@ -536,7 +533,7 @@ export function mountJourney({root, header, reader, storage, location, history, 
       }
       reader.append(verses);
     }
-    const source=link(label('打开经文来源','Open passage source'),language==='en'?'https://www.esv.org/'+encodeURIComponent(data.ref)+'/':data.source,'source');
+    const source=link(label('打开经文来源','Open passage source'),language==='en'?'https://www.biblegateway.com/passage/?version=BSB&search='+encodeURIComponent(data.ref):data.source,'source');
     source.target='_blank';source.rel='noopener';
     reader.append(source);reader.scrollTop=oldScroll;
   }

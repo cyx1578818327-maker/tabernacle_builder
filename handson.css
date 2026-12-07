@@ -105,3 +105,11 @@
 .vh-tray .vh-card:hover,.vh-tray .vh-card:focus-visible{background:#fff6e3;color:#3a2c1d}.vh-tray .vh-card:disabled:hover{background:#f4ead5}
 .step-verse{margin:.6rem 0 .8rem;padding:.55rem .8rem;border-left:3px solid #c9a24a;background:rgba(201,162,74,.08);font-size:.92em;line-height:1.65}
 .step-verse p{margin:.15rem 0}.step-verse sup{opacity:.6;margin-right:.25em}.step-verse cite{display:block;margin-top:.3rem;font-size:.8em;opacity:.75;font-style:normal}.step-verse cite a{color:inherit}
+.bsb-reader{max-height:46vh;overflow:auto;line-height:1.65}.bsb-reader p{margin:.25rem 0}.bsb-reader sup{opacity:.6;margin-right:.2em}
+.hs-target:focus-visible,.hs-swatch:focus-visible{outline:3px solid #f2c96b;outline-offset:2px}
+.step-verse{text-align:left}
+h2:focus:not(:focus-visible),h3:focus:not(:focus-visible){outline:none}
+.hs-picks{display:flex;flex-wrap:wrap;gap:8px;margin:.4rem 0}
+.hs-pick{min-height:44px;padding:.45rem .8rem;border-radius:10px;border:1px solid #c6a77677;background:#ffffff10;color:inherit;font:inherit;font-size:.95em;cursor:pointer}
+.hs-pick.is-on{background:#c9a24a33;border-color:#e2c06c}
+@media(max-width:640px){.hs-bench svg .hs-label,.hs-bench svg .hs-sub{display:none}.hs-pick{flex:1 1 45%}}

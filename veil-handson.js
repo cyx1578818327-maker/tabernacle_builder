@@ -1,5 +1,5 @@
 // Hands-on scenes for the finale "Waiting before the veil" (Leviticus 16) and its closing seals.
-import { playTone as tone } from './handson.js?v=7';
+import { playTone as tone } from './handson.js?v=8';
 const NS = 'http://www.w3.org/2000/svg';
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); parent?.append(e); return e; };
@@ -20,7 +20,7 @@ export function mountVestment(parent, { tr, onDone }) {
   const { svg, meter, hint } = frame(parent, tr, 'vh-vest', tr('亚伦更衣', 'Aaron prepares'));
   el('rect', { x: 0, y: 0, width: 640, height: 320, fill: '#2a2119' }, svg);
   // basin
-  const basin = button(svg, { transform: 'translate(110 236)' }, tr('洗濯盆：先用水洗身', 'The basin: bathe first'));
+  const basin = button(svg, { transform: 'translate(110 236)' }, tr('水：先用水洗身', 'Water: bathe first'));
   el('ellipse', { cx: 0, cy: 0, rx: 62, ry: 16, fill: '#a8743d', stroke: '#6e4521', 'stroke-width': 3 }, basin);
   const water = el('ellipse', { cx: 0, cy: -2, rx: 52, ry: 10, fill: '#6f9fb8' }, basin);
   el('path', { d: 'M-40 8 L-30 52 H30 L40 8', fill: '#8d5f31' }, basin);
@@ -53,7 +53,7 @@ export function mountVestment(parent, { tr, onDone }) {
     water.setAttribute('fill', washed ? '#9cc3d6' : '#6f9fb8');
     body.setAttribute('opacity', washed ? .35 : .55);
     for (const [k, node] of Object.entries(layers)) node.setAttribute('opacity', worn.has(k) ? 1 : 0);
-    hint.textContent = !washed ? tr('进圣所之前，先到洗濯盆用水洗身（利16:4）。', 'Before going in, bathe at the basin (Lev 16:4).')
+    hint.textContent = !washed ? tr('进圣所之前，先用水洗身（利16:4）。', 'Before going in, bathe his body in water (Lev 16:4).')
       : worn.size < 4 ? tr(`从下面选出这一天要穿的衣服 · ${worn.size}/4`, `Choose what he wears on this day · ${worn.size}/4`)
       : tr('四件都是细麻布：今天大祭司穿着简朴的白衣进入幔内。', 'All four are linen: today the high priest enters in plain white.');
     tray.querySelectorAll('button').forEach((b) => { b.disabled = !washed || worn.has(b.dataset.id); });
