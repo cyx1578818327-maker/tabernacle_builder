@@ -145,3 +145,5 @@ button,select{border-color:#8e7553}
 .selection-count{margin:10px 0 4px}
 .map-area .actions,.comparison .actions{margin-top:8px}
 @media(max-width:740px){.stage .primary{flex:1}.scene-copy p{max-width:70%}.map-area .place{scroll-margin-block:14px}}
+.match-row .match-lot{margin:0;font-weight:600}
+.match-row .choices button[aria-pressed="true"]{border-color:#e2c06c;background:rgba(201,162,74,.22);box-shadow:inset 0 0 0 1px #e2c06c}

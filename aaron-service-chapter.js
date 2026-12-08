@@ -281,8 +281,9 @@ export function createAaronService({scene, camera, canvas, player, actor, routin
         {const v8=passages.incense?.verses?.find(v=>String(v[0])==='8');stampCeremony(panel,{svg:AARON_STAMP_SVG,title:tr(['获得旅程印章：灯火与馨香','Journey stamp earned: Lamplight and incense']),verse:tr([v8?.[1]||'黄昏点灯的时候，他要在耶和华面前烧这香，作为世世代代常烧的香。','“When Aaron sets up the lamps at twilight, he must burn the incense perpetually before the LORD for the generations to come.”']),cite:tr(['出埃及记 30:8 · 和合本','Exodus 30:8 · BSB']),fresh:justDone});justDone=false;
         reflection(panel,{tr:(zh,en)=>tr([zh,en]),key:'tabernacle-reflect-aaron',prompt:tr(['灯要从晚上到早晨常常点着，香要早晚烧。你的日常里，可以有哪一段固定的时间，常常回到神面前？','The lamps burned from evening to morning, and incense rose morning and evening. What regular time in your day could become a return to God?'])});}
         text(['日常供职一再进行。日后到了赎罪日，亚伦才会在那一天按规定进入内幔；这就是《幔子前的等候》的起点。','Daily service returns again and again. The Day of Atonement brings a different service behind the veil. That is where Waiting before the Veil begins.']);
+        text(['走出圣所时，利未人以连在院中叫住你：「七月初十快到了。那一天营中都要停下工作，到时候我带你从营地这边看。」','As you leave the Holy Place, the Levite Elian calls to you in the court: “The tenth day of the seventh month is near. The whole camp will stop work that day — I’ll show you from the camp side.”']);
         const annual=node('a',tr(['下一章：赎罪日 · 幔子前的等候','Next: Waiting before the veil (Day of Atonement)']),'pilot-primary');
-        annual.href='veil-journey.html?v=73#veil';
+        annual.href='veil-journey.html?v=74#veil';
         panel.append(annual);
         actions(button(['进入圣所夜观','View the Holy Place at night'],()=>{useNight=true;document.body.classList.add('aaron-night');open('night');},true),button(['重看黄昏供职','Replay the evening service'],play),button(['离开任务','Leave task'],exit));
         break;

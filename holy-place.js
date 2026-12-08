@@ -2,7 +2,7 @@ import './ambience.js?v=2';
 import './ui-tidy.js?v=2';
 import './loading-screen.js?v=2';
 import { bindSceneGestures, bindWalkPad, phoneScreen, sceneAsset } from "./mobile-world.js?v=2";
-import { createAaronService } from './aaron-service-chapter.js?v=30';
+import { createAaronService } from './aaron-service-chapter.js?v=31';
 import { navigationStep } from './player-navigation.js?v=1';
 import { createVeilStudy } from './veil-study.js?v=4';
 import { createSanctuaryAtmosphere } from './atmosphere.js?v=6';
@@ -19,7 +19,7 @@ import { goldLeafMaterial, veilMaterial, warmRoomEnvironment } from "./ground-ar
 import { characterLook } from "./art-props.js?v=3";
 import { lifeLookTarget } from "./character-life.js?v=3";
 
-import { setupNpcEncounters } from './npc-encounters.js?v=43';
+import { setupNpcEncounters } from './npc-encounters.js?v=44';
 import { createRoutine, holyAaronRoute } from './npc-routines.js?v=14';
 
 const el = (id) => document.getElementById(id);
@@ -83,7 +83,7 @@ function unavailable(message) {
   status.hidden = false;
   status.replaceChildren(document.createTextNode(message));
   const back = document.createElement("a");
-  back.href = "explore.html?v=40#tent";
+  back.href = "explore.html?v=41#tent";
   back.textContent = "返回主帐入口";
   status.append(back);
 }
@@ -347,12 +347,12 @@ function view(name, remember = true) {
   if (active.actor) {
     prev.href = "#entry";
     prev.textContent = "← 返回室内全景";
-    next.href = "main-tent.html?v=43#priest";
+    next.href = "main-tent.html?v=44#priest";
     next.textContent = "查看亚伦圣服 →";
   } else {
-    prev.href = index === 0 ? "explore.html?v=40#tent" : "#" + route[index - 1];
+    prev.href = index === 0 ? "explore.html?v=41#tent" : "#" + route[index - 1];
     prev.textContent = index === 0 ? "← 主帐入口" : "← " + routeNames[index - 1];
-    next.href = index === route.length - 1 ? "main-tent.html?v=43#priest" : "#" + route[index + 1];
+    next.href = index === route.length - 1 ? "main-tent.html?v=44#priest" : "#" + route[index + 1];
     next.textContent = index === route.length - 1 ? "查看大祭司 →" : routeNames[index + 1] + " →";
   }
   if (remember && location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
@@ -538,5 +538,5 @@ load().catch((error) => {
   unavailable("圣所模型暂时无法加载。刷新页面可以重试。");
 });
 
-import { mountJourneyHud } from './journey-hud.js?v=20';
+import { mountJourneyHud } from './journey-hud.js?v=21';
 try { mountJourneyHud(); } catch (error) { console.warn('Journey map unavailable', error); }

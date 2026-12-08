@@ -180,7 +180,7 @@ export function setupNpcEncounters({scene,canvas,camera,area='courtyard',floor=(
   speakWithNpc(id,paired(part.say),choices,paired(part.label));
  }
  function nayaJournal(){
-  const s=restoreChapter(read(NAYA_CHAPTER_KEY,{})),box=document.createElement('section');box.className='journey-keepsake';const h=document.createElement('h3');h.textContent='拿娅的一包细面';box.append(h);const p=document.createElement('p');p.textContent=s.done?'已收藏：同样是细面，预备的规定不同。':s.started?'故事进行中：观察包裹、比较规定、解释理由。':'新的互动故事：帮拿娅查清预备要求。';box.append(p);box.append(btn(s.done?'回顾细面故事':s.started?'继续细面故事':'开始细面故事',()=>{if(startNayaChapter){close();startNayaChapter();}else location.assign('explore.html?v=60#story');},true));card.append(box);
+  const s=restoreChapter(read(NAYA_CHAPTER_KEY,{})),box=document.createElement('section');box.className='journey-keepsake';const h=document.createElement('h3');h.textContent='拿娅的一包细面';box.append(h);const p=document.createElement('p');p.textContent=s.done?'已收藏：同样是细面，预备的规定不同。':s.started?'故事进行中：观察包裹、比较规定、解释理由。':'新的互动故事：帮拿娅查清预备要求。';box.append(p);box.append(btn(s.done?'回顾细面故事':s.started?'继续细面故事':'开始细面故事',()=>{if(startNayaChapter){close();startNayaChapter();}else location.assign('explore.html?v=61#story');},true));card.append(box);
  }
  function campNotes(){
   const section=document.createElement('details');section.className='life-notes';const summary=document.createElement('summary');summary.textContent='营地见闻';section.append(summary);let count=0;
@@ -190,7 +190,7 @@ export function setupNpcEncounters({scene,canvas,camera,area='courtyard',floor=(
  function render(){
   if(!current)return;heading(current);
   if(campConversations[current.id]&&!taskView){lifeRoot(current.id);return;}
-  if(current.id==='youth')youthDialogue();else if(current.id==='aaron')priestDialogue();else if(current.id==='journal'){row(btn('亚伦的灯火与馨香',()=>{close();if(startAaronService)startAaronService();else location.assign('holy-place.html?v=65#service');},true));renderJourney(card,{snapshot:journeySnapshot,follow:followJourney,outside});nayaJournal();const weaveBox=document.createElement('section');weaveBox.className='journey-keepsake';weaveBox.append(btn('织工的一梭一线',()=>{close();if(startWeaverChapter)startWeaverChapter();else location.assign('explore.html?v=62#weaver');},true));card.append(weaveBox);const familyBox=document.createElement('section');familyBox.className='journey-keepsake';familyBox.append(btn('提尔莎的感恩之席',()=>{close();if(startFamilyChapter)startFamilyChapter();else location.assign('explore.html?v=64#family');},true));card.append(familyBox);const herdBox=document.createElement('section');herdBox.className='journey-keepsake';herdBox.append(btn('以坦的牵绳',()=>{close();if(startEthanChapter)startEthanChapter();else location.assign('explore.html?v=63#shepherd');},true));card.append(herdBox);campNotes();}else if(current.id==='child')childDialogue();else storyDialogue(current.id);
+  if(current.id==='youth')youthDialogue();else if(current.id==='aaron')priestDialogue();else if(current.id==='journal'){row(btn('亚伦的灯火与馨香',()=>{close();if(startAaronService)startAaronService();else location.assign('holy-place.html?v=66#service');},true));renderJourney(card,{snapshot:journeySnapshot,follow:followJourney,outside});nayaJournal();const weaveBox=document.createElement('section');weaveBox.className='journey-keepsake';weaveBox.append(btn('织工的一梭一线',()=>{close();if(startWeaverChapter)startWeaverChapter();else location.assign('explore.html?v=63#weaver');},true));card.append(weaveBox);const familyBox=document.createElement('section');familyBox.className='journey-keepsake';familyBox.append(btn('提尔莎的感恩之席',()=>{close();if(startFamilyChapter)startFamilyChapter();else location.assign('explore.html?v=65#family');},true));card.append(familyBox);const herdBox=document.createElement('section');herdBox.className='journey-keepsake';herdBox.append(btn('以坦的牵绳',()=>{close();if(startEthanChapter)startEthanChapter();else location.assign('explore.html?v=64#shepherd');},true));card.append(herdBox);campNotes();}else if(current.id==='child')childDialogue();else storyDialogue(current.id);
   if(campConversations[current.id])row(btn('换个话题',()=>{taskView=false;render();}));
  }
 
@@ -223,8 +223,8 @@ export function setupNpcEncounters({scene,canvas,camera,area='courtyard',floor=(
  }
  function openJournal(){if(current)close();focusBefore=document.activeElement;panelWasHidden=explorer.hidden;explorer.hidden=true;current={id:'journal',name:'任务与手记',role:'会幕旅程 · 我的见闻',group:()=>({position:player()})};card.hidden=false;render();card.querySelector('button')?.focus();}
  function followJourney(entry){
-  if(entry.chapter===2&&outside){location.assign('holy-place.html?v=57#entry');return;}
-  if(entry.chapter!==2&&!outside){location.assign('explore.html?v=57#gate');return;}
+  if(entry.chapter===2&&outside){location.assign('holy-place.html?v=58#entry');return;}
+  if(entry.chapter!==2&&!outside){location.assign('explore.html?v=58#gate');return;}
   const state=journeySnapshot()[entry.id];
   if(entry.chapter===0&&entry.id!==journeyEntries[Math.min(3,learning.index)].id&&state==='available'){notify('外院四站按院门、铜坛、铜盆、主帐的顺序进行，先去找以连。');}
   if(state==='active'||state==='ready'){track(entry.npc);chooseTarget();}else{finder=entry.npc;chooseTarget();}

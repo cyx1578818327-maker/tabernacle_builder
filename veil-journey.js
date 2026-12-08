@@ -1,7 +1,7 @@
 import {bsbReader} from './verse-card.js?v=3';
 import {createDialogueVoice, createStoryDialogue} from './story-dialogue.js?v=4';
 import {veilConversations} from './veil-conversations.js?v=2';
-import {chapters, places, rhythms, veilSteps, fulfillmentSteps} from './veil-journey-data.js?v=1';
+import {chapters, places, rhythms, veilSteps, fulfillmentSteps} from './veil-journey-data.js?v=2';
 import {scriptures} from './veil-journey-scripture.js?v=1';
 import {stampCeremony} from './handson.js?v=8';
 import {mountVestment,mountCenser,mountSprinkle,mountScapegoat,VEIL_STAMP_SVG,FINALE_STAMP_SVG} from './veil-handson.js?v=5';
@@ -67,11 +67,11 @@ const routeDetails = {
 };
 const routeRecap = [
   {
-    id:'release', ref:'利未记 16:21–22 · 16:26', refEn:'Leviticus 16:21–22 · 16:26',
+    id:'release', route:['court','camp','wilderness'], ref:'利未记 16:21–22 · 16:26', refEn:'Leviticus 16:21–22 · 16:26',
     summary:['亚伦承认百姓的罪，由所派的人把活羊带入旷野释放。','Aaron confesses the people’s sins. A designated person releases the live goat in the wilderness.'],
   },
   {
-    id:'outside', ref:'利未记 16:27–28', refEn:'Leviticus 16:27–28',
+    id:'outside', route:['court','camp','outside'], ref:'利未记 16:27–28', refEn:'Leviticus 16:27–28',
     summary:['祭牲是为亚伦和本家献的公牛，以及为百姓献的公山羊。两只祭牲的残余在营外焚烧。','The two animals are the bull offered for Aaron’s household and the goat offered for the people. Their remains are burned outside camp.'],
   },
 ];
@@ -203,10 +203,10 @@ export function mountJourney({root, header, reader, storage, location, history, 
     document.title=tr(chapters[chapter].title)+' · '+tr(label('走进会幕','The Tabernacle'));
     const skip=document.getElementById('skip-to-task');
     if(skip){skip.textContent=tr(label('跳到本幕任务','Skip to the task'));skip.onclick=e=>{e.preventDefault();focusStep();};}
-    const mark=link(label('走进会幕','THE TABERNACLE'),'main-tent.html?v=69','mark');
+    const mark=link(label('走进会幕','THE TABERNACLE'),'main-tent.html?v=70','mark');
     const nav=n('nav');
     nav.setAttribute('aria-label',tr(label('旅程与语言','Journey and language')));
-    nav.append(link(label('回圣所','Holy Place'),'holy-place.html?v=66#service','button'));
+    nav.append(link(label('回圣所','Holy Place'),'holy-place.html?v=67#service','button'));
     const languages=n('div',null,'languages');
     languages.setAttribute('role','group');languages.setAttribute('aria-label','Language / 语言');
     for(const [id,title] of [['zh','中文'],['en','English']]){
@@ -413,6 +413,7 @@ export function mountJourney({root, header, reader, storage, location, history, 
       progress().done=true;progress().review=false;showingEnd=true;justDone=true;save();render();focusStep();
     }
   }
+  let cloudPhase=0;
   function renderLesson() {
     const lesson=n('section',null,'lesson');
     lesson.id='task';lesson.setAttribute('aria-labelledby','task-title');
@@ -422,14 +423,23 @@ export function mountJourney({root, header, reader, storage, location, history, 
     const sceneId=step().id==='linen'?'arrival':step().id;
     if(talk&&['arrival','cloud','rhythms'].includes(sceneId)) actions.append(conversationAction(sceneId));
     lesson.append(actions);
-    const hands={linen:mountVestment,cloud:mountCenser,bull:mountSprinkle,blood:mountSprinkle,release:mountScapegoat}[step().id];
+    const cloudSeq=[
+      [label('① 香的烟云遮掩施恩座','① The incense cloud covers the mercy seat'),mountCenser,'bull'],
+      [label('② 公牛的血：为亚伦自己和本家（利16:14）','② The bull’s blood: for Aaron and his household (Lev 16:14)'),mountSprinkle,'bull'],
+      [label('③ 公山羊的血：为百姓（利16:15）','③ The goat’s blood: for the people (Lev 16:15)'),mountSprinkle,'goat'],
+    ];
+    if(step().id!=='cloud')cloudPhase=0;
+    const hands={linen:mountVestment,cloud:cloudSeq[cloudPhase]?.[1],release:mountScapegoat}[step().id];
     if(chapter==='veil'&&hands&&!isSolved()) {
       const tr2=(zh,en)=>tr([zh,en]);
-      lesson.append(p(label('亲手做一做','Try it with your own hands'),'prompt'));
-      const box=n('div',null,'vh-host');lesson.append(box);
       const id=step().id;
-      hands(box,{tr:tr2,kind:id==='blood'?'goat':'bull',onDone:()=>{
+      lesson.append(p(id==='cloud'?cloudSeq[cloudPhase][0]:label('亲手做一做','Try it with your own hands'),'prompt'));
+      if(id==='cloud'){const dots=n('p',cloudSeq.map((_,i)=>i<cloudPhase?'●':i===cloudPhase?'◉':'○').join(' '),'map-meta');lesson.append(dots);}
+      const box=n('div',null,'vh-host');lesson.append(box);
+      hands(box,{tr:tr2,kind:id==='cloud'?cloudSeq[cloudPhase][2]:'bull',onDone:()=>{
         if(isSolved())return;
+        if(id==='cloud'&&cloudPhase<cloudSeq.length-1){cloudPhase++;render();focusStep();return;}
+        cloudPhase=0;
         progress().solved.push(id);progress().selections=[];progress().match={};feedback=null;justDone=true;save();render();focusFeedback();
       }});
       return lesson;
@@ -447,16 +457,15 @@ export function mountJourney({root, header, reader, storage, location, history, 
     const prompt=p(step().prompt,'prompt');
     lesson.append(prompt);
     if(step().match) {
-      for(const {id,label} of step().match) {
-        const field=n('label',tr(label),'match-row');
-        const select=n('select');
-        const placeholder=n('option',tr(['选择用途','Select a role']));placeholder.value='';select.append(placeholder);
+      for(const {id,label:lot} of step().match) {
+        const field=n('div',null,'match-row');field.setAttribute('role','group');
+        const head=n('p',tr(lot),'match-lot');field.append(head);field.setAttribute('aria-label',tr(lot));
+        const opts=n('div',null,'choices');
         for(const [value,zh,en] of step().choices) {
-          const option=n('option',tr([zh,en]));option.value=value;select.append(option);
+          const btn=b(label(zh,en),()=>{draft[id]=value;progress().match={...draft};save();opts.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));});
+          btn.setAttribute('aria-pressed',String(draft[id]===value));opts.append(btn);
         }
-        select.value=draft[id]??'';
-        select.onchange=()=>{draft[id]=select.value;progress().match={...draft};save();};
-        field.append(select);lesson.append(field);
+        field.append(opts);lesson.append(field);
       }
       lesson.append(row(b(label('核对两张签','Check both lots'),judge,'primary')));
     } else if(step().choices) {
@@ -474,8 +483,8 @@ export function mountJourney({root, header, reader, storage, location, history, 
     section.setAttribute('aria-labelledby',title.id);
     const cards=n('div',null,'route-recap-grid');
     for (const item of routeRecap) {
-      const index=veilSteps.findIndex(s=>s.id===item.id);
-      const route=renderRoute(veilSteps[index].route,routeDetails[item.id]);
+      const index=Math.max(0,veilSteps.findIndex(s=>s.id==='release'));
+      const route=renderRoute(item.route,routeDetails[item.id]);
       route.append(p(item.summary,'route-explanation'),
         n('p',tr([item.ref,item.refEn]),'route-ref'),
         row(b(label('回看这一幕','Review this scene'),()=>go(index))));
@@ -505,7 +514,7 @@ export function mountJourney({root, header, reader, storage, location, history, 
       note.oninput=()=>{state.reflection=note.value;save();};
       field.append(note);end.append(field);
       const recap=n('details');recap.append(n('summary',tr(label('对照经文想一想','Compare with the passages'))),p(label('来10:1–4说反复献祭年年提醒人想起罪。来9:11–14与10:10–14说基督一次献上自己，得永远救赎，洁净良心。来10:19–22邀请人凭信心亲近神。','Hebrews 10:1–4 describes repeated offerings as a yearly reminder of sins. Hebrews 9:11–14 and 10:10–14 describe Christ offering himself once, securing eternal redemption and cleansing the conscience. Hebrews 10:19–22 invites us to draw near in faith.')));
-      end.append(recap,row(b(label('回顾终章','Review the finale'),()=>go(0)),link(label('回到会幕','Return to the Tabernacle'),'explore.html?v=66#continue','button primary')));
+      end.append(recap,row(b(label('回顾终章','Review the finale'),()=>go(0)),link(label('回到会幕','Return to the Tabernacle'),'explore.html?v=67#continue','button primary')));
     }
     return end;
   }
@@ -586,7 +595,7 @@ if (typeof document!=='undefined' && document.getElementById('journey-root')) {
   function attachRequested() {
     if (controller && pending) {controller.attach(...pending);return;}
     if (loading || unavailable) return;
-    loading=import('./veil-journey-scene.js?v=5').then(({createVeilScene})=>{
+    loading=import('./veil-journey-scene.js?v=6').then(({createVeilScene})=>{
       controller=createVeilScene();
       if (pending) controller.attach(...pending);
       controller.hold(held);

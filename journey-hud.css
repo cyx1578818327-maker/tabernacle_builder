@@ -1,0 +1,28 @@
+:root{--rf-ink:#f6ead3;--rf-quiet:#d8c6a6;--rf-panel:#231c15e8;--rf-line:#d9bb8566;--rf-brass:#e6c690;--rf-paper:#f2e6cf;--rf-paper-ink:#3a2c1d;--rf-red:#9c3b2a;--rf-serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif}
+.journey-strip{position:fixed;z-index:6;left:clamp(16px,2.2vw,28px);top:122px;display:flex;align-items:center;gap:5px;padding:6px 10px 6px 12px;border:1px solid var(--rf-line);border-radius:22px;background:#2a1f14e0;color:#f4e8d2;font:600 12px/1 system-ui,"PingFang SC",sans-serif;cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 18px #0004}
+.journey-strip:hover,.journey-strip:focus-visible{border-color:var(--rf-brass);outline:none}
+.journey-strip-label{margin-right:4px;letter-spacing:.04em}
+.journey-dot{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px dashed #c6a77699;color:#bda98a;font:600 11px/1 var(--rf-serif);font-style:normal}
+.journey-dot.is-done{border:0;background:radial-gradient(circle at 35% 30%,#d9784f,#8d3a24);color:#fbe9d0;box-shadow:inset 0 0 0 2px #f6ead055}
+.journey-dot.is-next{border:1.5px solid var(--rf-brass);color:var(--rf-ink);animation:journey-pulse 2.2s ease-in-out infinite}
+@keyframes journey-pulse{50%{box-shadow:0 0 0 5px #e6c69033}}
+.journey-map{position:fixed;z-index:30;left:clamp(16px,2.2vw,28px);top:166px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 200px);overflow:auto;padding:18px 18px 14px;border-radius:16px;background:#f2e6cf;color:#3a2c1d;box-shadow:0 24px 50px #0008}
+.journey-map header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.journey-map h2{margin:0;font:600 24px/1.2 var(--rf-serif);color:#2a1f13}
+.journey-map>p{margin:8px 0 12px;font-size:14px;line-height:1.7;color:#5a472f}
+.journey-close{min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid #9d7f5488;background:transparent;color:#4a3824;cursor:pointer}
+.journey-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;position:relative}
+.journey-list li{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;background:#fffaf0aa;border:1px solid #c9ad8040}
+.journey-list li.is-next{border-color:#8d3a24;background:#fff6e4}
+.journey-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px dashed #9d7f54;color:#7a6346;font:600 17px/1 var(--rf-serif)}
+.journey-list li.is-done .journey-mark{border:0;background:radial-gradient(circle at 35% 30%,#d9784f,#8d3a24);color:#fff}
+.journey-list strong{display:block;font:600 15px/1.35 var(--rf-serif);color:#2a1f13}
+.journey-list small{display:block;margin-top:2px;font-size:12px;color:#7a6346}
+.journey-list button{min-height:38px;padding:6px 12px;border-radius:9px;border:1px solid #9d7f5488;background:transparent;color:#4a3824;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.journey-list button.pilot-primary{background:#3a2a19;color:#f8ead0;border-color:#3a2a19}
+@media(max-width:700px){.journey-strip{top:auto;bottom:calc(env(safe-area-inset-bottom) + 280px);left:10px;padding:5px 8px}.journey-dot{width:20px;height:20px;font-size:10px}.journey-map{top:96px;left:8px;max-height:calc(100dvh - 420px)}}
+@media(prefers-reduced-motion:reduce){.journey-dot.is-next{animation:none}}
+.journey-strip{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+/* veil page: strip sits in the masthead */
+.masthead .journey-strip{position:static;margin-top:8px;width:max-content}
+.masthead{position:relative}

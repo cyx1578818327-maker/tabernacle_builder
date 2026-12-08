@@ -116,7 +116,7 @@ export function createNayaChapter({scene,canvas,camera,camp,player,getNpc,enterW
    reflection(panel,{tr,key:'tabernacle-reflect-naya',prompt:tr('拿娅连两只鸟也献不起，神却为她预备了一条能来到祂面前的路。今天有什么让你觉得“我不够”？你会怎样带着它来到神面前？','Naya could not afford even two birds, yet God provided a way for her to come. What makes you feel “not enough” today, and how might you bring it to God?')});
    actions(button('查看两份规定','Review both instructions',()=>{review=true;open('compare');}),button('继续自由探索','Continue exploring',exit,true));
    if(/[?&]teacher=1/.test(location.search))actions(button('下载本机试用记录','Download this device’s trial record',exportRecord));
-   if(/[?&]teacher=1/.test(location.search)){const a=node('a',tr('教师试用说明与记录表','Teacher trial guide and observation form'));a.href='pilot-guide.html?v=60';a.target='_blank';a.rel='noopener';panel.append(a);}
+   if(/[?&]teacher=1/.test(location.search)){const a=node('a',tr('教师试用说明与记录表','Teacher trial guide and observation form'));a.href='pilot-guide.html?v=61';a.target='_blank';a.rel='noopener';panel.append(a);}
   }
   feedbackText();if(focused)panel.querySelector('[data-choice="'+focused+'"]')?.focus();
  }
