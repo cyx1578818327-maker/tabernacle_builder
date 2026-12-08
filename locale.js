@@ -1,7 +1,7 @@
-import { pilotTranslations } from './pilot-locale.js?v=10';
+import { pilotTranslations } from './pilot-locale.js?v=11';
 import { lifeTranslations } from './camp-conversations.js?v=1';
-import { journeyTranslations } from './journey-locale.js?v=6';
-import { dictionary } from './locale-data.js?v=13';
+import { journeyTranslations } from './journey-locale.js?v=7';
+import { dictionary } from './locale-data.js?v=14';
 Object.assign(dictionary,journeyTranslations,lifeTranslations,pilotTranslations);
 const storageKey='tabernacle-language-v1';
 const normalize=s=>s.replace(/\s+/g,' ').replace(/\s+'s\b/g,"'s").trim();

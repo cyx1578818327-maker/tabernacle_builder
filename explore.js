@@ -2,7 +2,7 @@ import './ambience.js?v=2';
 import './ui-tidy.js?v=3';
 import './loading-screen.js?v=2';
 import { bindSceneGestures, bindWalkPad, phoneScreen, sceneAsset } from "./mobile-world.js?v=2";
-import {createFamilyChapter} from './family-chapter.js?v=35';
+import {createFamilyChapter} from './family-chapter.js?v=38';
 import {createFamilyCamp} from './family-camp.js?v=1';
 import {FAMILY_KEY,restoreFamily} from './family-state.js?v=1';
 import {createEthanCamp} from './ethan-camp.js?v=3';
@@ -13,7 +13,7 @@ import {createWeaverWorkshop} from './weaver-workshop.js?v=2';
 import {createWeaverChapter} from './weaver-chapter.js?v=17';
 import {refineWovenTextiles} from './woven-textiles.js?v=2';
 import { createNayaCamp } from './naya-camp.js?v=2';
-import { createNayaChapter } from './naya-chapter.js?v=43';
+import { createNayaChapter } from './naya-chapter.js?v=46';
 import { NAYA_CHAPTER_KEY, restoreChapter } from './naya-chapter-state.js?v=1';
 import { navigationStep } from './player-navigation.js?v=1';
 import { walkBounds, isWalkable } from './camp-layout.js?v=1';
@@ -34,7 +34,7 @@ import { addScaleStudy } from "./scale-study.js?v=1";
 import { sceneSound, unlockSound } from "./offering-audio.js";
 
 import { refineBasin, basinWater, smallerNearbyRocks } from './courtyard-refinement.js?v=4';
-import { setupNpcEncounters } from './npc-encounters.js?v=54';
+import { setupNpcEncounters } from './npc-encounters.js?v=57';
 import { addSkyDome, addDistantCamp } from './scene-polish.js?v=2';
 
 const el = (id) => document.getElementById(id);
@@ -128,7 +128,7 @@ function unavailable(message) {
   status.hidden = false;
   status.replaceChildren(document.createTextNode(message));
   const link = document.createElement("a");
-  link.href = "main-tent.html?v=55";
+  link.href = "main-tent.html?v=59";
   link.textContent = "查看会幕全图 →";
   status.append(link);
 }
@@ -283,7 +283,9 @@ el("cover-detail").onclick = () => {
 function hasNayaProgress(){try{const s=restoreChapter(JSON.parse(localStorage.getItem(NAYA_CHAPTER_KEY)||'{}'));return s.started&&!s.done;}catch{return false;}}
 function hasWeaverProgress(){try{const s=restoreWeaver(JSON.parse(localStorage.getItem(WEAVER_KEY)||'{}'));return s.started&&!s.done;}catch{return false;}}
 function hasExistingJourney(){try{return hasFamilyProgress()||hasEthanProgress()||hasWeaverProgress()||hasNayaProgress()||['tabernacle-levite-quests-v1','tabernacle-story-widow-v1','tabernacle-story-family-v1','tabernacle-story-artisan-v1','tabernacle-story-shepherd-v1','tabernacle-aaron-interior-v1'].some(key=>{const v=JSON.parse(localStorage.getItem(key)||'{}');return v.accepted||v.done||v.index>0;});}catch{return false;}}
-function goToHolyPlace(){const lang=/[?&]lang=en\b/.test(location.search)?'&lang=en':'';document.body.dataset.leaving=lang?'Next: Aaron’s lamplight and incense':'下一章：亚伦的灯火与馨香';document.body.classList.add('page-leaving');setTimeout(()=>{location.href='holy-place.html?v=80'+lang+'#service';},450);}
+let enteringHoly=false;
+function enterHolyPlace(){if(enteringHoly)return;enteringHoly=true;const en=/[?&]lang=en\b/.test(location.search);document.body.dataset.leaving=en?'Entering the Holy Place':'进入圣所';document.body.classList.add('page-leaving');setTimeout(()=>{location.href='holy-place.html?v=83'+(en?'&lang=en':'')+'#entry';},450);}
+function goToHolyPlace(){const lang=/[?&]lang=en\b/.test(location.search)?'&lang=en':'';document.body.dataset.leaving=lang?'Next: Aaron’s lamplight and incense':'下一章：亚伦的灯火与馨香';document.body.classList.add('page-leaving');setTimeout(()=>{location.href='holy-place.html?v=83'+lang+'#service';},450);}
 function startNayaStory(placePlayer=true){familyChapter?.exit();if(!nayaChapter)return;weaverChapter?.exit();ethanChapter?.exit();welcome.close();walk();if(placePlayer){walker.position.set(-4.95,1.67,26.65);walker.yaw=-2.54;walker.pitch=-.12;}nayaChapter.start();markIntroSeen();}
 function startWeaverStory(placePlayer=true){familyChapter?.exit();if(!weaverChapter)return;nayaChapter?.exit();ethanChapter?.exit();welcome.close();walk();if(placePlayer){walker.position.set(-15.2,1.67,32.4);walker.yaw=-1.57;walker.pitch=-.12;}weaverChapter.start();markIntroSeen();}
 function hasFamilyProgress(){try{const s=restoreFamily(JSON.parse(localStorage.getItem(FAMILY_KEY)||'{}'));return s.started&&!s.done;}catch{return false;}}
@@ -338,7 +340,7 @@ el("guide-prev").onclick = () => {
   if (guideStep > 0) showGuideStep(guideStep - 1);
 };
 el("guide-next").onclick = () => {
-  if (guideStep === guideStops.length - 1) location.href = "holy-place.html?v=52#entry";
+  if (guideStep === guideStops.length - 1) location.href = "holy-place.html?v=55#entry";
   else if (guideStep !== null) showGuideStep(guideStep + 1);
 };
 el("guide-exit").onclick = leaveGuide;
@@ -392,7 +394,8 @@ window.addEventListener("blur",resetInput);
 document.addEventListener("visibilitychange",() => {
   if (document.hidden) resetInput();
 });
-function clear(x,z){return isWalkable(x,z)&&!npcEncounters?.blocks(x,z)&&!nayaCamp?.blocks(x,z)&&!weaverWorkshop?.blocks(x,z)&&!ethanCamp?.blocks(x,z)&&!familyCamp?.blocks(x,z);}
+const inDoorway=(x,z)=>Math.abs(x)<2.6&&z<1.6&&z>-1.65;
+function clear(x,z){return isWalkable(x,z)&&(inDoorway(x,z)||!npcEncounters?.blocks(x,z))&&!nayaCamp?.blocks(x,z)&&!weaverWorkshop?.blocks(x,z)&&!ethanCamp?.blocks(x,z)&&!familyCamp?.blocks(x,z);}
 function move(dt) {
   if(npcEncounters?.busy()||isChapterPanelOpen())return;
   const active = new Set([...keys].map((key) => mapping[key]).concat([...walkPad.directions()]));
@@ -401,6 +404,8 @@ function move(dt) {
   const {position}=walker;
   const x=clamp(position.x+step.dx,walkBounds.left,walkBounds.right);
   const z=clamp(position.z+step.dz,walkBounds.back,walkBounds.front);
+  // The tent door: walking forward into the entrance screen takes you inside.
+  if (z < .55 && position.z > -1.65 && Math.abs(position.x) < 2.6 && step.dz < 0) { enterHolyPlace(); return; }
   if (clear(x, position.z)) position.x = x;
   if (clear(position.x, z)) position.z = z;
 }
@@ -527,7 +532,7 @@ async function load() {
   weaverWorkshop=createWeaverWorkshop(scene,terrainHeight);
   ethanCamp=createEthanCamp(scene,terrainHeight);
   familyCamp=createFamilyCamp(scene,terrainHeight);
-  npcEncounters=setupNpcEncounters({scene,canvas,camera,floor:terrainHeight,player:()=>walker.position,isPlaying:()=>mode==='walk',getAaron:()=>null,enterInterior:()=>location.assign('holy-place.html?v=72#entry'),startNayaChapter:()=>startNayaStory(false),startWeaverChapter:()=>startWeaverStory(false),startEthanChapter:()=>startEthanStory(false),startFamilyChapter:()=>startFamilyStory(false),isStoryActive:()=>!!nayaChapter?.isActive()||!!weaverChapter?.isActive()||!!nayaChapter?.isBusy()||!!weaverChapter?.isBusy()||!!ethanChapter?.isActive()||!!ethanChapter?.isBusy()||!!familyChapter?.isActive()||!!familyChapter?.isBusy(),pauseNpc:id=>['family','child'].includes(id)&&!!familyChapter?.isActive()||id==='widow'&&!!nayaChapter?.isActive()||id==='artisan'&&!!weaverChapter?.isActive()||id==='shepherd'&&!!ethanChapter?.isActive(),preferredNpc:location.hash==='#camp'?'youth':location.hash==='#family'?'family':location.hash==='#shepherd'?'shepherd':location.hash==='#weaver'?'artisan':'widow'});
+  npcEncounters=setupNpcEncounters({scene,canvas,camera,floor:terrainHeight,player:()=>walker.position,isPlaying:()=>mode==='walk',getAaron:()=>null,enterInterior:()=>enterHolyPlace(),startNayaChapter:()=>startNayaStory(false),startWeaverChapter:()=>startWeaverStory(false),startEthanChapter:()=>startEthanStory(false),startFamilyChapter:()=>startFamilyStory(false),isStoryActive:()=>!!nayaChapter?.isActive()||!!weaverChapter?.isActive()||!!nayaChapter?.isBusy()||!!weaverChapter?.isBusy()||!!ethanChapter?.isActive()||!!ethanChapter?.isBusy()||!!familyChapter?.isActive()||!!familyChapter?.isBusy(),pauseNpc:id=>['family','child'].includes(id)&&!!familyChapter?.isActive()||id==='widow'&&!!nayaChapter?.isActive()||id==='artisan'&&!!weaverChapter?.isActive()||id==='shepherd'&&!!ethanChapter?.isActive(),preferredNpc:location.hash==='#camp'?'youth':location.hash==='#family'?'family':location.hash==='#shepherd'?'shepherd':location.hash==='#weaver'?'artisan':'widow'});
   nayaChapter=createNayaChapter({scene,canvas,camera,camp:nayaCamp,player:()=>walker.position,getNpc:()=>npcEncounters.getGroup('widow'),enterWalk:walk,closeNpc:()=>npcEncounters.close(),onComplete:()=>npcEncounters.completeNayaStory(),isWalking:()=>mode==='walk',isOtherActive:()=>!!weaverChapter?.isActive()||!!ethanChapter?.isActive()||!!familyChapter?.isActive(),onNextChapter:()=>startWeaverStory()});
   let coverBefore=null;
   weaverChapter=createWeaverChapter({scene,canvas,camera,workshop:weaverWorkshop,player:()=>walker.position,getNpc:()=>npcEncounters.getGroup('artisan'),enterWalk:walk,closeNpc:()=>npcEncounters.close(),onComplete:()=>npcEncounters.completeWeaverStory(),onCollection:()=>nayaChapter.openCollection(),onNextChapter:()=>startEthanStory(),floor:terrainHeight,isWalking:()=>mode==='walk',revealCover:show=>{if(show){coverBefore??=covers.map(layer=>layer.map(o=>o.visible));covers.forEach((layer,i)=>layer.forEach(o=>o.visible=i>=2));}else if(coverBefore){covers.forEach((layer,i)=>layer.forEach((o,j)=>o.visible=coverBefore[i][j]));coverBefore=null;}}});
@@ -588,6 +593,6 @@ load().catch((error) => {
 });
 
 import { lifeDebug } from './character-life.js?v=3';
-import { mountJourneyHud } from './journey-hud.js?v=31';
+import { mountJourneyHud } from './journey-hud.js?v=34';
 try { mountJourneyHud({ startCamp: { naya: () => startNayaStory(), weaver: () => startWeaverStory(), shepherd: () => startEthanStory(), family: () => startFamilyStory() } }); } catch (error) { console.warn('Journey map unavailable', error); }
 if (new URLSearchParams(location.search).has('dev')) window.__dbg = { lifeDebug, T, scene, camera, renderer, walker, orbit, sun, walk: () => walk(), setPlace: (n) => setPlace(n) };

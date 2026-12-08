@@ -434,6 +434,7 @@ export const dictionary = {
   "观察完成，回到亚伦身边交谈。": "Observation complete. Return to Aaron to talk.",
   "· 点此切换任务": "· Click to switch tasks",
   "进入圣所 · 保持玩家视角 →": "Enter the Holy Place · Keep your own viewpoint →",
+  "进入圣所 · 继续往前走，或点这里 →": "Enter the Holy Place · keep walking forward, or tap here →",
   "招呼来访者": "Greeting visitors",
   "整理记录袋": "Organising the record bag",
   "观察外院的次序": "Observing the courtyard's order",

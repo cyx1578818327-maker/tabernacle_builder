@@ -283,7 +283,7 @@ export function createAaronService({scene, camera, canvas, player, actor, routin
         text(['日常供职一再进行。日后到了赎罪日，亚伦才会在那一天按规定进入内幔；这就是《幔子前的等候》的起点。','Daily service returns again and again. The Day of Atonement brings a different service behind the veil. That is where Waiting before the Veil begins.']);
         text(['走出圣所时，利未人以连在院中叫住你：「七月初十快到了。那一天营中都要停下工作，到时候我带你从营地这边看。」','As you leave the Holy Place, the Levite Elian calls to you in the court: “The tenth day of the seventh month is near. The whole camp will stop work that day — I’ll show you from the camp side.”']);
         const annual=node('a',tr(['下一章：赎罪日 · 幔子前的等候','Next: Waiting before the veil (Day of Atonement)']),'pilot-primary');
-        annual.href='veil-journey.html?v=84#veil';
+        annual.href='veil-journey.html?v=87#veil';
         panel.append(annual);
         actions(button(['进入圣所夜观','View the Holy Place at night'],()=>{useNight=true;document.body.classList.add('aaron-night');open('night');},true),button(['重看黄昏供职','Replay the evening service'],play),button(['离开任务','Leave task'],exit));
         break;
