@@ -141,3 +141,5 @@ h2:focus:not(:focus-visible),h3:focus:not(:focus-visible),[tabindex="-1"]:focus:
 /* Phones: while the journal card is open, keep the bottom controls out of its way */
 @media(max-width:640px){body:has(.levite-dialog.journey-dialog:not([hidden])) .switch,body:has(.levite-dialog.journey-dialog:not([hidden])) .places,body:has(.levite-dialog.journey-dialog:not([hidden])) #guide-route{visibility:hidden}}
 @media(max-width:640px){.pilot-panel .pilot-actions:has(.pilot-primary){position:sticky;bottom:-1px;z-index:2;padding:10px 0 6px;background:linear-gradient(to bottom,transparent,rgba(24,18,13,.96) 30%)}}
+/* Keep the masthead readable over bright sand and sky */
+.identity h1,.identity span{text-shadow:0 1px 2px rgba(20,12,4,.75),0 0 18px rgba(20,12,4,.45)}

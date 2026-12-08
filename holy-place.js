@@ -2,7 +2,7 @@ import './ambience.js?v=2';
 import './ui-tidy.js?v=2';
 import './loading-screen.js?v=2';
 import { bindSceneGestures, bindWalkPad, phoneScreen, sceneAsset } from "./mobile-world.js?v=2";
-import { createAaronService } from './aaron-service-chapter.js?v=31';
+import { createAaronService } from './aaron-service-chapter.js?v=37';
 import { navigationStep } from './player-navigation.js?v=1';
 import { createVeilStudy } from './veil-study.js?v=4';
 import { createSanctuaryAtmosphere } from './atmosphere.js?v=6';
@@ -15,11 +15,11 @@ import { postMetal, refineInteriorPosts } from "./scene-craft.js?v=2";
 
 import { addScaleStudy } from "./scale-study.js?v=1";
 import { entranceTextile } from "./entrance-textile.js?v=3";
-import { goldLeafMaterial, veilMaterial, warmRoomEnvironment } from "./ground-art.js?v=3";
+import { goldLeafMaterial, veilMaterial, warmRoomEnvironment } from "./ground-art.js?v=5";
 import { characterLook } from "./art-props.js?v=3";
 import { lifeLookTarget } from "./character-life.js?v=3";
 
-import { setupNpcEncounters } from './npc-encounters.js?v=44';
+import { setupNpcEncounters } from './npc-encounters.js?v=50';
 import { createRoutine, holyAaronRoute } from './npc-routines.js?v=14';
 
 const el = (id) => document.getElementById(id);
@@ -83,7 +83,7 @@ function unavailable(message) {
   status.hidden = false;
   status.replaceChildren(document.createTextNode(message));
   const back = document.createElement("a");
-  back.href = "explore.html?v=41#tent";
+  back.href = "explore.html?v=47#tent";
   back.textContent = "返回主帐入口";
   status.append(back);
 }
@@ -145,6 +145,7 @@ const lampLights = Array.from({length:7},(_,i)=>-4.18+i*.245).map((z,i) => {
   return light;
 });
 
+const spoutGold = new T.MeshStandardMaterial({ color: 0xd9b25c, metalness: 1, roughness: .32, name: 'Lamp spout gold' });
 function animateLampFlames(model) {
   const shells = [];
   const cores = [];
@@ -169,7 +170,14 @@ function animateLampFlames(model) {
     pivot.attach(shell);
     const core = cores.find((candidate) => candidate.center.distanceToSquared(center) < .004);
     if (core) pivot.attach(core.mesh);
-    return { pivot, phase: index * 2.39, pace: .90 + index * .055, glow: 0 };
+    // Ancient oil lamps burn at a pinched spout on the rim, not in the middle like a candle.
+    // Add a small spout facing into the room (+x) and move the flame onto it.
+    const spout = new T.Mesh(new T.ConeGeometry(.016, .075, 10, 1, true), spoutGold);
+    spout.rotation.z = -Math.PI / 2; spout.scale.set(1, 1, .55);
+    spout.position.copy(pivot.position).add(new T.Vector3(.052, -.012, 0));
+    model.add(spout);
+    pivot.position.x += .085; pivot.position.y -= .004;
+    return { pivot, phase: index * 2.39, pace: .90 + index * .055, glow: 0, base: .62 };
   });
   const ordered=[...flames].sort((a,b)=>a.pivot.position.z-b.pivot.position.z);
   lampLights.forEach((light,i)=>{if(ordered[i])light.position.copy(ordered[i].pivot.position).add(new T.Vector3(0,.055,0));});
@@ -185,7 +193,8 @@ function animateLampFlames(model) {
       const flutter = Math.sin(t * 11.7 - phase * .73);
       const height = (.20 * swell + .09 * flutter) * motion;
       const width = (-.13 * swell + .065 * flutter) * motion;
-      pivot.scale.set(1 + width, 1 + height, 1 + width);
+      const k = flame.base ?? 1;
+      pivot.scale.set(k * (1 + width), k * (1 + height), k * (1 + width));
       pivot.rotation.x = (.19 * Math.sin(t * 4.7 + phase) + .075 * flutter) * motion;
       pivot.rotation.z = (.12 * Math.sin(t * 3.3 - phase) - .048 * flutter) * motion;
       flame.glow = (.065 * swell + .031 * flutter) * motion;
@@ -347,12 +356,12 @@ function view(name, remember = true) {
   if (active.actor) {
     prev.href = "#entry";
     prev.textContent = "← 返回室内全景";
-    next.href = "main-tent.html?v=44#priest";
+    next.href = "main-tent.html?v=50#priest";
     next.textContent = "查看亚伦圣服 →";
   } else {
-    prev.href = index === 0 ? "explore.html?v=41#tent" : "#" + route[index - 1];
+    prev.href = index === 0 ? "explore.html?v=47#tent" : "#" + route[index - 1];
     prev.textContent = index === 0 ? "← 主帐入口" : "← " + routeNames[index - 1];
-    next.href = index === route.length - 1 ? "main-tent.html?v=44#priest" : "#" + route[index + 1];
+    next.href = index === route.length - 1 ? "main-tent.html?v=50#priest" : "#" + route[index + 1];
     next.textContent = index === route.length - 1 ? "查看大祭司 →" : routeNames[index + 1] + " →";
   }
   if (remember && location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
@@ -432,12 +441,12 @@ async function load() {
   veilStudy.refine(model.scene);
   characterLook({ scene, camera });
   {
-    const leaf = goldLeafMaterial(renderer);
+    const leaf = goldLeafMaterial(renderer, { rough: .45, env: 1.55, name: 'Blender wall leaf' }); leaf.color.set(0xd9b06a); leaf.metalness = .9;
     const furnitureGold = goldLeafMaterial(renderer, { scale: [.5, .5], rough: .32, env: 1.2, name: 'Blender pure furnishing leaf' });
-    furnitureGold.envMap = leaf.envMap = warmRoomEnvironment(renderer); leaf.envMapIntensity = 1.1;
+    furnitureGold.envMap = leaf.envMap = warmRoomEnvironment(renderer); leaf.envMapIntensity = 1.6;
     model.scene.traverse((o) => {
       if (!o.isMesh) return;
-      if (/^(Gold-covered upright board|Veil gold-clad pillar|Longitudinal frame detail|Ceiling edge)/.test(o.name)) o.material = leaf;
+      if (/^(Gold-covered upright board|Veil gold-clad pillar|Longitudinal frame detail|Ceiling edge)/.test(o.name) || /^Board gilding/.test(o.material?.name || '')) o.material = leaf;
       else if (/gold|gilding|gilt/i.test((o.material?.name || '') + ' ' + o.name) && !/board|veil|ceiling/i.test(o.name)) o.material = furnitureGold;
       else if (o.material?.name?.startsWith('Woven veil')) { const v = o.material; const t = veilMaterial(renderer, v); v.map = t.map; v.normalMap = t.normalMap; if (v.normalScale) v.normalScale.set(.7, .7); v.color?.set(0xffffff); v.needsUpdate = true; }
     });
@@ -538,5 +547,5 @@ load().catch((error) => {
   unavailable("圣所模型暂时无法加载。刷新页面可以重试。");
 });
 
-import { mountJourneyHud } from './journey-hud.js?v=21';
+import { mountJourneyHud } from './journey-hud.js?v=27';
 try { mountJourneyHud(); } catch (error) { console.warn('Journey map unavailable', error); }

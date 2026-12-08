@@ -2,7 +2,7 @@ import { phoneScreen, sceneAsset } from "./mobile-world.js?v=2";
 import * as T from './vendor/three.module.js';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
 import {loadAaronFigure} from './aaron-motion.js?v=3';
-import {goldLeafMaterial,warmRoomEnvironment} from './ground-art.js?v=3';
+import {goldLeafMaterial,warmRoomEnvironment,veilMaterial} from './ground-art.js?v=5';
 
 const clamp01 = value => Math.max(0,Math.min(1,value));
 const ease = value => value*value*(3-2*value);
@@ -96,8 +96,9 @@ export function createVeilScene() {
       try{const leaf=goldLeafMaterial(renderer),furnitureGold=goldLeafMaterial(renderer,{scale:[.5,.5],rough:.32,env:1.2,name:'Blender pure furnishing leaf'});
         furnitureGold.envMap=leaf.envMap=warmRoomEnvironment(renderer);leaf.envMapIntensity=1.1;
         room.traverse(o=>{if(!o.isMesh)return;
-          if(/^(Gold-covered upright board|Veil gold-clad pillar|Longitudinal frame detail|Ceiling edge)/.test(o.name))o.material=leaf;
-          else if(/gold|gilding|gilt/i.test((o.material?.name||'')+' '+o.name)&&!/board|veil|ceiling/i.test(o.name))o.material=furnitureGold;});
+          if(/^(Gold-covered upright board|Veil gold-clad pillar|Longitudinal frame detail|Ceiling edge)/.test(o.name)||/^Board gilding/.test(o.material?.name||''))o.material=leaf;
+          else if(/gold|gilding|gilt/i.test((o.material?.name||'')+' '+o.name)&&!/board|veil|ceiling/i.test(o.name))o.material=furnitureGold;
+          else if(o.material?.name?.startsWith('Woven veil')){const v=o.material,t=veilMaterial(renderer,v);v.map=t.map;v.normalMap=t.normalMap;if(v.normalScale)v.normalScale.set(.7,.7);v.color?.set(0xffffff);v.needsUpdate=true;}});
       }catch(e){console.warn('gold',e);}
       scene.add(room);roomReady=true;wake();
     });

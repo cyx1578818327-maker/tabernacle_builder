@@ -85,7 +85,7 @@ export function goldLeafMaterial(renderer, { scale = [.7, 1.225], rough = 1, env
   return m;
 }
 export function veilMaterial(renderer, base) {
-  const map = tex('assets/art/veil_diff.jpg', true, false), normalMap = tex('assets/art/veil_normal.jpg', false, false);
+  const map = tex('assets/art/veil_diff2.jpg', true, false), normalMap = tex('assets/art/veil_normal2.jpg', false, false);
   map.flipY = normalMap.flipY = false;
   [map, normalMap].forEach((t) => { t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); });
   const m = base.clone(); m.map = map; m.normalMap = normalMap; m.color?.set(0xffffff);

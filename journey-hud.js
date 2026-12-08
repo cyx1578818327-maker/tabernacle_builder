@@ -4,12 +4,12 @@ import { readCollection, NAYA_STAMP_ID, WEAVER_STAMP_ID, ETHAN_STAMP_ID, FAMILY_
 const en = () => document.documentElement.dataset.language === 'en';
 const t = (zh, eng) => en() ? eng : zh;
 export const chapters = [
-  { id: 'naya', seal: NAYA_STAMP_ID, mark: ['拿', 'N'], name: ['第一章 · 拿娅的一包细面', 'Chapter 1 · Naya’s bundle of flour'], where: ['院门外营地', 'Camp outside the gate'], start: { camp: 'naya', href: 'explore.html?v=81#story' } },
-  { id: 'weaver', seal: WEAVER_STAMP_ID, mark: ['笛', 'A'], name: ['第二章 · 织工的一梭一线', 'Chapter 2 · The weaver’s thread'], where: ['营地西侧工作区', 'West work area of the camp'], start: { camp: 'weaver', href: 'explore.html?v=81#weaver' } },
-  { id: 'shepherd', seal: ETHAN_STAMP_ID, mark: ['坦', 'E'], name: ['第三章 · 以坦的牵绳', 'Chapter 3 · Ethan’s lead rope'], where: ['营地东侧', 'East side of the camp'], start: { camp: 'shepherd', href: 'explore.html?v=81#shepherd' } },
-  { id: 'family', seal: FAMILY_STAMP_ID, mark: ['莎', 'T'], name: ['第四章 · 提尔莎的感恩之席', 'Chapter 4 · Tirzah’s table of thanks'], where: ['营地帐篷前', 'Before the camp tents'], start: { camp: 'family', href: 'explore.html?v=81#family' } },
-  { id: 'aaron', seal: AARON_STAMP_ID, mark: ['伦', 'Aa'], name: ['第五章 · 亚伦的灯火与馨香', 'Chapter 5 · Aaron’s lamplight and incense'], where: ['圣所之内', 'Inside the Holy Place'], start: { href: 'holy-place.html?v=82#service' } },
-  { id: 'veil', seal: null, mark: ['幔', 'V'], name: ['终章 · 幔子前的等候', 'Final chapter · Waiting before the veil'], where: ['赎罪日', 'The Day of Atonement'], start: { href: 'veil-journey.html?v=74#veil' } },
+  { id: 'naya', seal: NAYA_STAMP_ID, mark: ['拿', 'N'], name: ['第一章 · 拿娅的一包细面', 'Chapter 1 · Naya’s bundle of flour'], where: ['院门外营地', 'Camp outside the gate'], start: { camp: 'naya', href: 'explore.html?v=87#story' } },
+  { id: 'weaver', seal: WEAVER_STAMP_ID, mark: ['笛', 'A'], name: ['第二章 · 织工的一梭一线', 'Chapter 2 · The weaver’s thread'], where: ['营地西侧工作区', 'West work area of the camp'], start: { camp: 'weaver', href: 'explore.html?v=87#weaver' } },
+  { id: 'shepherd', seal: ETHAN_STAMP_ID, mark: ['坦', 'E'], name: ['第三章 · 以坦的牵绳', 'Chapter 3 · Ethan’s lead rope'], where: ['营地东侧', 'East side of the camp'], start: { camp: 'shepherd', href: 'explore.html?v=87#shepherd' } },
+  { id: 'family', seal: FAMILY_STAMP_ID, mark: ['莎', 'T'], name: ['第四章 · 提尔莎的感恩之席', 'Chapter 4 · Tirzah’s table of thanks'], where: ['营地帐篷前', 'Before the camp tents'], start: { camp: 'family', href: 'explore.html?v=87#family' } },
+  { id: 'aaron', seal: AARON_STAMP_ID, mark: ['伦', 'Aa'], name: ['第五章 · 亚伦的灯火与馨香', 'Chapter 5 · Aaron’s lamplight and incense'], where: ['圣所之内', 'Inside the Holy Place'], start: { href: 'holy-place.html?v=88#service' } },
+  { id: 'veil', seal: null, mark: ['幔', 'V'], name: ['终章 · 幔子前的等候', 'Final chapter · Waiting before the veil'], where: ['赎罪日', 'The Day of Atonement'], start: { href: 'veil-journey.html?v=80#veil' } },
 ];
 
 export function journeyProgress(storage = localStorage) {
