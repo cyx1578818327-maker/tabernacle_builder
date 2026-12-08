@@ -26,3 +26,4 @@
 /* veil page: strip sits in the masthead */
 .masthead .journey-strip{position:static;margin-top:8px;width:max-content}
 .masthead{position:relative}
+.journey-nexttag{margin-left:6px;font-size:11px;opacity:.8;white-space:nowrap}@media(max-width:640px){.journey-nexttag{display:none}}

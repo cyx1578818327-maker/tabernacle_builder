@@ -143,3 +143,7 @@ h2:focus:not(:focus-visible),h3:focus:not(:focus-visible),[tabindex="-1"]:focus:
 @media(max-width:640px){.pilot-panel .pilot-actions:has(.pilot-primary){position:sticky;bottom:-1px;z-index:2;padding:10px 0 6px;background:linear-gradient(to bottom,transparent,rgba(24,18,13,.96) 30%)}}
 /* Keep the masthead readable over bright sand and sky */
 .identity h1,.identity span{text-shadow:0 1px 2px rgba(20,12,4,.75),0 0 18px rgba(20,12,4,.45)}
+/* English: use a Latin serif first so curly apostrophes are not full-width */
+html[data-language="en"] .pilot-panel h2,html[data-language="en"] .pilot-panel h3,html[data-language="en"] .identity h1{font-family:Georgia,"Times New Roman",serif}
+.journey-nexttag{margin-left:6px;font-size:11px;opacity:.8;white-space:nowrap}@media(max-width:640px){.journey-nexttag{display:none}}
+body.page-leaving::after{content:attr(data-leaving);position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:101;color:#f0dcae;font:500 22px/1.4 var(--rf-serif,serif);letter-spacing:.06em;animation:page-fade .45s ease forwards;pointer-events:none}

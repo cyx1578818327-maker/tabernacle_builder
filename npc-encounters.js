@@ -82,7 +82,7 @@ export function setupNpcEncounters({scene,canvas,camera,area='courtyard',floor=(
   const t=tasks[learning.index];text(`观察任务 ${learning.index+1} / ${tasks.length} · ${t.title}`);
   if(!learning.accepted){text(learning.index===0?'你好，我是以连。我正在跟长辈学习会幕。我会给你观察任务，你自己去寻找，回来后我们再交流。':'准备好去下一站了吗？');text(t.prompt);row(btn('领取任务',()=>{learning.accepted=true;learning.visited=false;track('youth');saveLearning();chooseTarget();render();},true));}
   else if(!learning.visited){text(t.prompt);text('从你自己的视角走过去观察。左下角会显示方向和距离，观察后请回到我身边。');row(btn('开始观察',()=>{chooseTarget();close();notify('按目标提示自己行走，完成后回到以连身边。');},true));}
-  else {text('你已经去过那里了。我们聊聊你的发现。');text(t.question);answers(t.choices,t.answer,()=>{const finished=learning.index;learning.index++;learning.accepted=false;learning.visited=false;saveLearning();chooseTarget();heading(current);text(t.explain);appendKeepsake(card,journeyEntries[finished].id);if(learning.index===tasks.length)text('章节完成 · 已获得“初识会幕”纪念徽记。');source(t.ref,t.source);row(btn(learning.index===tasks.length?'查看旅程手记':'了解下一站',learning.index===tasks.length?openJournal:render,true));});}
+  else {text('你已经去过那里了。我们聊聊你的发现。');text(t.question);answers(t.choices,t.answer,()=>{const finished=learning.index;learning.index++;learning.accepted=false;learning.visited=false;saveLearning();chooseTarget();heading(current);text(t.explain);appendKeepsake(card,journeyEntries[finished].id);if(learning.index===tasks.length)text('自由探索 · 已获得“初识会幕”徽记。');source(t.ref,t.source);row(btn(learning.index===tasks.length?'查看旅程手记':'了解下一站',learning.index===tasks.length?openJournal:render,true));});}
   source(t.ref,t.source);row(btn('会幕有什么意义？',meaning),btn('你是谁？',()=>{heading(current);text('我是以连，正在跟长辈学习会幕的事。平日我在院门附近接待来访的人，也陪他们查阅经文。祭司的供职由亚伦和他的儿子们承担。');row(btn('返回任务',render));}));
  }
  function meaning(){heading(current);text('会幕首先让我们认识：神愿意住在百姓中间。空间的次序、祭司和礼仪也让我们学习祂的圣洁，以及祂所设立的亲近之路。');source('出埃及记 25:8','Exodus 25:8');row(btn('返回交谈',render));}
@@ -91,7 +91,7 @@ export function setupNpcEncounters({scene,canvas,camera,area='courtyard',floor=(
 
   if(!priest.accepted&&!priest.done){text('你是来学习会幕的吗？请自己走近金灯台、陈设饼桌和金香坛，留意它们各自的位置，再回来交流。');row(btn('领取亚伦的任务',()=>{priest.accepted=true;track('aaron');savePriest();chooseTarget();render();},true));}
   else if(!priest.done&&!priest.visited){text('请依次走近三件器具，再回来告诉我金灯台和陈设饼桌的位置。');text('你保持自己的视角，可以自由停下来观察。');row(btn('开始观察',()=>{chooseTarget();close();},true));}
-  else if(!priest.done){text('你观察到金灯台与陈设饼桌分别在哪一侧？');answers(['金灯台在南侧，桌子在北侧','金灯台和桌子都在至圣所','两者都摆在外院'],0,()=>{priest.done=true;priest.accepted=false;savePriest();chooseTarget();heading(current);text('你观察得很仔细。我们按经文区分空间和职责，才能更好理解会幕。');appendKeepsake(card,'holy');text('章节完成 · 已获得“细心观察者”纪念徽记。');source('出埃及记 26:35','Exodus 26:35');row(btn('继续交谈',render,true));});}
+  else if(!priest.done){text('你观察到金灯台与陈设饼桌分别在哪一侧？');answers(['金灯台在南侧，桌子在北侧','金灯台和桌子都在至圣所','两者都摆在外院'],0,()=>{priest.done=true;priest.accepted=false;savePriest();chooseTarget();heading(current);text('你观察得很仔细。我们按经文区分空间和职责，才能更好理解会幕。');appendKeepsake(card,'holy');text('自由探索 · 已获得“细心观察者”徽记。');source('出埃及记 26:35','Exodus 26:35');row(btn('继续交谈',render,true));});}
   else {text('我记得你上次认真观察器具的样子。欢迎回来，你仍可以向我提问。');appendKeepsake(card,'holy');}
   source('出埃及记 26:35','Exodus 26:35');
   row(btn('你在这里做什么？',()=>{heading(current);text('这是学习用的圣所场景。你可以观察灯台、陈设饼桌、金香坛和内幔。玩家的参观视角用于教学，并不代表任何人都能按礼仪进入这些空间。');row(btn('返回交谈',render));}));
@@ -104,7 +104,7 @@ export function setupNpcEncounters({scene,canvas,camera,area='courtyard',floor=(
   if(id==='artisan'&&startWeaverChapter){row(btn('开始或继续织工故事',()=>{close();startWeaverChapter();},true));source(story.ref,story.source);return;}
   if(!state.accepted&&!state.done){text('任务 · '+story.task);text(story.prompt);row(btn('领取'+story.name+'的任务',()=>{state.accepted=true;finder=null;track(id);saveStory(id);chooseTarget();render();},true));}
   else if(!state.done&&!state.visited){text(story.prompt);row(btn('开始观察',()=>{finder=null;track(id);chooseTarget();close();},true));}
-  else if(!state.done){text(story.question);answers(story.choices,story.answer,()=>{state.done=true;state.accepted=false;saveStory(id);finder=null;chooseTarget();heading(current);text(story.explain);appendKeepsake(card,id);if(Object.values(stories).every(state=>state.done))text('章节完成 · 已获得“耐心倾听者”纪念徽记。');source(story.ref,story.source);row(btn('继续交谈',render,true));});}
+  else if(!state.done){text(story.question);answers(story.choices,story.answer,()=>{state.done=true;state.accepted=false;saveStory(id);finder=null;chooseTarget();heading(current);text(story.explain);appendKeepsake(card,id);if(Object.values(stories).every(state=>state.done))text('自由探索 · 已获得“耐心倾听者”徽记。');source(story.ref,story.source);row(btn('继续交谈',render,true));});}
   else {appendKeepsake(card,id);text('我记得我们的那次交谈。欢迎回来，也可以再听听我的日常故事。');}
   source(story.ref,story.source);row(btn('谈谈你的日常',()=>{heading(current);text(story.about);row(btn('返回交谈',render));}));
  }
@@ -180,7 +180,7 @@ export function setupNpcEncounters({scene,canvas,camera,area='courtyard',floor=(
   speakWithNpc(id,paired(part.say),choices,paired(part.label));
  }
  function nayaJournal(){
-  const s=restoreChapter(read(NAYA_CHAPTER_KEY,{})),box=document.createElement('section');box.className='journey-keepsake';const h=document.createElement('h3');h.textContent='拿娅的一包细面';box.append(h);const p=document.createElement('p');p.textContent=s.done?'已收藏：同样是细面，预备的规定不同。':s.started?'故事进行中：观察包裹、比较规定、解释理由。':'新的互动故事：帮拿娅查清预备要求。';box.append(p);box.append(btn(s.done?'回顾细面故事':s.started?'继续细面故事':'开始细面故事',()=>{if(startNayaChapter){close();startNayaChapter();}else location.assign('explore.html?v=67#story');},true));card.append(box);
+  const s=restoreChapter(read(NAYA_CHAPTER_KEY,{})),box=document.createElement('section');box.className='journey-keepsake';const h=document.createElement('h3');h.textContent='拿娅的一包细面';box.append(h);const p=document.createElement('p');p.textContent=s.done?'已收藏：同样是细面，预备的规定不同。':s.started?'故事进行中：观察包裹、比较规定、解释理由。':'新的互动故事：帮拿娅查清预备要求。';box.append(p);box.append(btn(s.done?'回顾细面故事':s.started?'继续细面故事':'开始细面故事',()=>{if(startNayaChapter){close();startNayaChapter();}else location.assign('explore.html?v=71#story');},true));card.append(box);
  }
  function campNotes(){
   const section=document.createElement('details');section.className='life-notes';const summary=document.createElement('summary');summary.textContent='营地见闻';section.append(summary);let count=0;
@@ -190,7 +190,7 @@ export function setupNpcEncounters({scene,canvas,camera,area='courtyard',floor=(
  function render(){
   if(!current)return;heading(current);
   if(campConversations[current.id]&&!taskView){lifeRoot(current.id);return;}
-  if(current.id==='youth')youthDialogue();else if(current.id==='aaron')priestDialogue();else if(current.id==='journal'){row(btn('亚伦的灯火与馨香',()=>{close();if(startAaronService)startAaronService();else location.assign('holy-place.html?v=72#service');},true));renderJourney(card,{snapshot:journeySnapshot,follow:followJourney,outside});nayaJournal();const weaveBox=document.createElement('section');weaveBox.className='journey-keepsake';weaveBox.append(btn('织工的一梭一线',()=>{close();if(startWeaverChapter)startWeaverChapter();else location.assign('explore.html?v=69#weaver');},true));card.append(weaveBox);const familyBox=document.createElement('section');familyBox.className='journey-keepsake';familyBox.append(btn('提尔莎的感恩之席',()=>{close();if(startFamilyChapter)startFamilyChapter();else location.assign('explore.html?v=71#family');},true));card.append(familyBox);const herdBox=document.createElement('section');herdBox.className='journey-keepsake';herdBox.append(btn('以坦的牵绳',()=>{close();if(startEthanChapter)startEthanChapter();else location.assign('explore.html?v=70#shepherd');},true));card.append(herdBox);campNotes();}else if(current.id==='child')childDialogue();else storyDialogue(current.id);
+  if(current.id==='youth')youthDialogue();else if(current.id==='aaron')priestDialogue();else if(current.id==='journal'){row(btn('亚伦的灯火与馨香',()=>{close();if(startAaronService)startAaronService();else location.assign('holy-place.html?v=76#service');},true));renderJourney(card,{snapshot:journeySnapshot,follow:followJourney,outside});nayaJournal();const weaveBox=document.createElement('section');weaveBox.className='journey-keepsake';weaveBox.append(btn('织工的一梭一线',()=>{close();if(startWeaverChapter)startWeaverChapter();else location.assign('explore.html?v=73#weaver');},true));card.append(weaveBox);const familyBox=document.createElement('section');familyBox.className='journey-keepsake';familyBox.append(btn('提尔莎的感恩之席',()=>{close();if(startFamilyChapter)startFamilyChapter();else location.assign('explore.html?v=75#family');},true));card.append(familyBox);const herdBox=document.createElement('section');herdBox.className='journey-keepsake';herdBox.append(btn('以坦的牵绳',()=>{close();if(startEthanChapter)startEthanChapter();else location.assign('explore.html?v=74#shepherd');},true));card.append(herdBox);campNotes();}else if(current.id==='child')childDialogue();else storyDialogue(current.id);
   if(campConversations[current.id])row(btn('换个话题',()=>{taskView=false;render();}));
  }
 
@@ -223,8 +223,8 @@ export function setupNpcEncounters({scene,canvas,camera,area='courtyard',floor=(
  }
  function openJournal(){if(current)close();focusBefore=document.activeElement;panelWasHidden=explorer.hidden;explorer.hidden=true;current={id:'journal',name:'任务与手记',role:'会幕旅程 · 我的见闻',group:()=>({position:player()})};card.hidden=false;render();card.querySelector('button')?.focus();}
  function followJourney(entry){
-  if(entry.chapter===2&&outside){location.assign('holy-place.html?v=64#entry');return;}
-  if(entry.chapter!==2&&!outside){location.assign('explore.html?v=64#gate');return;}
+  if(entry.chapter===2&&outside){location.assign('holy-place.html?v=68#entry');return;}
+  if(entry.chapter!==2&&!outside){location.assign('explore.html?v=68#gate');return;}
   const state=journeySnapshot()[entry.id];
   if(entry.chapter===0&&entry.id!==journeyEntries[Math.min(3,learning.index)].id&&state==='available'){notify('外院四站按院门、铜坛、铜盆、主帐的顺序进行，先去找以连。');}
   if(state==='active'||state==='ready'){track(entry.npc);chooseTarget();}else{finder=entry.npc;chooseTarget();}

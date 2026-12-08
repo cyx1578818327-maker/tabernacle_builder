@@ -1,5 +1,5 @@
 // Hands-on scenes for the finale "Waiting before the veil" (Leviticus 16) and its closing seals.
-import { playTone as tone } from './handson.js?v=8';
+import { playTone as tone } from './handson.js?v=9';
 const NS = 'http://www.w3.org/2000/svg';
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); parent?.append(e); return e; };

@@ -11,7 +11,7 @@
 .hs-measure.is-chosen{filter:drop-shadow(0 0 8px #ffd58f)}
 .hs-measure.is-chosen .hs-label{fill:#ffe0a3}
 .hs-gift{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
-.hs-gift.is-in text{display:none}
+.hs-gift.is-in text{transform:translateY(-84px);fill:#f3e6c8}
 .hs-gift.is-dragging{transition:none;filter:drop-shadow(0 8px 10px #0008)}
 .hs-sack:active{transform:translate(0,2px)}
 .hs-knot{cursor:grab;transition:opacity .5s}
@@ -113,3 +113,4 @@ h2:focus:not(:focus-visible),h3:focus:not(:focus-visible){outline:none}
 .hs-pick{min-height:44px;padding:.45rem .8rem;border-radius:10px;border:1px solid #c6a77677;background:#ffffff10;color:inherit;font:inherit;font-size:.95em;cursor:pointer}
 .hs-pick.is-on{background:#c9a24a33;border-color:#e2c06c}
 @media(max-width:640px){.hs-bench svg .hs-label,.hs-bench svg .hs-sub{display:none}.hs-pick{flex:1 1 45%}}
+html[data-language="en"] h2,html[data-language="en"] h3{font-family:Georgia,"Times New Roman",serif}

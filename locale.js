@@ -1,6 +1,6 @@
-import { pilotTranslations } from './pilot-locale.js?v=9';
+import { pilotTranslations } from './pilot-locale.js?v=10';
 import { lifeTranslations } from './camp-conversations.js?v=1';
-import { journeyTranslations } from './journey-locale.js?v=4';
+import { journeyTranslations } from './journey-locale.js?v=6';
 import { dictionary } from './locale-data.js?v=13';
 Object.assign(dictionary,journeyTranslations,lifeTranslations,pilotTranslations);
 const storageKey='tabernacle-language-v1';

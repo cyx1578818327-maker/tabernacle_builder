@@ -3,8 +3,8 @@ import {createDialogueVoice, createStoryDialogue} from './story-dialogue.js?v=4'
 import {veilConversations} from './veil-conversations.js?v=2';
 import {chapters, places, rhythms, veilSteps, fulfillmentSteps} from './veil-journey-data.js?v=2';
 import {scriptures} from './veil-journey-scripture.js?v=1';
-import {stampCeremony} from './handson.js?v=8';
-import {mountVestment,mountCenser,mountSprinkle,mountScapegoat,VEIL_STAMP_SVG,FINALE_STAMP_SVG} from './veil-handson.js?v=5';
+import {stampCeremony} from './handson.js?v=9';
+import {mountVestment,mountCenser,mountSprinkle,mountScapegoat,VEIL_STAMP_SVG,FINALE_STAMP_SVG} from './veil-handson.js?v=7';
 
 export const STORAGE_KEY = 'tabernacle-veil-journey-v1';
 const stepsByChapter = {veil:veilSteps, fulfillment:fulfillmentSteps};
@@ -203,10 +203,10 @@ export function mountJourney({root, header, reader, storage, location, history, 
     document.title=tr(chapters[chapter].title)+' · '+tr(label('走进会幕','The Tabernacle'));
     const skip=document.getElementById('skip-to-task');
     if(skip){skip.textContent=tr(label('跳到本幕任务','Skip to the task'));skip.onclick=e=>{e.preventDefault();focusStep();};}
-    const mark=link(label('走进会幕','THE TABERNACLE'),'main-tent.html?v=76','mark');
+    const mark=link(label('走进会幕','THE TABERNACLE'),'main-tent.html?v=81','mark');
     const nav=n('nav');
     nav.setAttribute('aria-label',tr(label('旅程与语言','Journey and language')));
-    nav.append(link(label('回圣所','Holy Place'),'holy-place.html?v=73#service','button'));
+    nav.append(link(label('回圣所','Holy Place'),'holy-place.html?v=77#service','button'));
     const languages=n('div',null,'languages');
     languages.setAttribute('role','group');languages.setAttribute('aria-label','Language / 语言');
     for(const [id,title] of [['zh','中文'],['en','English']]){
@@ -514,7 +514,7 @@ export function mountJourney({root, header, reader, storage, location, history, 
       note.oninput=()=>{state.reflection=note.value;save();};
       field.append(note);end.append(field);
       const recap=n('details');recap.append(n('summary',tr(label('对照经文想一想','Compare with the passages'))),p(label('来10:1–4说反复献祭年年提醒人想起罪。来9:11–14与10:10–14说基督一次献上自己，得永远救赎，洁净良心。来10:19–22邀请人凭信心亲近神。','Hebrews 10:1–4 describes repeated offerings as a yearly reminder of sins. Hebrews 9:11–14 and 10:10–14 describe Christ offering himself once, securing eternal redemption and cleansing the conscience. Hebrews 10:19–22 invites us to draw near in faith.')));
-      end.append(recap,row(b(label('回顾终章','Review the finale'),()=>go(0)),link(label('回到会幕','Return to the Tabernacle'),'explore.html?v=73#continue','button primary')));
+      end.append(recap,row(b(label('回顾终章','Review the finale'),()=>go(0)),link(label('回到会幕','Return to the Tabernacle'),'explore.html?v=77#continue','button primary')));
     }
     return end;
   }

@@ -13,3 +13,15 @@ else {
   addEventListener('pointerdown', () => { moved += 3; if (moved > 25) learn(); });
   setTimeout(learn, 45000);
 }
+
+// Keep the "next chapter" action in the same place in every chapter: the last item in the panel.
+function pinNextChapter(panel){
+  const el=[...panel.querySelectorAll('button,a')].find(b=>/^(下一章|Next:)/.test(b.textContent.trim()));
+  if(!el)return;
+  let box=panel.querySelector(':scope > .pilot-next-row');
+  if(!box){box=document.createElement('div');box.className='pilot-actions pilot-next-row';}
+  if(el.parentElement!==box){box.append(el);el.classList.add('pilot-primary');}
+  if(panel.lastElementChild!==box)panel.append(box);
+}
+const nextObserver=new MutationObserver(()=>{for(const p of document.querySelectorAll('.pilot-panel'))pinNextChapter(p);});
+nextObserver.observe(document.body,{childList:true,subtree:true});
