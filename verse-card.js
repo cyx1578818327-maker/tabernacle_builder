@@ -1,6 +1,6 @@
 // Embeds the key verses for a step directly in the task panel, so reading happens inside the hands-on step.
 // Chinese: Chinese Union Version shipped with the site. English: Berean Standard Bible (public domain).
-import {bsbVerses} from './bsb.js?v=2';
+import {bsbVerses} from './bsb.js?v=3';
 
 function citeFor(label,shown){
  const m=String(label||'').match(/^(.+?)\s*(\d+):/);

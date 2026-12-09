@@ -114,3 +114,4 @@ h2:focus:not(:focus-visible),h3:focus:not(:focus-visible){outline:none}
 .hs-pick.is-on{background:#c9a24a33;border-color:#e2c06c}
 @media(max-width:640px){.hs-bench svg .hs-label,.hs-bench svg .hs-sub{display:none}.hs-pick{flex:1 1 45%}}
 html[data-language="en"] h2,html[data-language="en"] h3{font-family:Georgia,"Times New Roman",serif}
+@media(max-width:640px){.hs-stage:not(.hs-bench) svg .hs-label{font-size:18px}.hs-stage .pilot-primary,.hs-stage button{min-height:44px}}

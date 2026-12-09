@@ -105,7 +105,7 @@ async function loadEverydayNpcBase(scene,kind,floor){
 
  if(kind==='family'||kind==='child'){
   const figure=await loadFamilyFigure(kind),model=figure.model,group=new T.Group();
-  group.name='NPC · '+(kind==='family'?'Tirzah':'Joann')+' · Rigged';group.add(model);scene.add(group);
+  group.name='NPC · '+(kind==='family'?'Tirzah':'Johan')+' · Rigged';group.add(model);scene.add(group);
   const shadow=contactShadow(kind==='child'?.38:.55,kind==='child'?.30:.43,.74);shadow.position.y=.009;group.add(shadow);
   let facing=0,initialized=false;
   return {group,model,frame(dt,state,{talking=false,player}={}){

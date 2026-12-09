@@ -10,9 +10,10 @@ export const weaverPassages={
  ['14','又要用染红的公羊皮做罩棚的盖；再用海狗皮做一层罩棚上的顶盖。'],
  ['31','你要用蓝色、紫色、朱红色线，和捻的细麻织幔子，以巧匠的手工绣上基路伯。']
  ]},
- people:{zh:'出埃及记 35:25–26',en:'Exodus 35:25–26',ref:'Exodus 35:25-26',verses:[
+ people:{zh:'出埃及记 35:25–26、35',en:'Exodus 35:25–26, 35',ref:'Exodus 35:25-26,35',verses:[
  ['25','凡心中有智慧的妇女亲手纺线，把所纺的蓝色、紫色、朱红色线，和细麻都拿了来。'],
- ['26','凡有智慧、心里受感的妇女就纺山羊毛。']
+ ['26','凡有智慧、心里受感的妇女就纺山羊毛。'],
+ ['35','耶和华使他们的心满有智慧，能做各样的工，无论是雕刻的工，巧匠的工，用蓝色、紫色、朱红色线和细麻、绣花的工，并机匠的工，他们都能做，也能想出奇巧的工。']
  ]}
 };
 export function weaverEsvUrl(id){const p=weaverPassages[id]||weaverPassages.court;return 'https://www.esv.org/crossref/'+encodeURIComponent(p.ref)+'/?body_font_size=18&body_background_color=24211C&body_font_color=F2E6D1&header_background_color=302A21&header_font_color=F2E6D1&footer_background_color=302A21&footer_font_color=D4BB8F';}

@@ -1,10 +1,10 @@
-import {bsbReader} from './verse-card.js?v=3';
-import {createDialogueVoice, createStoryDialogue} from './story-dialogue.js?v=4';
-import {veilConversations} from './veil-conversations.js?v=2';
+import {bsbReader} from './verse-card.js?v=4';
+import {createDialogueVoice, createStoryDialogue} from './story-dialogue.js?v=5';
+import {veilConversations} from './veil-conversations.js?v=3';
 import {chapters, places, rhythms, veilSteps, fulfillmentSteps} from './veil-journey-data.js?v=2';
 import {scriptures} from './veil-journey-scripture.js?v=1';
-import {stampCeremony} from './handson.js?v=9';
-import {mountVestment,mountCenser,mountSprinkle,mountScapegoat,VEIL_STAMP_SVG,FINALE_STAMP_SVG} from './veil-handson.js?v=7';
+import {stampCeremony} from './handson.js?v=10';
+import {mountVestment,mountCenser,mountSprinkle,mountScapegoat,VEIL_STAMP_SVG,FINALE_STAMP_SVG} from './veil-handson.js?v=9';
 
 export const STORAGE_KEY = 'tabernacle-veil-journey-v1';
 const stepsByChapter = {veil:veilSteps, fulfillment:fulfillmentSteps};
@@ -42,14 +42,14 @@ export function restoreJourney(raw) {
 }
 
 const sceneCards = {
-  linen:{image:'assets/courtyard-overview.jpg', caption:['营地观察区 · 从七月初十开始','Camp observation area · The tenth day of the seventh month'], shot:'linen'},
-  goats:{image:'assets/courtyard-overview.jpg', caption:['会幕入口与外院 · 见下方分签','Entrance and court · See the two lots below']},
+  linen:{image:'assets/courtyard-overview2.jpg', caption:['营地观察区 · 从七月初十开始','Camp observation area · The tenth day of the seventh month'], shot:'linen'},
+  goats:{image:'assets/courtyard-overview2.jpg', caption:['会幕入口与外院 · 见下方分签','Entrance and court · See the two lots below']},
   cloud:{image:'assets/mercy-seat-study.jpg', caption:['教学镜头 · 亚伦带香越过内幔，留意烟云的去向','Teaching view · Aaron brings incense inside. Watch where the cloud goes.'], shot:'cloud'},
   mercy:{image:'assets/mercy-seat-study.jpg', caption:['教学镜头 · 施恩座与约柜','Teaching view · Mercy seat and ark'], shot:'mercy'},
   map:{image:'assets/holy-place-preview-current.jpg', caption:['教学复原 · 圣所与内幔的位置','Teaching reconstruction · Holy Place and inner veil']},
-  wilderness:{image:'assets/courtyard-overview.jpg', caption:['旷野路线见下方剖面图','See the wilderness route on the diagram below']},
-  outside:{image:'assets/courtyard-overview.jpg', caption:['营外处理路线见下方剖面图','See the separate disposal route on the diagram below']},
-  calendar:{image:'assets/courtyard-overview.jpg', caption:['七月初十 · 次年同日再举行','Tenth day of the seventh month · Observed again next year']},
+  wilderness:{image:'assets/courtyard-overview2.jpg', caption:['旷野路线见下方剖面图','See the wilderness route on the diagram below']},
+  outside:{image:'assets/courtyard-overview2.jpg', caption:['营外处理路线见下方剖面图','See the separate disposal route on the diagram below']},
+  calendar:{image:'assets/courtyard-overview2.jpg', caption:['七月初十 · 次年同日再举行','Tenth day of the seventh month · Observed again next year']},
   rhythm:{image:'assets/holy-place-preview-current.jpg',caption:['回顾 · 从圣所的灯火开始','Recall the lamplight of the Holy Place']},
   near:{image:'assets/mercy-seat-study.jpg',caption:['回顾所见的内幔 · 对照希伯来书的意象','Recall the veil and compare the imagery in Hebrews']},
 };
@@ -203,10 +203,10 @@ export function mountJourney({root, header, reader, storage, location, history, 
     document.title=tr(chapters[chapter].title)+' · '+tr(label('走进会幕','The Tabernacle'));
     const skip=document.getElementById('skip-to-task');
     if(skip){skip.textContent=tr(label('跳到本幕任务','Skip to the task'));skip.onclick=e=>{e.preventDefault();focusStep();};}
-    const mark=link(label('走进会幕','THE TABERNACLE'),'main-tent.html?v=85','mark');
+    const mark=link(label('走进会幕','THE TABERNACLE'),'main-tent.html?v=89','mark');
     const nav=n('nav');
     nav.setAttribute('aria-label',tr(label('旅程与语言','Journey and language')));
-    nav.append(link(label('回圣所','Holy Place'),'holy-place.html?v=80#service','button'));
+    nav.append(link(label('回圣所','Holy Place'),'holy-place.html?v=83#service','button'));
     const languages=n('div',null,'languages');
     languages.setAttribute('role','group');languages.setAttribute('aria-label','Language / 语言');
     for(const [id,title] of [['zh','中文'],['en','English']]){
@@ -514,7 +514,7 @@ export function mountJourney({root, header, reader, storage, location, history, 
       note.oninput=()=>{state.reflection=note.value;save();};
       field.append(note);end.append(field);
       const recap=n('details');recap.append(n('summary',tr(label('对照经文想一想','Compare with the passages'))),p(label('来10:1–4说反复献祭年年提醒人想起罪。来9:11–14与10:10–14说基督一次献上自己，得永远救赎，洁净良心。来10:19–22邀请人凭信心亲近神。','Hebrews 10:1–4 describes repeated offerings as a yearly reminder of sins. Hebrews 9:11–14 and 10:10–14 describe Christ offering himself once, securing eternal redemption and cleansing the conscience. Hebrews 10:19–22 invites us to draw near in faith.')));
-      end.append(recap,row(b(label('回顾终章','Review the finale'),()=>go(0)),link(label('回到会幕','Return to the Tabernacle'),'explore.html?v=80#continue','button primary')));
+      end.append(recap,row(b(label('回顾终章','Review the finale'),()=>go(0)),link(label('回到会幕','Return to the Tabernacle'),'explore.html?v=83#continue','button primary')));
     }
     return end;
   }
@@ -595,7 +595,7 @@ if (typeof document!=='undefined' && document.getElementById('journey-root')) {
   function attachRequested() {
     if (controller && pending) {controller.attach(...pending);return;}
     if (loading || unavailable) return;
-    loading=import('./veil-journey-scene.js?v=8').then(({createVeilScene})=>{
+    loading=import('./veil-journey-scene.js?v=10').then(({createVeilScene})=>{
       controller=createVeilScene();
       if (pending) controller.attach(...pending);
       controller.hold(held);

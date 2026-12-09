@@ -1,4 +1,4 @@
-import {voiceClips} from './voice-clips.js?v=1';
+import {voiceClips} from './voice-clips.js?v=2';
 
 const VOICE_BASE=new URL('./media/',import.meta.url);
 let voiceIndexP=null;const voiceBundles={},voiceBlobs={},voiceUrls={};

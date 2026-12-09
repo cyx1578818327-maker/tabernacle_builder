@@ -11,7 +11,7 @@ function linenMaterial(model) {
   model.traverse(mesh=>{
     if(!mesh.isMesh) return;
     const material=mesh.material.clone();
-    material.roughness=.87;
+    material.roughness=.96;
     material.metalness=0;
     material.roughnessMap=material.metalnessMap=material.normalMap=null;
     material.onBeforeCompile=shader=>{
@@ -30,10 +30,13 @@ function linenMaterial(model) {
         float tone=dot(diffuseColor.rgb,vec3(.30,.56,.14));
         float chest=smoothstep(1.07,1.14,y)*(1.-smoothstep(1.31,1.41,y))*
           (1.-smoothstep(.13,.21,x))*smoothstep(.095,.143,vLinenRest.z);
-        float shade=.86+.075*(1.-chest)*smoothstep(.08,.68,tone)+.024*sin(vLinenRest.z*70.)+weave;
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.85,.77,.64)*shade,cloth);`);
+        // Keep the sculpted folds from the original texture so the robe reads as cloth, not plaster.
+        float folds=smoothstep(.04,.80,tone);
+        float threads=.035*sin(vLinenRest.y*1400.+sin(vLinenRest.x*90.)*2.)+.02*sin(vLinenRest.x*1300.);
+        float shade=.66+.42*folds*(1.-.55*chest)+.03*sin(vLinenRest.z*70.)+weave+threads;
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.80,.69)*shade,cloth);`);
     };
-    material.customProgramCacheKey=()=>'day-of-atonement-linen-v1';
+    material.customProgramCacheKey=()=>'day-of-atonement-linen-v2';
     mesh.material=material;
   });
 }
@@ -94,11 +97,11 @@ export function createVeilScene() {
   function load(key) {
     roomAsset ??= new GLTFLoader().loadAsync(sceneAsset('assets/holy-place.glb?v=7')).then(({scene:room})=>{
       try{const leaf=goldLeafMaterial(renderer),furnitureGold=goldLeafMaterial(renderer,{scale:[.5,.5],rough:.32,env:1.2,name:'Blender pure furnishing leaf'});
-        furnitureGold.envMap=leaf.envMap=warmRoomEnvironment(renderer);leaf.envMapIntensity=1.1;
+        furnitureGold.envMap=leaf.envMap=warmRoomEnvironment(renderer);leaf.envMapIntensity=.8;leaf.color.set(0xa8844e);
         room.traverse(o=>{if(!o.isMesh)return;
           if(/^(Gold-covered upright board|Veil gold-clad pillar|Longitudinal frame detail|Ceiling edge)/.test(o.name)||/^Board gilding/.test(o.material?.name||''))o.material=leaf;
           else if(/gold|gilding|gilt/i.test((o.material?.name||'')+' '+o.name)&&!/board|veil|ceiling/i.test(o.name))o.material=furnitureGold;
-          else if(o.material?.name?.startsWith('Woven veil')){const v=o.material,t=veilMaterial(renderer,v);v.map=t.map;v.normalMap=t.normalMap;if(v.normalScale)v.normalScale.set(.7,.7);v.color?.set(0xffffff);v.needsUpdate=true;}});
+          else if(o.material?.name?.startsWith('Woven veil')){const v=o.material,t=veilMaterial(renderer,v);v.map=t.map;v.normalMap=t.normalMap;if(v.normalScale)v.normalScale.set(.7,.7);v.color?.set(0xffffff);if(v.emissive){v.emissive.set(0x5a4a3a);v.emissiveMap=t.map;v.emissiveIntensity=.55;}v.needsUpdate=true;}});
       }catch(e){console.warn('gold',e);}
       scene.add(room);roomReady=true;wake();
     });

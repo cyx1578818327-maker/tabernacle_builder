@@ -1,5 +1,5 @@
 const elian={id:'youth', name:['以连','Elian']};
-const joann={id:'child', name:['约安','Joann']};
+const joann={id:'child', name:['约安','Johan']};
 // The New Testament reflection belongs to the reader today, not to people in the camp.
 const today={id:'journal', name:['今天的你','You, today']};
 const line=(speaker,zh,en)=>({...speaker,text:[zh,en]});
@@ -47,7 +47,7 @@ export const veilConversations={
     },
   },
   rhythms:{
-    title:['与约安回顾','A conversation with Joann'],
+    title:['与约安回顾','A conversation with Johan'],
     speaker:joann.name,
     greeting:{
       lines:[line(joann,'我们看过日常的灯火，也看过赎罪日。','We have seen the daily lamplight and the Day of Atonement.'),
@@ -69,7 +69,7 @@ export const veilConversations={
     speaker:today.name,
     action:['合上手记，回到今天','Close the journal, back to today'],
     greeting:{
-      lines:[line(today,'约安和营中的人还不知道后来的事。可是今天的我们读到希伯来书：赎罪日年年举行，而基督一次献上了自己。','Joann and the people in the camp did not yet know what came later. But today we read in Hebrews: the Day of Atonement came every year, while Christ offered himself once.')],
+      lines:[line(today,'约安和营中的人还不知道后来的事。可是今天的我们读到希伯来书：赎罪日年年举行，而基督一次献上了自己。','Johan and the people in the camp did not yet know what came later. But today we read in Hebrews: the Day of Atonement came every year, while Christ offered himself once.')],
       choices:[option('annual','先想年年举行的礼仪','First, the yearly service'),
         option('christ','先想基督所献的祭','First, Christ’s offering')],
     },

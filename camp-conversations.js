@@ -463,19 +463,19 @@ export const campConversations = {
     "opening": {
       "before": {
         "zh": "约安，先让客人站稳。我们出门时他就一直问：为什么要带饼？为什么要等候？你愿意听听我们今天的来意吗？",
-        "en": "Joann, give our visitor a little room. Ever since we left, he has asked why we brought bread and why we must wait. Would you like to hear why we came?"
+        "en": "Johan, give our visitor a little room. Ever since we left, he has asked why we brought bread and why we must wait. Would you like to hear why we came?"
       },
       "active": {
         "zh": "约安还在等你回来讲铜坛的事。你也可以先坐一会儿，听听我们家里的准备。",
-        "en": "Joann is waiting to hear what you noticed at the altar. You can rest a moment and hear how we prepared at home."
+        "en": "Johan is waiting to hear what you noticed at the altar. You can rest a moment and hear how we prepared at home."
       },
       "ready": {
         "zh": "回来了！约安，先别抢着问，让我们的朋友把看到的说完。",
-        "en": "You are back! Joann, let our friend finish before you ask another question."
+        "en": "You are back! Johan, let our friend finish before you ask another question."
       },
       "done": {
         "zh": "约安刚才又提起你。他说，今天除了记住器具的名字，还认识了一位肯听他说话的朋友。",
-        "en": "Joann was just talking about you. He says he learned more than the names of furnishings today: he met someone willing to listen."
+        "en": "Johan was just talking about you. He says he learned more than the names of furnishings today: he met someone willing to listen."
       }
     },
     "topics": [
@@ -487,12 +487,12 @@ export const campConversations = {
         },
         "say": {
           "zh": "我把饼放好，再检查包布的四角。约安本想一把抱起篮子，试过才发现，拿稳比拿快重要。",
-          "en": "I packed the bread and checked the corners of the wrapping cloth. Joann wanted to lift the basket all at once. He discovered that holding it steadily mattered more than doing it quickly."
+          "en": "I packed the bread and checked the corners of the wrapping cloth. Johan wanted to lift the basket all at once. He discovered that holding it steadily mattered more than doing it quickly."
         },
         "followup": {
           "label": {
             "zh": "约安也有自己的事情做吗？",
-            "en": "Does Joann have a part to do?"
+            "en": "Does Johan have a part to do?"
           },
           "say": {
             "zh": "我请他看看布角有没有拖到地上，再记住篮子放在哪里。事情不大，但我愿意让他真的参与。",
@@ -523,7 +523,7 @@ export const campConversations = {
         "followup": {
           "label": {
             "zh": "你怎样把这些告诉约安？",
-            "en": "How do you explain that to Joann?"
+            "en": "How do you explain that to Johan?"
           },
           "say": {
             "zh": "我请他说出一件今天受过照顾的小事：谁替他拿过东西，谁耐心回答过他。先记得具体的人，感谢就不只是一个词。",
@@ -568,7 +568,7 @@ export const campConversations = {
           },
           "say": {
             "zh": "你回来告诉约安的时候，就这样慢慢解释。他问得多，却也记得很认真。",
-            "en": "Explain it patiently to Joann when you return. He asks many questions, but he listens closely too."
+            "en": "Explain it patiently to Johan when you return. He asks many questions, but he listens closely too."
           }
         }
       }
@@ -903,19 +903,19 @@ export const lifeTranslations = {
   "要按祭的种类和经文逐一看。先去观察铜坛的位置，回来我们再读这一例规定了什么。": "We need to read each passage and each kind of offering carefully. Look at the altar first, then we can discuss this particular instruction.",
   "我会先核对，不凭印象回答。": "I will check rather than guess.",
   "这样我就放心了。你肯认真问，比急着给我一个答案更有帮助。": "That reassures me. A careful question helps more than a hurried answer.",
-  "约安，先让客人站稳。我们出门时他就一直问：为什么要带饼？为什么要等候？你愿意听听我们今天的来意吗？": "Joann, give our visitor a little room. Ever since we left, he has asked why we brought bread and why we must wait. Would you like to hear why we came?",
-  "约安还在等你回来讲铜坛的事。你也可以先坐一会儿，听听我们家里的准备。": "Joann is waiting to hear what you noticed at the altar. You can rest a moment and hear how we prepared at home.",
-  "回来了！约安，先别抢着问，让我们的朋友把看到的说完。": "You are back! Joann, let our friend finish before you ask another question.",
-  "约安刚才又提起你。他说，今天除了记住器具的名字，还认识了一位肯听他说话的朋友。": "Joann was just talking about you. He says he learned more than the names of furnishings today: he met someone willing to listen.",
+  "约安，先让客人站稳。我们出门时他就一直问：为什么要带饼？为什么要等候？你愿意听听我们今天的来意吗？": "Johan, give our visitor a little room. Ever since we left, he has asked why we brought bread and why we must wait. Would you like to hear why we came?",
+  "约安还在等你回来讲铜坛的事。你也可以先坐一会儿，听听我们家里的准备。": "Johan is waiting to hear what you noticed at the altar. You can rest a moment and hear how we prepared at home.",
+  "回来了！约安，先别抢着问，让我们的朋友把看到的说完。": "You are back! Johan, let our friend finish before you ask another question.",
+  "约安刚才又提起你。他说，今天除了记住器具的名字，还认识了一位肯听他说话的朋友。": "Johan was just talking about you. He says he learned more than the names of furnishings today: he met someone willing to listen.",
   "出门前你们准备了什么？": "What did you prepare before leaving?",
-  "我把饼放好，再检查包布的四角。约安本想一把抱起篮子，试过才发现，拿稳比拿快重要。": "I packed the bread and checked the corners of the wrapping cloth. Joann wanted to lift the basket all at once. He discovered that holding it steadily mattered more than doing it quickly.",
-  "约安也有自己的事情做吗？": "Does Joann have a part to do?",
+  "我把饼放好，再检查包布的四角。约安本想一把抱起篮子，试过才发现，拿稳比拿快重要。": "I packed the bread and checked the corners of the wrapping cloth. Johan wanted to lift the basket all at once. He discovered that holding it steadily mattered more than doing it quickly.",
+  "约安也有自己的事情做吗？": "Does Johan have a part to do?",
   "我请他看看布角有没有拖到地上，再记住篮子放在哪里。事情不大，但我愿意让他真的参与。": "I ask him to check that the cloth is clear of the ground and remember where we set the basket. Small jobs let him take a real part.",
   "让孩子参与，他会记得更清楚。": "Taking part may help him remember.",
   "正是。我盼望他记得我们为什么来，而不只是大人说了多少句话。": "Yes. I hope he remembers why we came, not simply how much the adults talked.",
   "今天有什么值得感谢的事？": "What are you thankful for today?",
   "家人能一起前来，对我就是值得珍惜的事。平日忙着照料孩子、整理东西，很容易把彼此还在身边看作理所当然。": "Being able to come together as a family matters to me. Caring for a child and keeping things in order can make it easy to take one another for granted.",
-  "你怎样把这些告诉约安？": "How do you explain that to Joann?",
+  "你怎样把这些告诉约安？": "How do you explain that to Johan?",
   "我请他说出一件今天受过照顾的小事：谁替他拿过东西，谁耐心回答过他。先记得具体的人，感谢就不只是一个词。": "I ask him to name a small kindness: someone who carried something for him or patiently answered a question. Remembering a particular person makes gratitude more than a word.",
   "我也想想今天谁帮助过我。": "I will think of someone who helped me today.",
   "等你想起来，可以亲口告诉那个人。有些感谢，说出来才让人知道。": "When you remember, you can tell that person. Sometimes people need to hear our thanks.",
@@ -924,7 +924,7 @@ export const lifeTranslations = {
   "是不是可以留很多天慢慢吃？": "Can the meat be kept for many days?",
   "感谢祭这一例规定当天吃，不留到早晨。还愿和甘心献的情形要另看，不能混在一起。": "For this thanksgiving offering, the meat is eaten that day and none is left until morning. Vow and freewill offerings have their own instructions.",
   "我明白要分清不同的规定了。": "I see why the different instructions matter.",
-  "你回来告诉约安的时候，就这样慢慢解释。他问得多，却也记得很认真。": "Explain it patiently to Joann when you return. He asks many questions, but he listens closely too.",
+  "你回来告诉约安的时候，就这样慢慢解释。他问得多，却也记得很认真。": "Explain it patiently to Johan when you return. He asks many questions, but he listens closely too.",
   "你看见母亲的篮子了吗？我刚才还记得放在哪里，一转头又不敢确定了。你愿意听我的问题吗？": "Have you seen Mother’s basket? I knew where we put it, then looked away and was no longer sure. Will you listen to my questions?",
   "你又来了！我已经想好回去要讲的事了，不过还想再问你一点。": "You came back! I know what I want to tell everyone at home, but I still have a question.",
   "你今天负责什么？": "What is your job today?",

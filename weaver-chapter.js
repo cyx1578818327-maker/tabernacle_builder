@@ -1,11 +1,11 @@
 import * as T from './vendor/three.module.js';
-import {verseCard,bsbReader} from './verse-card.js?v=3';
+import {verseCard,bsbReader} from './verse-card.js?v=4';
 import {createDialogueFraming} from './dialogue-framing.js?v=1';
 import {navigationWaypoint} from './camp-layout.js?v=1';
 import {WEAVER_KEY,restoreWeaver,reduceWeaver,weaverStage,sampleIds,destinationIds,fieldStops} from './weaver-state.js?v=2';
-import {weaverPassages,weaverEsvUrl} from './weaver-scripture.js?v=1';
+import {weaverPassages,weaverEsvUrl} from './weaver-scripture.js?v=2';
 import {awardWeaverStamp,WEAVER_STAMP_SVG} from './journey-collection.js?v=5';
-import {mountLoom,mountSorter,reaction,stampCeremony,reflection} from './handson.js?v=9';
+import {mountLoom,mountSorter,reaction,stampCeremony,reflection} from './handson.js?v=10';
 const adiLines={firstPass:['第一纬要从第一根经线的上面过去。看看哪根综杆会把第一根留在下面？','The first row should pass over the first warp. Which rod leaves warp 1 down?'],alternate:['和上一纬一样了！这样纬线会滑出来。换另一根综杆试试。','That matches the last row — the weft would slip out. Try the other rod.'],incomplete:['还有织物没放好呢，三块都要找到位置。','Some cloth still has no place. All three need one.'],linen:['外院的白幔是用捻的细麻做的，你再看看出27:9？','The white court hangings are fine twined linen — look again at Exodus 27:9?'],coloured:['蓝、紫、朱红的那块是院门的门帘，不是盖在帐幕上的。','The blue, purple and scarlet piece is the gate screen, not a tent covering.'],goat:['山羊毛织的那块粗一些，是盖在帐幕上的罩棚。','The coarser goat-hair cloth is the covering over the tent.'],people:['只有金银值得记下吗？经上可特别记了那些亲手纺线的妇女呢。','Only gold and silver worth remembering? Scripture names the women who spun with their own hands.']};
 const swatches={linen:'repeating-linear-gradient(0deg,#f4efe2 0 3px,#e4dccb 3px 4px),repeating-linear-gradient(90deg,#f4efe2 0 3px,#ddd3bf 3px 4px)',coloured:'repeating-linear-gradient(90deg,#2f4f8f 0 6px,#5b2f6e 6px 12px,#a3262a 12px 18px,#efe9dc 18px 22px)',goat:'repeating-linear-gradient(45deg,#4a3a2e 0 3px,#5b4636 3px 6px),#4a3a2e'};
 const placeArt={court:'linear-gradient(180deg,#d9c9a4 0 15%,#f4efe2 15% 85%,#b39a6c 85%)',screen:'linear-gradient(180deg,#d9c9a4 0 15%,transparent 15%),repeating-linear-gradient(90deg,#2f4f8f 0 10px,#5b2f6e 10px 20px,#a3262a 20px 30px,#efe9dc 30px 36px)',cover:'linear-gradient(170deg,#7a3f22 0 30%,#4a3a2e 30% 100%)'};
@@ -55,7 +55,7 @@ export function createWeaverChapter({scene,canvas,camera,workshop,player,getNpc,
  }
  function render(){
   const aux=['scripture','sample','field-detail'].includes(view);panel.replaceChildren();panel.classList.toggle('pilot-reader',view==='scripture');panel.classList.toggle('pilot-wide',['weave','sort'].includes(view));
-  const h=node('header');h.append(node('small',t('织工的一梭一线','ADI · THE WEAVER')),button(aux?'返回':'暂停',aux?'Back':'Pause',()=>{if(view==='scripture')returnReading();else if(view==='sample')open('samples');else if(view==='field-detail')stepNext();else shut();}));
+  const h=node('header');h.append(node('small',t('织工的一梭一线','ADI · THE WEAVER')),button(aux?'返回':view==='done'?'关闭':'暂停',aux?'Back':view==='done'?'Close':'Pause',()=>{if(view==='scripture')returnReading();else if(view==='sample')open('samples');else if(view==='field-detail')stepNext();else shut();}));
   const title=node('h2',view==='loading'?t('正在准备织工的故事','Preparing Adi’s story'):view==='scripture'?t('阅读经文','Read Scripture'):view==='sample'?t(...samples[selectedSample]):view==='field-detail'?t(...places[fieldTarget]):t(...titles[view]||titles[weaverStage(state)]));title.id='weaver-title';panel.append(h,title);
   if(view==='scripture'){renderReading();return;}
   if(view==='loading'){text('织工的形象还在载入，样本架已准备好了。','Adi’s figure is loading; the sample rack is ready.');actions(button('先自由探索','Explore first',exit),button('刷新重试','Reload and retry',()=>location.reload()));return;}

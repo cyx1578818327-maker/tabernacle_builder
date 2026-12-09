@@ -79,6 +79,7 @@ export const BSB={
 "31": "Make a veil of blue, purple, and scarlet yarn, and finely spun linen, with cherubim skillfully worked into it."
 },
 "Exodus 35": {
+"35": "He has filled them with skill to do all kinds of work as engravers, designers, embroiderers in blue, purple, and scarlet yarn and fine linen, and as weavers—as artistic designers of every kind of craft.",
 "25": "Every skilled woman spun with her hands and brought what she had spun: blue, purple, or scarlet yarn, or fine linen.",
 "26": "And all the skilled women whose hearts were stirred spun the goat hair."
 },

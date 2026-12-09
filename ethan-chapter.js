@@ -1,11 +1,11 @@
 import * as T from './vendor/three.module.js';
-import {verseCard,bsbReader} from './verse-card.js?v=3';
+import {verseCard,bsbReader} from './verse-card.js?v=4';
 import {createDialogueFraming} from './dialogue-framing.js?v=1';
 import {navigationWaypoint} from './camp-layout.js?v=1';
 import {ETHAN_KEY,restoreEthan,reduceEthan,ethanStage,observationIds} from './ethan-state.js?v=1';
 import {ethanPassages,ethanEsvUrl,roleCards} from './ethan-scripture.js?v=1';
 import {awardEthanStamp,ETHAN_STAMP_SVG} from './journey-collection.js?v=5';
-import {mountSorter,reaction,stampCeremony,reflection} from './handson.js?v=9';
+import {mountSorter,reaction,stampCeremony,reflection} from './handson.js?v=10';
 const ethanLines={incomplete:['还有一项没放好呢，四件事都得有人负责。','One action still has no one assigned. All four need someone.'],'role-bring':['带公牛来、按手在它头上——这是我自己要做的，经上说是献祭的人。','Bringing the bull and laying my hand on its head — that is mine to do, the worshipper.'],'role-prepare':['宰牲、剥皮、切块，经上也交给献祭的人，不是全都交给祭司。','Slaughtering, skinning, cutting — Scripture gives these to the worshipper too.'],'role-blood':['奉血、洒血在坛的周围，那是亚伦子孙作祭司的事。','Presenting and throwing the blood belongs to Aaron’s sons, the priests.'],'role-altar':['坛上的火、柴和焚烧，是祭司在坛上的供职。','The altar fire, wood and burning are the priests’ service.'],price:['经上没有说要最大最值钱的，说的是“没有残疾”。','Scripture does not ask for the biggest or costliest — it asks for one without blemish.'],arrival:['我们只是走到了院门口……真正的献祭还没有开始呢。','We have only reached the gate… the offering itself has not begun.'],nearBull:['再走近一点，公牛就在你旁边。','Come a little closer — the bull is right here.']};
 const en=()=>document.documentElement.dataset.language==='en',t=(zh,eng)=>en()?eng:zh;
 const labels={head:['头部与眼睛','Head and eyes'],legs:['四肢与站立','Legs and stance'],body:['体侧与毛发','Flank and coat']};
@@ -51,7 +51,7 @@ export function createEthanChapter({scene,canvas,camera,camp,player,getNpc,enter
   actions(button('已读这一段','I have read this passage',()=>closeReading(true),true),button('返回，不标记已读','Back without marking as read',()=>closeReading()));
  }
  function render(){
-  panel.replaceChildren();panel.classList.toggle('pilot-reader',view==='scripture');panel.classList.toggle('pilot-wide',view==='roles');const header=node('header');header.append(node('small',t('以坦的牵绳','ETHAN’S LEAD ROPE')),button(view==='scripture'||view==='detail'?'返回':'暂停',view==='scripture'||view==='detail'?'Back':'Pause',()=>{if(view==='scripture')closeReading();else if(view==='detail')open('observe');else shut();}));const title=node('h2',view==='scripture'?t('阅读经文','Read Scripture'):view==='detail'?t(...labels[detail]):view==='loading'?t('正在准备牧人的故事','Preparing Ethan’s story'):t(...titles[view]||titles[ethanStage(state)]));title.id='ethan-title';panel.append(header,title);
+  panel.replaceChildren();panel.classList.toggle('pilot-reader',view==='scripture');panel.classList.toggle('pilot-wide',view==='roles');const header=node('header');header.append(node('small',t('以坦的牵绳','ETHAN’S LEAD ROPE')),button(view==='scripture'||view==='detail'?'返回':view==='done'?'关闭':'暂停',view==='scripture'||view==='detail'?'Back':view==='done'?'Close':'Pause',()=>{if(view==='scripture')closeReading();else if(view==='detail')open('observe');else shut();}));const title=node('h2',view==='scripture'?t('阅读经文','Read Scripture'):view==='detail'?t(...labels[detail]):view==='loading'?t('正在准备牧人的故事','Preparing Ethan’s story'):t(...titles[view]||titles[ethanStage(state)]));title.id='ethan-title';panel.append(header,title);
   if(view==='scripture'){renderReading();return;}
   if(view==='loading'){text('营地已经就绪，以坦与公牛的形象正在载入。','The camp is ready. Ethan and the bull are loading.');actions(button('先自由探索','Explore first',exit),button('重试载入','Retry loading',()=>{camp.retry?.();location.reload();}));return;}
   const tools=node('div',null,'pilot-reading-tools');tools.append(button('阅读经文','Read Scripture',()=>reading()),button('旅程收藏','Collection',()=>{exit();onCollection?.();}));panel.append(tools);
@@ -89,7 +89,7 @@ export function createEthanChapter({scene,canvas,camera,camp,player,getNpc,enter
   }else if(view==='done'){
    if(onNextChapter)actions(button('下一章：提尔莎的感恩之席','Next: Tirzah’s table of thanks',()=>{exit();onNextChapter();},true));
    const v4=ethanPassages.offering.verses.find(v=>String(v[0])==='4');stampCeremony(panel,{svg:ETHAN_STAMP_SVG,title:t('获得旅程印章：细看与分工','Journey stamp earned: Careful eyes & clear roles'),verse:en()?'“He is to lay his hand on the head of the burnt offering, so it can be accepted on his behalf to make atonement for him.”':v4?.[1],cite:t('利未记 1:4 · 和合本','Leviticus 1:4 · BSB'),fresh:justDone});justDone=false;
-   text('你观察了公牛、核对了关键职责，也明白了牵到院门外之后由谁做什么。这里完成的是一段预备与学习；经文所说的献祭供职尚未在这一段施行。','You observed the bull, checked key roles, and learned who does what once it reaches the gate. You have completed a preparation and learning journey; the sacrificial service described in the text has not been performed here.');reflection(panel,{tr:t,key:'tabernacle-reflect-ethan',prompt:t('以坦没有用价钱代替神的吩咐，而是放慢脚步、细心预备。你的敬拜里，有什么需要慢下来、照着神的心意来预备？','Ethan did not let price replace God’s instructions; he slowed down and prepared with care. What in your worship needs to slow down and be prepared God’s way?')});actions(button('打开旅程收藏册','Open journey collection',()=>{exit();onCollection?.();},true),button('继续自由探索','Continue exploring',exit),button('再读这次的经文','Read these passages again',()=>reading()));
+   text('你观察了公牛、核对了关键职责，也明白了牵到院门外之后由谁做什么。','You observed the bull, checked key roles, and learned who does what once it reaches the gate.');reflection(panel,{tr:t,key:'tabernacle-reflect-ethan',prompt:t('以坦没有用价钱代替神的吩咐，而是放慢脚步、细心预备。你的敬拜里，有什么需要慢下来、照着神的心意来预备？','Ethan did not let price replace God’s instructions; he slowed down and prepared with care. What in your worship needs to slow down and be prepared God’s way?')});actions(button('打开旅程收藏册','Open journey collection',()=>{exit();onCollection?.();},true),button('继续自由探索','Continue exploring',exit),button('再读这次的经文','Read these passages again',()=>reading()));
   }
   if(feedback){if(ethanLines[feedback]){reaction(panel,{name:t('以坦','Ethan'),initial:t('以','E'),mood:'worried',line:t(...ethanLines[feedback]),hue:'#6f7d4a'});}else{const p=node('p',t(...errors[feedback]),'pilot-feedback');p.setAttribute('role','status');panel.append(p);}}
  }

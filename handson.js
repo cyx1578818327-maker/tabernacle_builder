@@ -388,8 +388,8 @@ export function mountLampstand(parent, { tr, onDone }) {
   el('stop', { offset: 0, 'stop-color': '#ffd27a', 'stop-opacity': .45 }, rg); el('stop', { offset: 1, 'stop-color': '#ffd27a', 'stop-opacity': 0 }, rg);
   svg.insertBefore(glow, svg.firstChild);
   const phases = [
-    { key: 'filled', zh: '① 亚伦添油：点一盏灯，看亚伦倒入捣成的清橄榄油（出27:20）', en: '① Aaron adds oil: tap a lamp to watch him pour in pure beaten olive oil (Ex 27:20)' },
-    { key: 'lit', zh: '② 黄昏点灯：点一盏灯，看亚伦把它点亮（出30:8）', en: '② At twilight: tap a lamp to watch Aaron light it (Ex 30:8)' },
+    { key: 'filled', zh: '① 亚伦添油：点一下灯台，看亚伦把七盏灯都添上捣成的清橄榄油（出27:20）', en: '① Aaron adds oil: tap the lampstand to watch him fill all seven lamps with pure beaten olive oil (Ex 27:20)' },
+    { key: 'lit', zh: '② 黄昏点灯：再点一下，看亚伦把七盏灯一一点亮（出30:8）', en: '② At twilight: tap again to watch Aaron light the seven lamps one by one (Ex 30:8)' },
   ];
   const hint = html('p', 'hs-hint'); hint.setAttribute('aria-live', 'polite');
   const meter = html('div', 'hs-steps'); phases.forEach(p => meter.append(html('span', '', tr(p.zh.slice(0, 1), p.en.slice(0, 1)))));
@@ -408,12 +408,25 @@ export function mountLampstand(parent, { tr, onDone }) {
     if (ph) { const n = lamps.filter(l => l[ph.key]).length; hint.textContent = tr(ph.zh, ph.en) + ` · ${n}/7`; }
     else hint.textContent = tr('七盏灯都向灯台前面发光。', 'All seven lamps give light in front of the lampstand.');
   }
+  // One tap per round: Aaron then tends all seven lamps in turn, starting from the one tapped.
+  let busy = false;
   function act(l) {
-    const ph = phases[phase]; if (!ph || l[ph.key]) return;
-    l[ph.key] = true; tone(ph.key === 'filled' ? 'pour' : 'soft');
-    if (lamps.every(x => x[ph.key])) { phase++; if (phase >= phases.length) { tone('good'); setTimeout(onDone, reduceMotion() ? 200 : 1200); } }
-    sync();
+    const ph = phases[phase]; if (!ph || busy || l[ph.key]) return;
+    busy = true; tone(ph.key === 'filled' ? 'pour' : 'soft');
+    const order = [...lamps].sort((a, b) => Math.abs(a.i - l.i) - Math.abs(b.i - l.i));
+    const gap = reduceMotion() ? 0 : 140;
+    order.forEach((x, k) => setTimeout(() => {
+      x[ph.key] = true; sync();
+      if (k === order.length - 1) {
+        busy = false; phase++;
+        if (phase >= phases.length) { tone('good'); setTimeout(onDone, reduceMotion() ? 200 : 1200); }
+        sync();
+      }
+    }, k * gap));
   }
+  // Anywhere on the lampstand counts, so it is easy to hit on a phone.
+  svg.addEventListener('click', e => { if (e.target.closest('.hs-lampcup')) return; const r = svg.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * 640; const near = lamps.reduce((a, b) => Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a); act(near); });
+  svg.style.cursor = 'pointer';
   lamps.forEach(l => { l.g.addEventListener('click', () => act(l)); l.g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(l); } }); });
   sync();
   return wrap;
